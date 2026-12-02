@@ -91,6 +91,7 @@ export type TransactionType =
   | "TRANSFER_IN"
   | "TRANSFER_OUT"
   | "SALARY"
+  | "COMMISSION"
   | "EXPENSE"
   | "PROJECT_PAYMENT";
 

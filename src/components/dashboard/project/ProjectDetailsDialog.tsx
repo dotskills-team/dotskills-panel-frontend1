@@ -798,6 +798,37 @@ export function ProjectDetailsDialog({
               </>
             )}
 
+            {canViewFinancials && full.commissionUser && (
+              <>
+                <Separator />
+                <section className="flex flex-col gap-3">
+                  <h3 className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+                    Staff Commission
+                  </h3>
+                  <div className="grid grid-cols-2 gap-4 sm:grid-cols-3">
+                    <InfoItem
+                      icon={Wallet}
+                      label="Staff"
+                      value={getUserFullName(full.commissionUser as any)}
+                    />
+                    <InfoItem
+                      icon={Wallet}
+                      label="Rate"
+                      value={`${full.commissionPercentage ?? 0}%`}
+                    />
+                    <InfoItem
+                      icon={Wallet}
+                      label="Amount"
+                      value={formatCurrency(
+                        ((full.budget ?? 0) * (full.commissionPercentage ?? 0)) / 100,
+                      )}
+                      valueClassName="text-emerald-600 dark:text-emerald-400"
+                    />
+                  </div>
+                </section>
+              </>
+            )}
+
             {hasPaymentSection && (
               <>
                 <Separator />

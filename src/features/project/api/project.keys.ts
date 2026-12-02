@@ -6,6 +6,9 @@ export const projectKeys = {
   list: (filters?: Record<string, unknown>) =>
     [...projectKeys.lists(), filters] as const,
 
+  myCommissions: (userId?: string) =>
+    [...projectKeys.all, "my-commissions", userId] as const,
+
   details: () => [...projectKeys.all, "detail"] as const,
 
   detail: (id: string) =>

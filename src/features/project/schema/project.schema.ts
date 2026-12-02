@@ -113,6 +113,22 @@ export const createProjectFormSchema = z.object({
   liveUrl: z.string().optional(),
   developmentLiveUrl: z.string().optional(),
   repositoryUrl: z.string().optional(),
+  commissionUser: z.string().optional(),
+  commissionPercentage: z.coerce
+    .number({ error: "Enter a valid percentage" })
+    .min(0, "Cannot be negative")
+    .max(100, "Cannot exceed 100")
+    .optional(),
+}).superRefine((values, ctx) => {
+  const hasRate = Number(values.commissionPercentage) > 0;
+
+  if (values.commissionUser && !hasRate) {
+    ctx.addIssue({
+      code: "custom",
+      path: ["commissionPercentage"],
+      message: "Enter the commission percentage",
+    });
+  }
 });
 
 // What the form fields hold (technologies is still a comma string here)

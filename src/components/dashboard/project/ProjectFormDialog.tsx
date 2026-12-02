@@ -925,6 +925,8 @@ import { useProjectMutations } from "@/features/project/hooks";
 import { useSendInvoice } from "@/features/project/hooks/useSendInvoice";
 import { useAssignableUsers } from "@/features/users/hooks/useAssignableUsers";
 import { DeveloperMultiSelect } from "./DeveloperMultiselect";
+import { CommissionFields } from "./CommissionFields";
+import { getErrorMessage } from "@/utils/getErrorMessage";
 import { getUserFullName } from "@/features/users/utils/user.utils";
 import { useClients } from "@/features/clients/hooks";
 import { formatCurrency } from "@/features/project/utils/project.utils";
@@ -947,6 +949,8 @@ const FINANCIAL_PAYLOAD_KEYS = [
     "payments",
     "paymentSchedule",
     "nextPaymentDate",
+    "commissionUser",
+    "commissionPercentage",
 ];
 
 const EMPTY_VALUES: CreateProjectFormValues = {
@@ -970,6 +974,8 @@ const EMPTY_VALUES: CreateProjectFormValues = {
     liveUrl: "",
     developmentLiveUrl: "",
     repositoryUrl: "",
+    commissionUser: "",
+    commissionPercentage: undefined,
 };
 
 function buildFallbackProjectForInvoice(
@@ -1040,6 +1046,8 @@ const projectToFormValues = (project: IProject): CreateProjectFormValues => ({
     liveUrl: project.liveUrl ?? "",
     developmentLiveUrl: project.developmentLiveUrl ?? "",
     repositoryUrl: project.repositoryUrl ?? "",
+    commissionUser: project.commissionUser?._id ?? "",
+    commissionPercentage: project.commissionPercentage || undefined,
 });
 
 // Adjust this if your useProjectMutations onSuccess payload shape differs
@@ -1182,6 +1190,9 @@ export function ProjectFormDialog({
             paymentSchedule: values.paymentSchedule?.filter(
                 (installment) => installment.installmentNo && installment.projectionDate,
             ),
+            // null clears a saved commission
+            commissionUser: values.commissionUser || null,
+            commissionPercentage: values.commissionUser ? values.commissionPercentage : 0,
         };
 
         // Never send money fields when the user has no financial access
@@ -1211,7 +1222,8 @@ export function ProjectFormDialog({
                             extractSavedProject(data, buildFallbackProjectForInvoice(project, values)),
                         );
                     },
-                    onError: () => toast.error("Failed to update project."),
+                    onError: (error) =>
+                        toast.error(getErrorMessage(error, "Failed to update project.")),
                 },
             );
         }
@@ -1373,6 +1385,28 @@ export function ProjectFormDialog({
                                 />
                             </Field>
                         </section>
+
+                        {canViewFinancials && (
+                            <>
+                                <Separator />
+                                <CommissionFields
+                                    staff={users}
+                                    savedStaff={project?.commissionUser}
+                                    staffId={form.watch("commissionUser") ?? ""}
+                                    onStaffChange={(value) => {
+                                        form.setValue("commissionUser", value);
+                                        if (!value) {
+                                            form.setValue("commissionPercentage", undefined);
+                                            form.clearErrors("commissionPercentage");
+                                        }
+                                    }}
+                                    percentageField={form.register("commissionPercentage")}
+                                    percentage={Number(form.watch("commissionPercentage")) || 0}
+                                    budget={Number(watchedBudget) || 0}
+                                    error={form.formState.errors.commissionPercentage?.message}
+                                />
+                            </>
+                        )}
 
                         <Separator />
 

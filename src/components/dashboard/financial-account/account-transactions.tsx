@@ -20,6 +20,7 @@ const TYPE_LABEL: Record<TransactionType, string> = {
   TRANSFER_IN: "Transfer in",
   TRANSFER_OUT: "Transfer out",
   SALARY: "Salary",
+  COMMISSION: "Commission",
   EXPENSE: "Expense",
   PROJECT_PAYMENT: "Project payment",
 };
