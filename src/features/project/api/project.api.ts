@@ -115,6 +115,8 @@ import {
     CreateProjectPayload,
     IDeveloperProject,
     IDeveloperProjectsResponse,
+    IMyCommission,
+    IMyCommissionStats,
     IProject,
     MyProjectFilters,
     ProjectFilters,
@@ -146,6 +148,14 @@ export const projectApi = {
     getProjects: (params?: ProjectFilters) =>
         apiClient.get<ApiResponse<IProject[]>>(
             `${BASE_URL}${buildQuery(params)}`,
+        ),
+
+    /**
+     * Commissions of the logged-in staff member
+     */
+    getMyCommissions: () =>
+        apiClient.get<ApiResponse<IMyCommission[], IMyCommissionStats>>(
+            `${BASE_URL}/my-commissions`,
         ),
 
     /**

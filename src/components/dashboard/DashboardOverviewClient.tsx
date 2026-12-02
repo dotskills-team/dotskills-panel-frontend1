@@ -7,6 +7,7 @@ import { useDashboardOverview } from "@/features/dashboard/hooks/useDashboardOve
 import { useCurrentUser } from "@/stores/auth.selectors";
 import { AttendanceCard } from "@/components/dashboard/attendance/attendance-card";
 import { LeaveDashboardWidget } from "@/components/dashboard/leave/leave-dashboard-widget";
+import { MyCommissionWidget } from "@/components/dashboard/my-finance/MyCommissionWidget";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import {
@@ -167,6 +168,8 @@ function OverviewContent({
         <SectionTitle>Key figures</SectionTitle>
         <KpiGrid kpis={data.kpis} />
       </section>
+
+      <MyCommissionWidget />
 
       {/* Money in vs out sits beside projects by status on desktop (admin).
           Without a trend (manager) the status chart joins the breakdown row. */}

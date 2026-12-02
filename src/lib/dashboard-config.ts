@@ -120,6 +120,7 @@ const NAV_ICON = {
   apiKeys: { icon: "KeyRound", iconColor: COLOR.amber },
   myAssignedProjects: { icon: "Package", iconColor: COLOR.blue },
   mySalaries: { icon: "Wallet", iconColor: COLOR.emerald },
+  myCommissions: { icon: "Banknote", iconColor: COLOR.violet },
   documentation: { icon: "BookOpen", iconColor: COLOR.sky },
   content: { icon: "PenSquare", iconColor: COLOR.violet },
 } as const;
@@ -142,6 +143,13 @@ const MY_FINANCE_GROUP: NavGroup = {
       href: "/dashboard/my-expenses",
       ...NAV_ICON.expense,
     },
+    {
+      id: "my-commissions",
+      label: "My Commissions",
+      href: "/dashboard/my-commissions",
+      description: "My project commissions",
+      ...NAV_ICON.myCommissions,
+    },
   ],
 };
 
@@ -162,6 +170,13 @@ const ADMIN_ACCOUNTS_GROUP: NavGroup = {
       label: "Financial-account",
       href: "/dashboard/financial-account",
       ...NAV_ICON.financial,
+    },
+    {
+      id: "commissions",
+      label: "Commissions",
+      href: "/dashboard/commissions",
+      description: "Staff commissions and payments",
+      ...NAV_ICON.myCommissions,
     },
   ],
 };
@@ -240,6 +255,13 @@ const baseNavigationConfig: Record<UserRole, NavGroup[]> = {
           label: "Payments",
           href: "/dashboard/payments",
           ...NAV_ICON.payments,
+        },
+        {
+          id: "commissions",
+          label: "Commissions",
+          href: "/dashboard/commissions",
+          description: "Staff commissions and payments",
+          ...NAV_ICON.myCommissions,
         },
       ],
     },

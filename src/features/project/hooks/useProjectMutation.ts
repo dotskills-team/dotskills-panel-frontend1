@@ -114,6 +114,10 @@ export const useProjectMutations = () => {
         queryKey: projectKeys.deleted(),
       }),
 
+      queryClient.invalidateQueries({
+        queryKey: [...projectKeys.all, "my-commissions"],
+      }),
+
       // payment বদলালে account balance ও payments page বদলায়
       queryClient.invalidateQueries({
         queryKey: financialAccountKeys.all,

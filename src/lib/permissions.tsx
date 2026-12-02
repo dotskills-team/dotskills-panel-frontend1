@@ -33,6 +33,8 @@ export type PageAccess =
   | "api-keys"
   | "my-assigned-projects"
   | "my-salaries"
+  | "my-commissions"
+  | "commissions"
   | "integrations"
   | "automation"
   | "billing"

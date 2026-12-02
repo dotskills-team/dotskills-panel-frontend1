@@ -16,6 +16,7 @@ import { ProjectsTrashBulkActionsBar } from "./ProjectTrashBulkActionbar";
 import { ProjectsTrashTable } from "./ProjectTrashTable";
 import { ProjectsPagination } from "./ProjectPagination";
 import { useUser } from "@/context/UserContext";
+import { getErrorMessage } from "@/utils/getErrorMessage";
 
 export function ProjectsTrashPageClient() {
   const { filters, queryFilters, setSearchTerm, setPage, setLimit, activeFilterCount } =
@@ -92,7 +93,7 @@ export function ProjectsTrashPageClient() {
       });
       setDeleteTarget(null);
     } catch (err) {
-      toast.error(err instanceof Error ? err.message : "Unable to delete project.");
+      toast.error(getErrorMessage(err, "Unable to delete project."));
     }
   };
 

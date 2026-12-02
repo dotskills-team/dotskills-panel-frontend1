@@ -131,6 +131,10 @@ export interface IProject {
 
   budget?: number;
 
+  // Staff commission (absent for roles without financial access)
+  commissionUser?: PopulatedUser | null;
+  commissionPercentage?: number;
+
   startDate: string;
   endDate?: string;
 
@@ -181,6 +185,10 @@ export interface CreateProjectPayload {
 
   budget?: number;
 
+  // null removes the commission
+  commissionUser?: string | null;
+  commissionPercentage?: number;
+
   startDate: string;
   endDate?: string;
 
@@ -222,6 +230,39 @@ export interface ProjectFilters {
   endDate?: string;
   // DUE, PARTIAL, PAID, NO_BUDGET, or the UI filters OUTSTANDING / ADVANCE
   paymentStatus?: ProjectPaymentState | "OUTSTANDING" | "ADVANCE";
+}
+
+export type CommissionPayState = "UNPAID" | "PARTIAL" | "PAID";
+
+// Server-calculated money figures of one commission
+export interface ICommissionFigures {
+  commissionAmount: number;
+  earnedAmount: number;
+  pendingAmount: number;
+  paidAmount: number;
+  /** Total - paid */
+  remainingAmount: number;
+  /** Earned but not paid yet */
+  dueAmount: number;
+  payState: CommissionPayState;
+}
+
+// The logged-in staff member's own commission on one project
+export interface IMyCommission extends ICommissionFigures {
+  _id: string;
+  name: string;
+  status: ProjectStatus;
+  startDate: string;
+  clientName: string;
+  commissionPercentage: number;
+}
+
+export interface IMyCommissionStats {
+  totalProjects: number;
+  totalCommission: number;
+  totalEarned: number;
+  totalPaid: number;
+  totalDue: number;
 }
 
 // Project shape returned to developers (no budget/payment data)
