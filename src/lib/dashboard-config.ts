@@ -153,6 +153,14 @@ const MY_FINANCE_GROUP: NavGroup = {
   ],
 };
 
+/** Projects the logged-in staff member is assigned to, for every non-admin role. */
+const MY_PROJECTS_ITEM: NavItem = {
+  id: "my-assigned-projects",
+  label: "My Assigned Projects",
+  href: "/dashboard/my-assigned-projects",
+  ...NAV_ICON.myAssignedProjects,
+};
+
 const ADMIN_ACCOUNTS_GROUP: NavGroup = {
   label: "Accounts",
   icon: "Wallet",
@@ -434,6 +442,7 @@ const baseNavigationConfig: Record<UserRole, NavGroup[]> = {
           href: "/dashboard",
           ...NAV_ICON.dashboard,
         },
+        MY_PROJECTS_ITEM,
       ],
     },
     {
@@ -519,12 +528,7 @@ const baseNavigationConfig: Record<UserRole, NavGroup[]> = {
         //   href: "/dashboard/api-keys",
         //   ...NAV_ICON.apiKeys,
         // },
-         {
-          id: "my-assigned-projects",
-          label: "My Assigned Projects",
-          href: "/dashboard/my-assigned-projects",
-          ...NAV_ICON.myAssignedProjects,
-        },
+         MY_PROJECTS_ITEM,
         {
           id: "domain-hosting",
           label: "Domain & Hosting",
@@ -559,6 +563,7 @@ const baseNavigationConfig: Record<UserRole, NavGroup[]> = {
           href: "/dashboard",
           ...NAV_ICON.dashboard,
         },
+        MY_PROJECTS_ITEM,
       ],
     },
     MY_FINANCE_GROUP,
@@ -574,6 +579,7 @@ const baseNavigationConfig: Record<UserRole, NavGroup[]> = {
           href: "/dashboard",
           ...NAV_ICON.dashboard,
         },
+        MY_PROJECTS_ITEM,
       ],
     },
     MY_FINANCE_GROUP,
@@ -589,6 +595,7 @@ const baseNavigationConfig: Record<UserRole, NavGroup[]> = {
           href: "/dashboard",
           ...NAV_ICON.dashboard,
         },
+        MY_PROJECTS_ITEM,
         {
           id: "leads",
           label: "Leads",
@@ -629,6 +636,7 @@ const baseNavigationConfig: Record<UserRole, NavGroup[]> = {
           href: "/dashboard",
           ...NAV_ICON.dashboard,
         },
+        MY_PROJECTS_ITEM,
         {
           id: "leads",
           label: "Leads",
@@ -690,6 +698,7 @@ const baseNavigationConfig: Record<UserRole, NavGroup[]> = {
           href: "/dashboard",
           ...NAV_ICON.dashboard,
         },
+        MY_PROJECTS_ITEM,
         {
           id: "leads",
           label: "Leads",

@@ -81,7 +81,7 @@ const COLUMNS = [
     { key: "status", label: "Status", responsive: "" },
     { key: "client", label: "Client", responsive: "" },
     { key: "manager", label: "Project Manager", responsive: "hidden xl:table-cell" },
-    { key: "developers", label: "Developers", responsive: "hidden 2xl:table-cell" },
+    { key: "developers", label: "Assigned Members", responsive: "hidden xl:table-cell" },
     { key: "technologies", label: "Technologies", responsive: "hidden 2xl:table-cell" },
     { key: "budget", label: "Project Value", responsive: "", financial: true },
     { key: "dueAmount", label: "Due Amount", responsive: "", financial: true },
@@ -124,8 +124,8 @@ const dueClass = (due?: number) =>
 const getLinks = (p: IProject) =>
     [
         { label: "Live", href: p.liveUrl, icon: Rocket },
-        { label: "Dev", href: p.developmentLiveUrl, icon: Globe },
-        { label: "Repo", href: p.repositoryUrl, icon: Gitlab },
+        { label: "Preview", href: p.developmentLiveUrl, icon: Globe },
+        { label: "Files", href: p.repositoryUrl, icon: Gitlab },
     ].filter((l) => !!l.href);
 
 /* -------------------------------------------------------------------------- */
@@ -512,7 +512,7 @@ export function ProjectsListTable({
                                     )}
                                     {show("developers") && p.developers?.length > 0 && (
                                         <div className="col-span-2 min-w-0">
-                                            <dt className="text-muted-foreground">Developers</dt>
+                                            <dt className="text-muted-foreground">Assigned Members</dt>
                                             <dd className="font-medium">
                                                 {p.developers.map((d) => fullName(d)).join(", ")}
                                             </dd>
@@ -582,7 +582,7 @@ export function ProjectsListTable({
                                 <TableHead className={cn(HEAD, RESPONSIVE.manager)}>Project Manager</TableHead>
                             )}
                             {show("developers") && (
-                                <TableHead className={cn(HEAD, RESPONSIVE.developers)}>Developers</TableHead>
+                                <TableHead className={cn(HEAD, RESPONSIVE.developers)}>Assigned Members</TableHead>
                             )}
                             {show("technologies") && (
                                 <TableHead className={cn(HEAD, RESPONSIVE.technologies)}>Technologies</TableHead>

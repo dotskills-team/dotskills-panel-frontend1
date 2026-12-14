@@ -235,7 +235,7 @@ export const defaultRolePermissions: Record<UserRole, PageAccess[]> = {
   SUPER_ADMIN: availablePages.map((p) => p.id),
   ADMIN: availablePages.map((p) => p.id),
   MANAGER: [
-    "dashboard",
+    "dashboard", "my-assigned-projects",
     "team-management",
     "analytics",
     "settings",
@@ -255,10 +255,10 @@ export const defaultRolePermissions: Record<UserRole, PageAccess[]> = {
     "integrations",
     "automation",
   ],
-  DESIGNER: ["dashboard", "documentation"],
-  VIDEO_EDITOR: ["dashboard", "documentation"],
+  DESIGNER: ["dashboard", "my-assigned-projects", "documentation"],
+  VIDEO_EDITOR: ["dashboard", "my-assigned-projects", "documentation"],
   SALES_MARKETING: [
-    "dashboard",
+    "dashboard", "my-assigned-projects",
     "my-kpi",
     "analytics",
     "blogs",
@@ -266,7 +266,7 @@ export const defaultRolePermissions: Record<UserRole, PageAccess[]> = {
     "my-salaries"
   ],
   MARKETING_SALES_LEAD: [
-    "dashboard",
+    "dashboard", "my-assigned-projects",
     "kpi",
     "kpi-reports",
     "kpi-summary",
@@ -276,7 +276,7 @@ export const defaultRolePermissions: Record<UserRole, PageAccess[]> = {
     "customer-management",
     "my-salaries"
   ],
-  STAFF: ["dashboard", "my-customers"],
+  STAFF: ["dashboard", "my-assigned-projects", "my-customers"],
 };
 
 export function hasPermission(

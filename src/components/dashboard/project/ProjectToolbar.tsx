@@ -249,6 +249,8 @@ import {
   PROJECT_TYPE_OPTIONS,
   PROJECT_PAYMENT_FILTER_OPTIONS,
 } from "@/features/project/constants/project.constants";
+import { useAssignableUsers } from "@/features/users/hooks/useAssignableUsers";
+import { getUserFullName } from "@/features/users/utils/user.utils";
 
 interface ProjectsToolbarProps {
   filters: ProjectFilters;
@@ -294,6 +296,8 @@ export function ProjectsToolbar({
   onAddProject,
 }: ProjectsToolbarProps) {
   const [search, setSearch] = useState(filters.searchTerm ?? "");
+  const { data: usersResponse } = useAssignableUsers();
+  const members = usersResponse?.data ?? [];
 
   return (
     <div className="flex flex-col gap-3">
@@ -347,8 +351,8 @@ export function ProjectsToolbar({
         </div>
       </div>
 
-      {/* Row 2: search + client/status/type/payment filters */}
-      <div className="flex flex-1 flex-col gap-3 sm:flex-row sm:items-center">
+      {/* Row 2: search + client/member/status/type/payment filters */}
+      <div className="flex flex-1 flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
         <div className="relative w-full sm:max-w-sm">
           <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
           <Input
@@ -361,6 +365,28 @@ export function ProjectsToolbar({
             }}
           />
         </div>
+
+        <Select
+          value={filters.developers ?? ALL}
+          onValueChange={(value) =>
+            onUpdateFilters({
+              developers: value === ALL ? undefined : value,
+            })
+          }
+        >
+          <SelectTrigger className="w-full sm:w-48">
+            <SelectValue placeholder="Assigned member" />
+          </SelectTrigger>
+          <SelectContent>
+            <SelectItem value={ALL}>All Members</SelectItem>
+            {members.map((member) => (
+              <SelectItem key={member._id} value={member._id}>
+                {getUserFullName(member)}
+                {member.designation ? ` (${member.designation})` : ""}
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
 
         <Select
           value={filters.client ?? ALL}

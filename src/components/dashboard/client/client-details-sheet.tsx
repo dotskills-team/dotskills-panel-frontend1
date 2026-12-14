@@ -377,10 +377,10 @@ function ProjectCard({
           />
         </div>
 
-        {/* Developers */}
+        {/* Assigned members */}
         {(project.developers?.length ?? 0) > 0 && (
           <div>
-            <p className="mb-1.5 text-xs text-muted-foreground">Developers</p>
+            <p className="mb-1.5 text-xs text-muted-foreground">Assigned Members</p>
             <div className="flex flex-wrap gap-1.5">
               {project.developers!.map((dev) => (
                 <Badge

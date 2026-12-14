@@ -226,7 +226,7 @@
 //                     </div>
 //                     <div className="flex flex-col">
 //                       <span className="text-sm font-medium">
-//                         {project.developers.length} Developer
+//                         {project.developers.length} Member
 //                         {project.developers.length > 1 ? "s" : ""}
 //                       </span>
 //                       <span className="text-xs text-muted-foreground">
@@ -265,8 +265,8 @@
 //                   </h3>
 //                   <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
 //                     <LinkRow icon={Rocket} label="Live Site" url={project.liveUrl} />
-//                     <LinkRow icon={Globe} label="Development Site" url={project.developmentLiveUrl} />
-//                     <LinkRow icon={Github} label="Repository" url={project.repositoryUrl} />
+//                     <LinkRow icon={Globe} label="Preview / Draft" url={project.developmentLiveUrl} />
+//                     <LinkRow icon={Github} label="Repository / Drive" url={project.repositoryUrl} />
 //                   </div>
 //                 </section>
 //               </>
@@ -715,7 +715,7 @@ export function ProjectDetailsDialog({
                     </div>
                     <div className="flex flex-col">
                       <span className="text-sm font-medium">
-                        {project.developers.length} Developer
+                        {project.developers.length} Member
                         {project.developers.length > 1 ? "s" : ""}
                       </span>
                       <span className="text-xs text-muted-foreground">
@@ -756,8 +756,8 @@ export function ProjectDetailsDialog({
                   </h3>
                   <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
                     <LinkRow icon={Rocket} label="Live Site" url={project.liveUrl} />
-                    <LinkRow icon={Globe} label="Development Site" url={project.developmentLiveUrl} />
-                    <LinkRow icon={Github} label="Repository" url={project.repositoryUrl} />
+                    <LinkRow icon={Globe} label="Preview / Draft" url={project.developmentLiveUrl} />
+                    <LinkRow icon={Github} label="Repository / Drive" url={project.repositoryUrl} />
                   </div>
                 </section>
               </>

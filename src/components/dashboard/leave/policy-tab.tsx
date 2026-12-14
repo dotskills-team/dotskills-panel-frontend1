@@ -43,7 +43,6 @@ const POLICY_DEFAULTS: PolicyFormValues = {
   staffQuotaOverrides: [],
   weeklyOffDays: [5],
   publicHolidays: [],
-  minAdvanceNoticeDays: 1,
   allowPastDateRequestsAdminOnly: true,
   yearEndRule: "reset",
   carryForwardMax: 0,
@@ -124,7 +123,6 @@ export function PolicyTab() {
       staffQuotaOverrides: (p.staffQuotaOverrides ?? []).map((o) => ({ staff: String(o.staff), quota: o.quota })),
       weeklyOffDays: p.weeklyOffDays ?? d.weeklyOffDays,
       publicHolidays: (p.publicHolidays ?? []).map((h) => ({ date: h.date, name: h.name })),
-      minAdvanceNoticeDays: p.minAdvanceNoticeDays ?? d.minAdvanceNoticeDays,
       allowPastDateRequestsAdminOnly: p.allowPastDateRequestsAdminOnly ?? d.allowPastDateRequestsAdminOnly,
       // Never pass an unknown value to a select: it would fail validation on save.
       yearEndRule: p.yearEndRule === "carry_forward" ? "carry_forward" : "reset",
@@ -263,18 +261,8 @@ export function PolicyTab() {
         </div>
       </Section>
 
-      <Section icon={Send} title="Requests" hint="Notice and reminder rules for new requests.">
+      <Section icon={Send} title="Requests" hint="Reminder and approval rules for new requests.">
         <div className="grid gap-4 sm:grid-cols-2">
-          <div>
-            <Label htmlFor="p-notice">Minimum advance notice (days)</Label>
-            <Input
-              id="p-notice"
-              type="number"
-              className="mt-1.5"
-              {...register("minAdvanceNoticeDays", { valueAsNumber: true })}
-            />
-            <FieldError message={errors.minAdvanceNoticeDays?.message} />
-          </div>
           <div>
             <Label htmlFor="p-stale">Remind approvers after (days pending)</Label>
             <Input

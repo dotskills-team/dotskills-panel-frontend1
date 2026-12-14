@@ -69,9 +69,11 @@ export const USER_STATUSES = Object.entries(UserStatus).map(([key, value]) => ({
 }));
 
 export const USER_DEPARTMENTS = [
-  "Engineering",
+  "Software Engineering",
   "Product",
   "Design",
+  "Video Production",
+  "Digital Marketing",
   "Marketing",
   "Sales",
   "Sales & Marketing",
@@ -81,18 +83,35 @@ export const USER_DEPARTMENTS = [
 ];
 
 export const USER_DESIGNATIONS = [
+  "Software Engineer",
   "Junior Developer",
   "Senior Developer",
   "Tech Lead",
+  "Designer",
+  "Junior Designer",
+  "Senior Designer",
+  "UI/UX Designer",
+  "Graphic Designer",
+  "Video Editor",
+  "Junior Video Editor",
+  "Senior Video Editor",
+  "Motion Graphics Designer",
+  "Digital Marketer",
+  "Junior Digital Marketer",
+  "Senior Digital Marketer",
+  "SEO Specialist",
   "Manager",
   "Director",
   "VP",
   "CEO",
-  "Designer",
   "Product Manager",
   "Sales Executive",
   "Head of Sales & Marketing",
 ];
+
+/** Keeps a saved value selectable after it has been removed from the list. */
+export const withCurrentValue = (options: string[], current?: string) =>
+  current && !options.includes(current) ? [current, ...options] : options;
 
 export const ROLES_WITH_PERMISSIONS = [
   { value: Role.SUPER_ADMIN, label: "Super Admin", canManageAll: true },

@@ -435,7 +435,6 @@ export function ProjectsPageClient() {
           onEdit={handleEdit}
           onDelete={handleDelete}
           permissions={ADMIN_PERMISSIONS}
-          hiddenColumns={["developers"]}
           selection={rowSelection}
           onSelectionChange={setRowSelection}
         />
