@@ -10,10 +10,12 @@ import {
     ChevronLeft,
     ChevronRight,
     Clock,
+    Eye,
     FolderKanban,
     Gitlab,
     Globe,
     ListChecks,
+    MoreHorizontal,
     PackageCheck,
     PauseCircle,
     RefreshCw,
@@ -36,10 +38,12 @@ import {
     DropdownMenu,
     DropdownMenuCheckboxItem,
     DropdownMenuContent,
+    DropdownMenuItem,
     DropdownMenuLabel,
     DropdownMenuSeparator,
     DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import { UpdateStatusSubmenu } from "@/components/dashboard/project/UpdateStatusSubmenu";
 import {
     Select,
     SelectContent,
@@ -266,8 +270,8 @@ const MyAssignedProjects = () => {
     const totalPages = Math.max(1, meta?.totalPage ?? 1);
     const currentPage = meta?.page ?? page;
     const startIdx = (currentPage - 1) * limit;
-    // priority + project + visible columns
-    const colSpan = 2 + COLUMNS.filter((c) => visible[c.key]).length;
+    // priority + project + actions + visible columns
+    const colSpan = 3 + COLUMNS.filter((c) => visible[c.key]).length;
     const isInitialLoad = isLoading && !stats;
 
     /* --------------------------------- Render -------------------------------- */
@@ -489,6 +493,9 @@ const MyAssignedProjects = () => {
                                         Delivery Date
                                     </TableHead>
                                 )}
+                                <TableHead className="w-12 text-right">
+                                    <span className="sr-only">Actions</span>
+                                </TableHead>
                             </TableRow>
                         </TableHeader>
 
@@ -538,8 +545,8 @@ const MyAssignedProjects = () => {
                                 projects.map((p) => {
                                     const links = [
                                         { label: "Live", href: p.liveUrl, icon: Rocket },
-                                        { label: "Dev", href: p.developmentLiveUrl, icon: Globe },
-                                        { label: "Repo", href: p.repositoryUrl, icon: Gitlab },
+                                        { label: "Preview", href: p.developmentLiveUrl, icon: Globe },
+                                        { label: "Files", href: p.repositoryUrl, icon: Gitlab },
                                     ].filter((l) => !!l.href);
 
                                     return (
@@ -641,6 +648,35 @@ const MyAssignedProjects = () => {
                                                     {formatDate(p.endDate)}
                                                 </TableCell>
                                             )}
+
+                                            <TableCell
+                                                className="text-right"
+                                                onClick={(e) => e.stopPropagation()}
+                                            >
+                                                <DropdownMenu>
+                                                    <DropdownMenuTrigger asChild>
+                                                        <Button
+                                                            variant="ghost"
+                                                            size="icon"
+                                                            className="h-8 w-8"
+                                                            aria-label={`Actions for ${p.name}`}
+                                                        >
+                                                            <MoreHorizontal className="h-4 w-4" />
+                                                        </Button>
+                                                    </DropdownMenuTrigger>
+                                                    <DropdownMenuContent align="end">
+                                                        <DropdownMenuItem onClick={() => setSelectedProject(p)}>
+                                                            <Eye className="h-4 w-4" />
+                                                            View
+                                                        </DropdownMenuItem>
+                                                        <UpdateStatusSubmenu
+                                                            projectId={p._id}
+                                                            status={p.status}
+                                                            onUpdated={fetchProjects}
+                                                        />
+                                                    </DropdownMenuContent>
+                                                </DropdownMenu>
+                                            </TableCell>
                                         </TableRow>
                                     );
                                 })}

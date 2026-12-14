@@ -1,7 +1,7 @@
-import { Bot } from "lucide-react";
 import { cn } from "@/lib/utils";
 import type { AiChatMessage } from "@/features/ai/stores/ai.store";
 import { AiMarkdown } from "./AiMarkdown";
+import { AiBotIcon, AiOrb } from "./AiIcon";
 
 export function AiMessageBubble({ message }: { message: AiChatMessage }) {
   const isUser = message.role === "user";
@@ -9,9 +9,9 @@ export function AiMessageBubble({ message }: { message: AiChatMessage }) {
   return (
     <div className={cn("flex gap-2", isUser ? "justify-end" : "justify-start")}>
       {!isUser && (
-        <div className="bg-primary/10 text-primary mt-0.5 flex size-7 shrink-0 items-center justify-center rounded-full">
-          <Bot className="size-4" />
-        </div>
+        <AiOrb className="mt-0.5 size-8">
+          <AiBotIcon className="size-5.5" />
+        </AiOrb>
       )}
       <div
         className={cn(

@@ -224,6 +224,8 @@ export interface ProjectFilters {
 
   client?: string;
   projectManager?: string;
+  // Assigned member id (any role)
+  developers?: string;
 
   sort?: string;
   startDate?: string;

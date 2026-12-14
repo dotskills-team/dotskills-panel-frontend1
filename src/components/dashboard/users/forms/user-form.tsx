@@ -1036,6 +1036,7 @@ import {
 import {
   USER_DEPARTMENTS,
   USER_DESIGNATIONS,
+  withCurrentValue,
   USER_GENDER_OPTIONS,
   USER_PAYMENT_METHOD_OPTIONS,
   USER_ROLES,
@@ -1700,7 +1701,7 @@ export function UserForm({
                     <SelectValue placeholder="Select department" />
                   </SelectTrigger>
                   <SelectContent>
-                    {USER_DEPARTMENTS.map((dept) => (
+                    {withCurrentValue(USER_DEPARTMENTS, user?.department).map((dept) => (
                       <SelectItem key={dept} value={dept}>
                         {dept}
                       </SelectItem>
@@ -1727,7 +1728,7 @@ export function UserForm({
                     <SelectValue placeholder="Select designation" />
                   </SelectTrigger>
                   <SelectContent>
-                    {USER_DESIGNATIONS.map((designation) => (
+                    {withCurrentValue(USER_DESIGNATIONS, user?.designation).map((designation) => (
                       <SelectItem key={designation} value={designation}>
                         {designation}
                       </SelectItem>

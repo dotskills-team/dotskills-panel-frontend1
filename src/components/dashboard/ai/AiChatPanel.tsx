@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { ArrowUp, Loader2, Minus, RotateCcw, Sparkles } from "lucide-react";
+import { ArrowUp, Loader2, Minus, RotateCcw } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Textarea } from "@/components/ui/textarea";
@@ -21,6 +21,7 @@ import { AiMicButton, AiSpeechLangSwitch } from "./AiMicButton";
 import { useAiStore } from "@/features/ai/stores/ai.store";
 import { useCurrentUser } from "@/stores/auth.selectors";
 import { AiMessageBubble } from "./AiMessageBubble";
+import { AiBotIcon, AiOrb } from "./AiIcon";
 import { WorkspaceSwitch } from "./WorkspaceSwitch";
 
 const readSpeechLang = (): AiSpeechLang => {
@@ -118,15 +119,15 @@ export function AiChatPanel() {
     <div
       role="dialog"
       aria-label="Dotskills Assistant"
-      className="bg-popover text-popover-foreground animate-in fade-in-0 slide-in-from-bottom-4 zoom-in-95 fixed right-4 bottom-20 z-40 flex h-[min(620px,calc(100vh-7rem))] w-[calc(100vw-2rem)] origin-bottom-right flex-col overflow-hidden rounded-2xl border shadow-2xl duration-200 sm:w-[400px]"
+      className="bg-popover text-popover-foreground animate-in fade-in-0 slide-in-from-bottom-4 zoom-in-95 fixed right-4 bottom-23 z-40 flex h-[min(620px,calc(100vh-7.75rem))] w-[calc(100vw-2rem)] origin-bottom-right flex-col overflow-hidden rounded-2xl border shadow-2xl duration-200 sm:w-[400px]"
     >
       {/* Header */}
       <div className="flex flex-col gap-2.5 bg-gradient-to-r from-violet-600 via-fuchsia-600 to-pink-600 px-4 pt-3 pb-3 text-white">
         <div className="flex items-center justify-between gap-2">
           <div className="flex min-w-0 items-center gap-2.5">
-            <div className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-white/20">
-              <Sparkles className="size-4.5" />
-            </div>
+            <AiOrb className="size-10 shadow-md">
+              <AiBotIcon className="size-7" />
+            </AiOrb>
             <div className="min-w-0">
               <p className="truncate text-sm font-semibold">Dotskills Assistant</p>
               <p className="truncate text-[11px] text-white/80">

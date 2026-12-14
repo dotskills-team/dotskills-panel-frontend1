@@ -191,6 +191,15 @@ export const projectApi = {
         ),
 
     /**
+     * Change only the status (assigned members may do this too)
+     */
+    updateStatus: (id: string, status: string) =>
+        apiClient.patch<ApiResponse<Pick<IProject, "_id" | "name" | "status">>>(
+            `${BASE_URL}/${id}/status`,
+            { status },
+        ),
+
+    /**
      * Update project
      */
     updateProject: (id: string, payload: UpdateProjectPayload) =>

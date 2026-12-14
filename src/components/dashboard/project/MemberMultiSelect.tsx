@@ -1,4 +1,4 @@
-// src/features/projects/components/developer-multi-select.tsx
+// Picks project members of any role
 "use client";
 
 import { Check, ChevronsUpDown, X } from "lucide-react";
@@ -21,21 +21,22 @@ interface UserOption {
   _id: string;
   firstName: string;
   lastName: string;
+  designation?: string;
 }
 
-interface DeveloperMultiSelectProps {
+interface MemberMultiSelectProps {
   users: UserOption[];
   value: string[];
   onChange: (value: string[]) => void;
   placeholder?: string;
 }
 
-export function DeveloperMultiSelect({
+export function MemberMultiSelect({
   users,
   value,
   onChange,
-  placeholder = "Select developers",
-}: DeveloperMultiSelectProps) {
+  placeholder = "Select members",
+}: MemberMultiSelectProps) {
   const selectedUsers = users.filter((user) => value.includes(user._id));
 
   const toggleUser = (id: string) => {
@@ -86,14 +87,14 @@ export function DeveloperMultiSelect({
       </PopoverTrigger>
       <PopoverContent className="w-[--radix-popover-trigger-width] p-0">
         <Command>
-          <CommandInput placeholder="Search developers..." />
+          <CommandInput placeholder="Search by name or designation..." />
           <CommandList>
-            <CommandEmpty>No developers found.</CommandEmpty>
+            <CommandEmpty>No members found.</CommandEmpty>
             <CommandGroup>
               {users.map((user) => (
                 <CommandItem
                   key={user._id}
-                  value={getUserFullName(user)}
+                  value={`${getUserFullName(user)} ${user.designation ?? ""}`}
                   onSelect={() => toggleUser(user._id)}
                 >
                   <Check
@@ -102,7 +103,10 @@ export function DeveloperMultiSelect({
                       value.includes(user._id) ? "opacity-100" : "opacity-0",
                     )}
                   />
-                  {getUserFullName(user)}
+                  <span>{getUserFullName(user)}</span>
+                  {user.designation && (
+                    <span className="ml-auto pl-2 text-xs text-muted-foreground">{user.designation}</span>
+                  )}
                 </CommandItem>
               ))}
             </CommandGroup>

@@ -375,8 +375,8 @@
 //                                 </Select>
 //                             </Field>
 
-//                             <Field label="Developers">
-//                                 <DeveloperMultiSelect
+//                             <Field label="Assigned Members">
+//                                 <MemberMultiSelect
 //                                     users={users}
 //                                     value={form.watch("developers") ?? []}
 //                                     onChange={(value) => form.setValue("developers", value)}
@@ -444,25 +444,25 @@
 //                             <Field label="Live URL">
 //                                 <Input {...form.register("liveUrl")} placeholder="https://example.com" />
 //                             </Field>
-//                             <Field label="Development URL">
+//                             <Field label="Preview / Draft URL">
 //                                 <Input
 //                                     {...form.register("developmentLiveUrl")}
 //                                     placeholder="https://dev.example.com"
 //                                 />
 //                             </Field>
-//                             <Field label="Repository URL">
+//                             <Field label="Repository / Drive URL">
 //                                 <Input
 //                                     {...form.register("repositoryUrl")}
-//                                     placeholder="https://github.com/org/repo"
+//                                     placeholder="GitHub, Figma or Drive link"
 //                                 />
 //                             </Field>
 //                             <Field
-//                                 label="Technologies (comma separated)"
+//                                 label="Tools / Technologies (comma separated)"
 //                                 error={form.formState.errors.technologies?.message}
 //                             >
 //                                 <Input
 //                                     {...form.register("technologies")}
-//                                     placeholder="Next.js, Node.js, MongoDB"
+//                                     placeholder="e.g. Next.js, Figma, Premiere Pro, Meta Ads"
 //                                 />
 //                             </Field>
 //                         </section>
@@ -924,7 +924,7 @@ import { PAYMENT_STATUS_OPTIONS, PROJECT_STATUS_OPTIONS, PROJECT_TYPE_OPTIONS } 
 import { useProjectMutations } from "@/features/project/hooks";
 import { useSendInvoice } from "@/features/project/hooks/useSendInvoice";
 import { useAssignableUsers } from "@/features/users/hooks/useAssignableUsers";
-import { DeveloperMultiSelect } from "./DeveloperMultiselect";
+import { MemberMultiSelect } from "./MemberMultiSelect";
 import { CommissionFields } from "./CommissionFields";
 import { getErrorMessage } from "@/utils/getErrorMessage";
 import { getUserFullName } from "@/features/users/utils/user.utils";
@@ -1280,8 +1280,8 @@ export function ProjectFormDialog({
                                 </Select>
                             </Field>
 
-                            <Field label="Developers">
-                                <DeveloperMultiSelect
+                            <Field label="Assigned Members">
+                                <MemberMultiSelect
                                     users={users}
                                     value={form.watch("developers") ?? []}
                                     onChange={(value) => form.setValue("developers", value)}
@@ -1353,25 +1353,25 @@ export function ProjectFormDialog({
                             <Field label="Live URL">
                                 <Input {...form.register("liveUrl")} placeholder="https://example.com" />
                             </Field>
-                            <Field label="Development URL">
+                            <Field label="Preview / Draft URL">
                                 <Input
                                     {...form.register("developmentLiveUrl")}
                                     placeholder="https://dev.example.com"
                                 />
                             </Field>
-                            <Field label="Repository URL">
+                            <Field label="Repository / Drive URL">
                                 <Input
                                     {...form.register("repositoryUrl")}
-                                    placeholder="https://github.com/org/repo"
+                                    placeholder="GitHub, Figma or Drive link"
                                 />
                             </Field>
                             <Field
-                                label="Technologies (comma separated)"
+                                label="Tools / Technologies (comma separated)"
                                 error={form.formState.errors.technologies?.message}
                             >
                                 <Input
                                     {...form.register("technologies")}
-                                    placeholder="Next.js, Node.js, MongoDB"
+                                    placeholder="e.g. Next.js, Figma, Premiere Pro, Meta Ads"
                                 />
                             </Field>
                         </section>

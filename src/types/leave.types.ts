@@ -85,7 +85,6 @@ export interface ILeavePolicy {
   staffQuotaOverrides: { staff: string; quota: number }[];
   weeklyOffDays: number[];
   publicHolidays: { date: string; name: string }[];
-  minAdvanceNoticeDays: number;
   allowPastDateRequestsAdminOnly: boolean;
   yearEndRule: "reset" | "carry_forward";
   carryForwardMax: number;

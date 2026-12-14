@@ -75,6 +75,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import type { IProject } from "@/types/project.types";
+import { UpdateStatusSubmenu } from "./UpdateStatusSubmenu";
 
 interface ProjectRowActionsProps {
   project: IProject;
@@ -110,6 +111,8 @@ export function ProjectRowActions({
           <Eye className="h-4 w-4" />
           View
         </DropdownMenuItem>
+
+        {canEdit && <UpdateStatusSubmenu projectId={project._id} status={project.status} />}
 
         {canEdit && (
           <DropdownMenuItem onClick={() => onEdit(project)}>

@@ -133,7 +133,6 @@ export const policySchema = z.object({
   publicHolidays: z.array(
     z.object({ date: dayString, name: z.string().trim().min(1, "Name the holiday").max(100) }),
   ),
-  minAdvanceNoticeDays: z.number({ message: "Enter a number" }).int().min(0).max(60),
   allowPastDateRequestsAdminOnly: z.boolean(),
   yearEndRule: z.enum(["reset", "carry_forward"]),
   carryForwardMax: z.number({ message: "Enter a number" }).min(0).max(365),
