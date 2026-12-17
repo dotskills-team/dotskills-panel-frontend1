@@ -22,7 +22,7 @@ export function UserStatsCards({ stats, isLoading }: UserStatsCardsProps) {
       value: stats?.totalCount || 0,
       icon: Users,
       tone: "text-blue-100",
-      gradient: "from-blue-600 via-indigo-600 to-violet-600",
+      gradient: "from-primary via-primary/90 to-primary/70",
       caption: "All registered users",
     },
     {
@@ -38,7 +38,7 @@ export function UserStatsCards({ stats, isLoading }: UserStatsCardsProps) {
       value: stats?.INACTIVE || 0,
       icon: AlertCircle,
       tone: "text-amber-100",
-      gradient: "from-amber-500 via-orange-500 to-orange-600",
+      gradient: "from-gold-deep via-gold-deep to-gold-deep/80",
       caption: "Not active",
     },
     {

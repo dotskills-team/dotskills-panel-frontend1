@@ -18,8 +18,8 @@ function Tab({ value, icon: Icon, label }: { value: string; icon: LucideIcon; la
       value={value}
       className={cn(
         "h-10 min-h-10 min-w-fit gap-2 rounded-lg px-4 py-0 text-sm",
-        "data-active:bg-indigo-600 data-active:text-white data-active:shadow-md",
-        "dark:data-active:bg-indigo-600 dark:data-active:text-white",
+        "data-active:bg-primary data-active:text-white data-active:shadow-md",
+        "dark:data-active:bg-primary dark:data-active:text-white",
       )}
     >
       <Icon aria-hidden="true" />
@@ -35,7 +35,7 @@ export function AttendancePageClient() {
   return (
     <div className="flex w-full flex-col gap-6">
       <div className="flex items-center gap-4">
-        <div className="flex size-12 shrink-0 items-center justify-center rounded-2xl bg-linear-to-br from-indigo-600 to-violet-600 text-white shadow-lg shadow-indigo-500/25">
+        <div className="flex size-12 shrink-0 items-center justify-center rounded-2xl bg-linear-to-br from-primary to-primary/70 text-white shadow-lg shadow-indigo-500/25">
           <Clock className="size-6" aria-hidden="true" />
         </div>
         <div>

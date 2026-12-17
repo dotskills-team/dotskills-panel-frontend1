@@ -277,7 +277,7 @@
 //             {!isEdit && (
 //               <Button
 //                 type="submit"
-//                 className="cursor-pointer bg-indigo-600 transition hover:scale-[1.02] hover:bg-indigo-500"
+//                 className="cursor-pointer bg-primary transition hover:scale-[1.02] hover:bg-primary"
 //                 disabled={createMutation.isPending || !userId}
 //               >
 //                 {createMutation.isPending ? "Creating..." : "Create Salary"}
@@ -625,7 +625,7 @@ export function SalaryFormDialog({
             {!isEdit && (
               <Button
                 type="submit"
-                className="cursor-pointer bg-indigo-600 transition hover:scale-[1.02] hover:bg-indigo-500"
+                className="cursor-pointer bg-primary transition hover:scale-[1.02] hover:bg-primary"
                 disabled={createMutation.isPending || !userId}
               >
                 {createMutation.isPending ? "Creating..." : "Create Salary"}

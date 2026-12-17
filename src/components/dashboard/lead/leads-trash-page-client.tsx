@@ -6,7 +6,6 @@ import { toast } from "sonner";
 import { ConfirmDialog } from "@/components/shared/confirm-dialog";
 import { useDeletedLeads, useLeadFilters, useLeadMutations } from "@/features/leads/hooks";
 import { exportLeadsToCsv } from "@/features/leads/utils/export-leads";
-import { getLeadFullName } from "@/features/leads/utils/lead.utils";
 import { useAuthStore } from "@/stores";
 import { Role } from "@/types";
 import type { ILead, LeadStatus } from "@/types/lead";
@@ -59,7 +58,7 @@ export function LeadsTrashPageClient() {
 
     restoreLead.mutate(restoreTarget._id, {
       onSuccess: () => {
-        toast.success(`${getLeadFullName(restoreTarget)} restored successfully.`);
+        toast.success(`${restoreTarget.name} restored successfully.`);
         setRestoreOpen(false);
         setRestoreTarget(null);
       },
@@ -77,7 +76,7 @@ export function LeadsTrashPageClient() {
 
     permanentlyDeleteLead.mutate(deleteTarget._id, {
       onSuccess: () => {
-        toast.success(`${getLeadFullName(deleteTarget)} permanently deleted.`);
+        toast.success(`${deleteTarget.name} permanently deleted.`);
         setDeleteOpen(false);
         setDeleteTarget(null);
       },
@@ -146,7 +145,7 @@ export function LeadsTrashPageClient() {
         onOpenChange={setRestoreOpen}
         title="Restore this lead?"
         description={`${
-          restoreTarget ? getLeadFullName(restoreTarget) : "This lead"
+          restoreTarget ? restoreTarget.name : "This lead"
         } will move back to your active leads list.`}
         confirmText="Restore Lead"
         isLoading={restoreLead.isPending}
@@ -158,7 +157,7 @@ export function LeadsTrashPageClient() {
         onOpenChange={setDeleteOpen}
         title="Permanently delete this lead?"
         description={`This will permanently remove ${
-          deleteTarget ? getLeadFullName(deleteTarget) : "this lead"
+          deleteTarget ? deleteTarget.name : "this lead"
         } along with all of their notes and attachments. This action cannot be undone.`}
         confirmText="Delete Permanently"
         variant="destructive"

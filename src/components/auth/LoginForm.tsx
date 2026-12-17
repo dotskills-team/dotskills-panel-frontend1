@@ -110,7 +110,7 @@ export function LoginForm() {
       <Button
         type="submit"
         disabled={isPending}
-        className="group h-11 w-full rounded-xl bg-primary font-medium text-primary-foreground shadow-[0_1px_2px_rgba(79,70,229,0.1),0_8px_20px_-8px_rgba(79,70,229,0.5)] transition-all hover:bg-primary/90 hover:shadow-[0_1px_2px_rgba(79,70,229,0.15),0_10px_24px_-8px_rgba(79,70,229,0.6)] active:scale-[0.98] disabled:pointer-events-none disabled:opacity-70"
+        className="group h-11 w-full rounded-xl gradient-brand font-medium text-primary-foreground shadow-glow transition-all hover:brightness-110 active:scale-[0.98] disabled:pointer-events-none disabled:opacity-70"
       >
         {isPending ? (
           <>

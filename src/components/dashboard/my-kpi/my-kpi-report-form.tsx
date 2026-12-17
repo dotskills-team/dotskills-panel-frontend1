@@ -116,7 +116,7 @@ export function MyKpiReportForm({ month, data }: MyKpiReportFormProps) {
         </div>
         <div className="flex flex-wrap items-center gap-2">
           {isReturned && (
-            <Badge variant="outline" className="border-amber-300 text-amber-700 dark:text-amber-300">
+            <Badge variant="outline" className="border-warning/30 text-warning">
               Returned
             </Badge>
           )}
@@ -197,7 +197,7 @@ export function MyKpiReportForm({ month, data }: MyKpiReportFormProps) {
               {...register("actualBudgetSpent")}
             />
             {errors.actualBudgetSpent && (
-              <p className="text-xs text-red-500">{errors.actualBudgetSpent.message}</p>
+              <p className="text-xs text-destructive">{errors.actualBudgetSpent.message}</p>
             )}
           </div>
 
@@ -222,7 +222,7 @@ export function MyKpiReportForm({ month, data }: MyKpiReportFormProps) {
                       {...register(`extraItemResults.${index}.achieved`)}
                     />
                     {errors.extraItemResults?.[index]?.achieved && (
-                      <p className="text-xs text-red-500">{errors.extraItemResults[index]?.achieved?.message}</p>
+                      <p className="text-xs text-destructive">{errors.extraItemResults[index]?.achieved?.message}</p>
                     )}
                   </div>
                 ))}
@@ -239,7 +239,7 @@ export function MyKpiReportForm({ month, data }: MyKpiReportFormProps) {
               disabled={readOnly || isBusy}
               {...register("summary")}
             />
-            {errors.summary && <p className="text-xs text-red-500">{errors.summary.message}</p>}
+            {errors.summary && <p className="text-xs text-destructive">{errors.summary.message}</p>}
           </div>
 
           <div className="space-y-1.5">
@@ -251,7 +251,7 @@ export function MyKpiReportForm({ month, data }: MyKpiReportFormProps) {
               disabled={readOnly || isBusy}
               {...register("challenges")}
             />
-            {errors.challenges && <p className="text-xs text-red-500">{errors.challenges.message}</p>}
+            {errors.challenges && <p className="text-xs text-destructive">{errors.challenges.message}</p>}
           </div>
 
           {!readOnly && (
@@ -279,7 +279,7 @@ export function MyKpiReportForm({ month, data }: MyKpiReportFormProps) {
               {submitBlockedReason ? (
                 <p className="text-right text-xs text-muted-foreground">{submitBlockedReason}</p>
               ) : timing.isPastDeadline ? (
-                <p className="text-right text-xs text-amber-600">
+                <p className="text-right text-xs text-warning">
                   The deadline ({formatDateTime(timing.deadlineAt)}) has passed. This report will be marked
                   as late.
                 </p>

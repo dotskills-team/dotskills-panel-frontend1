@@ -96,7 +96,7 @@
 //           <Button
 //             variant="default"
 //             size="sm"
-//             className="gap-2 text-white bg-red-600 transition-transform duration-500 ease-in-out hover:scale-105 hover:cursor-pointer hover:bg-rose-800"
+//             className="gap-2 text-white bg-destructive transition-transform duration-500 ease-in-out hover:scale-105 hover:cursor-pointer hover:bg-destructive/90"
 //             asChild
 //           >
 //             <Link href="/dashboard/project/trash">
@@ -107,7 +107,7 @@
 //           <Button
 //             onClick={onAddProject}
 //             variant="default"
-//             className="gap-2 text-white bg-indigo-600 transition-transform duration-500 ease-in-out hover:scale-105 hover:cursor-pointer hover:bg-cyan-800"
+//             className="gap-2 text-white bg-primary transition-transform duration-500 ease-in-out hover:scale-105 hover:cursor-pointer hover:bg-primary/90"
 //           >
 //             <Plus className="h-4 w-4" />
 //             Add Project
@@ -328,7 +328,7 @@ export function ProjectsToolbar({
             <Button
               variant="default"
               size="sm"
-              className="gap-2 text-white bg-red-600 transition-transform duration-500 ease-in-out hover:scale-105 hover:cursor-pointer hover:bg-rose-800"
+              className="gap-2 text-white bg-destructive transition-transform duration-500 ease-in-out hover:scale-105 hover:cursor-pointer hover:bg-destructive/90"
               asChild
             >
               <Link href="/dashboard/project/trash">
@@ -342,7 +342,7 @@ export function ProjectsToolbar({
             <Button
               onClick={onAddProject}
               variant="default"
-              className="gap-2 text-white bg-indigo-600 transition-transform duration-500 ease-in-out hover:scale-105 hover:cursor-pointer hover:bg-cyan-800"
+              className="gap-2 text-white bg-primary transition-transform duration-500 ease-in-out hover:scale-105 hover:cursor-pointer hover:bg-primary/90"
             >
               <Plus className="h-4 w-4" />
               Add Project

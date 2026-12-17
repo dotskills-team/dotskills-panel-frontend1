@@ -703,7 +703,7 @@ export function CalculatorModal({
 
                         <header className="flex shrink-0 items-center justify-between border-b border-slate-200/60 px-2 py-1.5">
                             <div className="flex min-w-0 items-center gap-1.5">
-                                <div className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-gradient-to-br from-blue-500 to-indigo-600 text-white shadow-sm">
+                                <div className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-gradient-to-br from-blue-500 to-primary/70 text-white shadow-sm">
                                     <Calculator className="h-3 w-3" />
                                 </div>
 
@@ -746,7 +746,7 @@ export function CalculatorModal({
                         </header>
                         {/* Display */}
 
-                        <div className="shrink-0 border-b border-blue-100/60 bg-gradient-to-br from-blue-50/70 via-white to-indigo-50/70 px-3.5 py-3 sm:px-4 sm:py-3.5">
+                        <div className="shrink-0 border-b border-blue-100/60 bg-gradient-to-br from-blue-50/70 via-white to-primary/70/70 px-3.5 py-3 sm:px-4 sm:py-3.5">
                             <div className="flex min-h-3 items-center justify-end gap-1.5">
                                 {storedValue !== null && (
                                     <span className="max-w-[65%] truncate text-[9px] font-medium text-slate-400 sm:text-[10px]">

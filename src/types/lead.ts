@@ -87,8 +87,7 @@ export interface ILeadNote {
 export interface ILead {
   _id: string;
 
-  firstName: string;
-  lastName: string;
+  name: string;
   fullName?: string;
 
   email?: string;
@@ -161,8 +160,7 @@ export interface ILead {
 }
 
 export interface CreateLeadPayload {
-  firstName: string;
-  lastName: string;
+  name: string;
 
   email?: string;
 

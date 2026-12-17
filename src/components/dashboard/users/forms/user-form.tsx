@@ -181,7 +181,7 @@
 //           </div>
 
 //           {avatarUrl && !isUploading && (
-//             <div className="absolute -right-1.5 -top-1.5 flex h-6 w-6 items-center justify-center rounded-full border-2 border-background bg-emerald-500 text-white shadow-sm">
+//             <div className="absolute -right-1.5 -top-1.5 flex h-6 w-6 items-center justify-center rounded-full border-2 border-background bg-success text-white shadow-sm">
 //               <CheckCircle2 className="h-3.5 w-3.5" />
 //             </div>
 //           )}
@@ -196,7 +196,7 @@
 //               </h4>
 
 //               {avatarUrl && (
-//                 <span className="rounded-full bg-emerald-500/10 px-2 py-0.5 text-[10px] font-medium text-emerald-600">
+//                 <span className="rounded-full bg-success/10 px-2 py-0.5 text-[10px] font-medium text-success">
 //                   Uploaded
 //                 </span>
 //               )}
@@ -963,7 +963,7 @@
 //         <Button
 //           type="submit"
 //           disabled={isLoading}
-//           className="h-11 gap-2 rounded-xl bg-indigo-600 px-6 font-medium text-white shadow-[0_1px_2px_rgba(79,70,229,0.1),0_8px_20px_-8px_rgba(79,70,229,0.5)] transition-transform duration-200 ease-in-out hover:scale-[1.02] hover:bg-indigo-700 disabled:pointer-events-none disabled:opacity-70"
+//           className="h-11 gap-2 rounded-xl bg-primary px-6 font-medium text-white shadow-[0_1px_2px_rgba(79,70,229,0.1),0_8px_20px_-8px_rgba(79,70,229,0.5)] transition-transform duration-200 ease-in-out hover:scale-[1.02] hover:bg-primary/90 disabled:pointer-events-none disabled:opacity-70"
 //         >
 //           {(isLoading || isUploadingAvatar) && (
 //             <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
@@ -1178,7 +1178,7 @@ function AvatarUploader({
           </div>
 
           {avatarUrl && !isUploading && (
-            <div className="absolute -right-1.5 -top-1.5 flex h-6 w-6 items-center justify-center rounded-full border-2 border-background bg-emerald-500 text-white shadow-sm">
+            <div className="absolute -right-1.5 -top-1.5 flex h-6 w-6 items-center justify-center rounded-full border-2 border-background bg-success text-white shadow-sm">
               <CheckCircle2 className="h-3.5 w-3.5" />
             </div>
           )}
@@ -1193,7 +1193,7 @@ function AvatarUploader({
               </h4>
 
               {avatarUrl && (
-                <span className="rounded-full bg-emerald-500/10 px-2 py-0.5 text-[10px] font-medium text-emerald-600">
+                <span className="rounded-full bg-success/10 px-2 py-0.5 text-[10px] font-medium text-success">
                   Uploaded
                 </span>
               )}
@@ -2031,7 +2031,7 @@ export function UserForm({
         <Button
           type="submit"
           disabled={isLoading}
-          className="h-11 gap-2 rounded-xl bg-indigo-600 px-6 font-medium text-white shadow-[0_1px_2px_rgba(79,70,229,0.1),0_8px_20px_-8px_rgba(79,70,229,0.5)] transition-transform duration-200 ease-in-out hover:scale-[1.02] hover:bg-indigo-700 disabled:pointer-events-none disabled:opacity-70"
+          className="h-11 gap-2 rounded-xl bg-primary px-6 font-medium text-white shadow-[0_1px_2px_rgba(79,70,229,0.1),0_8px_20px_-8px_rgba(79,70,229,0.5)] transition-transform duration-200 ease-in-out hover:scale-[1.02] hover:bg-primary/90 disabled:pointer-events-none disabled:opacity-70"
         >
           {(isLoading || isUploadingAvatar) && (
             <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />

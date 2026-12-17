@@ -39,13 +39,13 @@ export function KpiDeleteButton({ kpiId, label, variant = "icon" }: KpiDeleteBut
           variant="ghost"
           size="icon"
           aria-label={`Delete ${label}`}
-          className="text-red-500 hover:text-red-600"
+          className="text-destructive hover:text-destructive"
           onClick={() => setOpen(true)}
         >
           <Trash2 className="h-4 w-4" />
         </Button>
       ) : (
-        <Button size="sm" variant="outline" className="text-red-500 hover:text-red-600" onClick={() => setOpen(true)}>
+        <Button size="sm" variant="outline" className="text-destructive hover:text-destructive" onClick={() => setOpen(true)}>
           <Trash2 className="mr-1 h-3.5 w-3.5" />
           Delete
         </Button>

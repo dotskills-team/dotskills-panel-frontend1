@@ -57,7 +57,7 @@ export function MyAttendanceTab() {
             <div className="overflow-x-auto">
               <table className="w-full min-w-170 text-sm">
                 <thead>
-                  <tr className="border-b bg-indigo-600 text-left text-xs text-white">
+                  <tr className="border-b bg-primary text-left text-xs text-white">
                     <th className="p-3 font-medium">Date</th>
                     <th className="p-3 font-medium">In</th>
                     <th className="p-3 font-medium">Out</th>

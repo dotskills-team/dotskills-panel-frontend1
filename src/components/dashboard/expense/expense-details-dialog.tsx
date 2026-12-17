@@ -125,7 +125,7 @@ export function ExpenseDetailsDialog({ expense, open, onOpenChange }: ExpenseDet
                 href={expense.attachment}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 text-sm font-medium text-indigo-600 hover:underline dark:text-indigo-400"
+                className="inline-flex items-center gap-2 text-sm font-medium text-primary hover:underline"
               >
                 <ExternalLink className="h-4 w-4" />
                 View attachment

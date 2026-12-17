@@ -122,7 +122,7 @@ export function AiChatPanel() {
       className="bg-popover text-popover-foreground animate-in fade-in-0 slide-in-from-bottom-4 zoom-in-95 fixed right-4 bottom-23 z-40 flex h-[min(620px,calc(100vh-7.75rem))] w-[calc(100vw-2rem)] origin-bottom-right flex-col overflow-hidden rounded-2xl border shadow-2xl duration-200 sm:w-[400px]"
     >
       {/* Header */}
-      <div className="flex flex-col gap-2.5 bg-gradient-to-r from-violet-600 via-fuchsia-600 to-pink-600 px-4 pt-3 pb-3 text-white">
+      <div className="flex flex-col gap-2.5 bg-gradient-to-r from-primary via-fuchsia-600 to-pink-600 px-4 pt-3 pb-3 text-white">
         <div className="flex items-center justify-between gap-2">
           <div className="flex min-w-0 items-center gap-2.5">
             <AiOrb className="size-10 shadow-md">

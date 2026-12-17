@@ -68,8 +68,9 @@ const EMPTY_VALUES: CreateClientValues = {
 };
 
 const clientToFormValues = (client: IClient): CreateClientValues => ({
-  firstName: client.firstName || client.leadId?.firstName || "",
-  lastName: client.lastName || client.leadId?.lastName || "",
+  firstName: client.firstName || client.leadId?.name?.trim().split(/\s+/)[0] || "",
+  lastName:
+    client.lastName || client.leadId?.name?.trim().split(/\s+/).slice(1).join(" ") || "",
   email: client.email || client.leadId?.email || "",
   phone: client.phone || client.leadId?.phone || "",
   alternatePhone: client.alternatePhone ?? "",
@@ -423,7 +424,7 @@ export function ClientFormDialog({
             <Button
               type="submit"
               disabled={isSubmitting}
-              className="gap-2 bg-indigo-600 text-white transition-transform duration-200 hover:scale-[1.02] hover:bg-indigo-700"
+              className="gap-2 bg-primary text-white transition-transform duration-200 hover:scale-[1.02] hover:bg-primary/90"
             >
               {isSubmitting && <Loader2 className="h-4 w-4 animate-spin" />}
               {client ? "Update Client" : "Create Client"}

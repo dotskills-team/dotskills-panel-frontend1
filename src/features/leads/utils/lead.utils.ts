@@ -117,6 +117,7 @@ export const formatLeadSource = (source: LeadSource) => {
   return source.replaceAll("_", " ");
 };
 
+// Full name of a staff user (assignee, creator...). Leads themselves use `lead.name`.
 export const getLeadFullName = ({
   firstName,
   lastName,
@@ -143,6 +144,15 @@ export const buildLeadQuery = (filters: Record<string, unknown>) => {
 
 export const getInitials = (firstName?: string, lastName?: string) =>
   `${firstName?.charAt(0) ?? ""}${lastName?.charAt(0) ?? ""}`.toUpperCase();
+
+// Initials from a single full name: first letter of the first and last word.
+export const getNameInitials = (name?: string) => {
+  const words = (name ?? "").trim().split(/\s+/).filter(Boolean);
+  if (words.length === 0) return "";
+  const first = words[0].charAt(0);
+  const last = words.length > 1 ? words[words.length - 1].charAt(0) : "";
+  return `${first}${last}`.toUpperCase();
+};
 
 export const formatDate = (date?: string | Date | null, locale = "en-US") => {
   if (!date) return "-";

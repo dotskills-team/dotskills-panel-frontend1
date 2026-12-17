@@ -42,8 +42,7 @@ import {
   canConvertLead,
   formatCurrency,
   formatDateTime,
-  getInitials,
-  getLeadFullName,
+  getNameInitials,
 } from "@/features/leads/utils/lead.utils";
 import { LeadAttachmentForm } from "./lead-attachment-form";
 import { LeadAttachmentGallery } from "./lead-attachment-gallery";
@@ -91,12 +90,12 @@ export function LeadDetailsDrawer({
               <div className="flex items-center gap-3">
                 <Avatar className="h-12 w-12 ring-2 ring-primary/20">
                   <AvatarFallback className="bg-primary/10 font-semibold text-primary">
-                    {getInitials(lead.firstName, lead.lastName)}
+                    {getNameInitials(lead.name)}
                   </AvatarFallback>
                 </Avatar>
                 <div className="min-w-0">
                   <SheetTitle className="flex flex-wrap items-center gap-2 text-base">
-                    <span className="truncate">{getLeadFullName(lead)}</span>
+                    <span className="truncate">{lead.name}</span>
                     <Badge className={cn("text-[10px]", LEAD_STATUS_CONFIG[lead.status].className)}>
                       {LEAD_STATUS_CONFIG[lead.status].label}
                     </Badge>
@@ -121,7 +120,7 @@ export function LeadDetailsDrawer({
                   <User className="h-4 w-4" />
                   <span className="hidden sm:inline">Info</span>
                 </TabsTrigger>
-                <TabsTrigger value="notes" className="gap-1.5 data-[state=active]:text-amber-600">
+                <TabsTrigger value="notes" className="gap-1.5 data-[state=active]:text-warning">
                   <MessageSquare className="h-4 w-4" />
                   <span className="hidden sm:inline">Notes</span>
                   {lead.notes.length > 0 && (
@@ -139,7 +138,7 @@ export function LeadDetailsDrawer({
                     </Badge>
                   )}
                 </TabsTrigger>
-                <TabsTrigger value="timeline" className="gap-1.5 data-[state=active]:text-emerald-600">
+                <TabsTrigger value="timeline" className="gap-1.5 data-[state=active]:text-success">
                   <History className="h-4 w-4" />
                   <span className="hidden sm:inline">Timeline</span>
                 </TabsTrigger>
@@ -155,7 +154,7 @@ export function LeadDetailsDrawer({
                     <Button
                       size="sm"
                       onClick={() => onConvert(lead)}
-                      className="gap-2 duration-500 hover:cursor-pointer hover:scale-105 transition-transform transform ease-in-out hover:bg-cyan-800 text-white bg-indigo-600"
+                      className="gap-2 duration-500 hover:cursor-pointer hover:scale-105 transition-transform transform ease-in-out hover:bg-primary/90 text-white bg-primary"
                     >
                       <ArrowRightLeft className="h-4 w-4" />
                       Convert to Client
@@ -169,7 +168,7 @@ export function LeadDetailsDrawer({
                     Lead Information
                   </h3>
                   <Separator />
-                  <InfoRow label="Full Name" value={getLeadFullName(lead)} />
+                  <InfoRow label="Name" value={lead.name} />
                   <InfoRow
                     label="Email"
                     value={
@@ -231,7 +230,7 @@ export function LeadDetailsDrawer({
                     <InfoRow
                       label="Estimated Value"
                       value={
-                        <span className="font-semibold text-emerald-600">
+                        <span className="font-semibold text-success">
                           {formatCurrency(lead.estimatedValue)}
                         </span>
                       }

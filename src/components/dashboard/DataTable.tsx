@@ -63,7 +63,7 @@ export function DynamicDataTable<T>({
   return (
     <div className="space-y-4">
       {/* Table */}
-      <div className="rounded-md border">
+      <div className="overflow-hidden rounded-xl border border-border/60 bg-card shadow-card">
         <Table>
           <TableHeader>
             {table.getHeaderGroups().map((headerGroup) => (

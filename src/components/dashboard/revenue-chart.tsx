@@ -41,7 +41,7 @@ export function RevenueChart({ data = [], isLoading = false }: RevenueChartProps
   const chartData = data.length > 0 ? data : generateMockData();
 
   return (
-    <Card className="bg-gray-100 dark:bg-slate-950">
+    <Card className="bg-card">
       <CardHeader>
         <CardTitle>Revenue Overview</CardTitle>
         <CardDescription>Monthly revenue and expenses</CardDescription>
@@ -52,20 +52,20 @@ export function RevenueChart({ data = [], isLoading = false }: RevenueChartProps
             data={chartData}
             margin={{ top: 5, right: 30, left: 0, bottom: 5 }}
           >
-            <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--muted))" />
+            <CartesianGrid strokeDasharray="3 3" stroke="var(--border)" />
             <XAxis
               dataKey="date"
-              stroke="hsl(var(--muted-foreground))"
+              stroke="var(--muted-foreground)"
               style={{ fontSize: "0.875rem" }}
             />
             <YAxis
-              stroke="hsl(var(--muted-foreground))"
+              stroke="var(--muted-foreground)"
               style={{ fontSize: "0.875rem" }}
             />
             <Tooltip
               contentStyle={{
-                backgroundColor: "hsl(var(--card))",
-                border: "1px solid hsl(var(--border))",
+                backgroundColor: "var(--card)",
+                border: "1px solid var(--border)",
                 borderRadius: "0.5rem",
               }}
             />
@@ -73,7 +73,7 @@ export function RevenueChart({ data = [], isLoading = false }: RevenueChartProps
             <Line
               type="monotone"
               dataKey="revenue"
-              stroke="#6366f1"
+              stroke="var(--chart-1)"
               strokeWidth={2}
               dot={false}
               isAnimationActive={false}
@@ -81,7 +81,7 @@ export function RevenueChart({ data = [], isLoading = false }: RevenueChartProps
             <Line
               type="monotone"
               dataKey="expenses"
-              stroke="#ef4444"
+              stroke="var(--chart-5)"
               strokeWidth={2}
               dot={false}
               isAnimationActive={false}

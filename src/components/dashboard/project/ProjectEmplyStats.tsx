@@ -33,7 +33,7 @@ export function ProjectsEmptyState({
       ) : (
         <Button
           onClick={onAddProject}
-          className="gap-2 text-white bg-indigo-600 hover:bg-cyan-800"
+          className="gap-2 text-white bg-primary hover:bg-primary/90"
         >
           <Plus className="h-4 w-4" />
           Add Project

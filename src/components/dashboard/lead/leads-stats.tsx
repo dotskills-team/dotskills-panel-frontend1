@@ -143,7 +143,7 @@ const LEAD_STATUS_CONFIG: Record<
   [LeadStatus.PROPOSAL_SENT]: {
     label: "Proposal Sent",
     icon: <FileText className="h-3.5 w-3.5 text-white" />,
-    gradientClassName: "bg-gradient-to-br from-purple-400 to-purple-600",
+    gradientClassName: "bg-gradient-to-br from-primary to-primary/70",
   },
   [LeadStatus.CONFIRMED_MEETING]: {
     label: "Confirmed Meeting",
@@ -153,18 +153,18 @@ const LEAD_STATUS_CONFIG: Record<
   [LeadStatus.NEGOTIATION]: {
     label: "Negotiation",
     icon: <Handshake className="h-3.5 w-3.5 text-white" />,
-    gradientClassName: "bg-gradient-to-br from-orange-400 to-orange-600",
+    gradientClassName: "bg-gradient-to-br from-gold-deep to-gold-deep/80",
   },
   [LeadStatus.ON_HOLD]: {
     label: "On Hold",
-    icon: <PauseCircle className="h-3.5 w-3.5 text-gray-900" />,
+    icon: <PauseCircle className="h-3.5 w-3.5 text-foreground" />,
     gradientClassName: "bg-gradient-to-br from-yellow-300 to-yellow-500",
-    textClassName: "text-gray-900",
+    textClassName: "text-foreground",
   },
   [LeadStatus.WON]: {
     label: "Won",
     icon: <Trophy className="h-3.5 w-3.5 text-white" />,
-    gradientClassName: "bg-gradient-to-br from-indigo-400 to-indigo-600",
+    gradientClassName: "bg-gradient-to-br from-primary to-primary/70",
   },
   [LeadStatus.LOST]: {
     label: "Lost",
@@ -189,9 +189,9 @@ const CONTACT_STATUS_CONFIG: Record<
   },
   [LeadContactStatus.BUSY]: {
     label: "Busy",
-    icon: <PhoneCall className="h-3.5 w-3.5 text-gray-900" />,
-    gradientClassName: "bg-gradient-to-br from-amber-300 to-amber-500",
-    textClassName: "text-gray-900",
+    icon: <PhoneCall className="h-3.5 w-3.5 text-foreground" />,
+    gradientClassName: "bg-gradient-to-br from-gold-deep to-gold-deep/80",
+    textClassName: "text-foreground",
   },
   [LeadContactStatus.NEXT_CONTACT]: {
     label: "Next Contact",
@@ -221,7 +221,7 @@ const LEAD_TYPE_CONFIG: Record<
   [LeadType.SOFTWARE]: {
     label: "Software",
     icon: <Code2 className="h-4 w-4 text-white" />,
-    gradientClassName: "bg-gradient-to-br from-violet-500 to-purple-700",
+    gradientClassName: "bg-gradient-to-br from-primary to-primary/70",
   },
 };
 
@@ -234,11 +234,11 @@ export function LeadsStats({ stats, isLoading }: LeadsStatsProps) {
     <div className="flex flex-col gap-3">
       {/* Overview — headline numbers (Total, Converted, Rate + Website, Software) */}
       <div className="grid grid-cols-3 gap-2 sm:grid-cols-3 sm:gap-3 lg:grid-cols-5">
-        <FinanceStatCard title="Total Leads" value={totalCount.toLocaleString()} caption="All leads" icon={Users} tone="text-blue-100" gradient="from-blue-600 via-indigo-600 to-violet-600" loading={isLoading} />
+        <FinanceStatCard title="Total Leads" value={totalCount.toLocaleString()} caption="All leads" icon={Users} tone="text-blue-100" gradient="from-primary via-primary/90 to-primary/70" loading={isLoading} />
         <FinanceStatCard title="Converted" value={convertedCount.toLocaleString()} caption="Won leads" icon={CheckCircle2} tone="text-emerald-100" gradient="from-emerald-500 via-teal-600 to-cyan-700" loading={isLoading} />
-        <FinanceStatCard title="Conversion Rate" value={`${conversionRate.toFixed(1)}%`} caption="Leads converted" icon={TrendingUp} tone="text-amber-100" gradient="from-amber-500 via-orange-500 to-orange-600" loading={isLoading} />
+        <FinanceStatCard title="Conversion Rate" value={`${conversionRate.toFixed(1)}%`} caption="Leads converted" icon={TrendingUp} tone="text-amber-100" gradient="from-gold-deep via-gold-deep to-gold-deep/80" loading={isLoading} />
         <FinanceStatCard title="Website" value={(stats?.leadTypeCounts?.[LeadType.WEBSITE] ?? 0).toLocaleString()} caption="Website leads" icon={Globe} tone="text-rose-100" gradient="from-rose-500 via-pink-600 to-fuchsia-600" loading={isLoading} />
-        <FinanceStatCard title="Software" value={(stats?.leadTypeCounts?.[LeadType.SOFTWARE] ?? 0).toLocaleString()} caption="Software leads" icon={Code2} tone="text-violet-100" gradient="from-violet-600 via-purple-600 to-fuchsia-700" loading={isLoading} />
+        <FinanceStatCard title="Software" value={(stats?.leadTypeCounts?.[LeadType.SOFTWARE] ?? 0).toLocaleString()} caption="Software leads" icon={Code2} tone="text-violet-100" gradient="from-primary via-primary/85 to-fuchsia-700" loading={isLoading} />
       </div>
 
       {/* Row 1: Lead status pills */}

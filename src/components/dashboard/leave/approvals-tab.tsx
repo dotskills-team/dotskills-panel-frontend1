@@ -108,7 +108,7 @@ export function ApprovalsTab() {
             <Button variant="outline" onClick={() => setAdjustOpen(true)}>
               <Scale /> Adjust balance
             </Button>
-            <Button className="bg-indigo-600 text-white hover:bg-indigo-500" onClick={() => setCreateOpen(true)}>
+            <Button className="bg-primary text-white hover:bg-primary" onClick={() => setCreateOpen(true)}>
               <UserPlus /> Add leave for staff
             </Button>
           </div>
@@ -141,7 +141,7 @@ export function ApprovalsTab() {
             <div className="overflow-x-auto">
               <table className="w-full min-w-190 text-sm">
                 <thead>
-                  <tr className="border-b bg-indigo-600 text-left text-xs text-white">
+                  <tr className="border-b bg-primary text-left text-xs text-white">
                     <th className="p-3 font-medium">Staff</th>
                     <th className="p-3 font-medium">Type</th>
                     <th className="p-3 font-medium">Dates</th>
@@ -214,7 +214,7 @@ export function ApprovalsTab() {
                                 ) : (
                                   <Button
                                     size="sm"
-                                    className="bg-emerald-600 text-white hover:bg-emerald-500"
+                                    className="bg-emerald-600 text-white hover:bg-success"
                                     disabled={approve.isPending}
                                     onClick={() => (overBalance ? setExtraTarget(r) : quickApprove(r))}
                                   >

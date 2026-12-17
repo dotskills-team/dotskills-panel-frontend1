@@ -94,14 +94,14 @@ export function CommissionFields({
 
                 <div className="flex flex-col justify-center gap-0.5 rounded-md border bg-background px-3 py-2">
                     <span className="text-xs text-muted-foreground">Commission Amount</span>
-                    <span className="text-sm font-semibold text-emerald-600 dark:text-emerald-400">
+                    <span className="text-sm font-semibold text-success">
                         {staffId ? formatCurrency(amount) : "—"}
                     </span>
                 </div>
             </div>
 
             {staffId && !(budget > 0) && (
-                <p className="text-xs text-amber-600 dark:text-amber-400">
+                <p className="text-xs text-warning">
                     Add a project value to calculate the commission amount.
                 </p>
             )}

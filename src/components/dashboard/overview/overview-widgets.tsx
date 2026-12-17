@@ -58,12 +58,12 @@ import { cn } from "@/lib/utils";
 
 // Full class names so Tailwind picks them up.
 const TONE_GRADIENT: Record<DashboardTone, string> = {
-  indigo: "from-indigo-600 via-indigo-600 to-violet-600",
+  indigo: "from-primary via-primary/85 to-primary/70",
   emerald: "from-emerald-500 via-teal-600 to-cyan-700",
   rose: "from-rose-500 via-pink-600 to-fuchsia-600",
-  amber: "from-amber-500 via-orange-500 to-red-500",
-  violet: "from-violet-600 via-purple-600 to-fuchsia-700",
-  sky: "from-sky-500 via-blue-600 to-indigo-700",
+  amber: "from-gold-deep via-gold-deep to-red-500",
+  violet: "from-primary via-primary/85 to-fuchsia-700",
+  sky: "from-sky-500 via-blue-600 to-primary/70",
   teal: "from-teal-500 via-cyan-600 to-sky-700",
   blue: "from-blue-500 via-blue-600 to-blue-800",
 };
@@ -103,7 +103,7 @@ const KPI_ICONS: Record<string, LucideIcon> = {
   dueSoon: CalendarClock,
 };
 
-const PALETTE = ["#6366f1", "#10b981", "#f43f5e", "#f59e0b", "#0ea5e9", "#8b5cf6", "#14b8a6", "#ec4899"];
+const PALETTE = ["var(--chart-1)", "var(--chart-2)", "var(--chart-3)", "var(--chart-4)", "var(--chart-5)", "var(--primary)", "var(--success)", "var(--info)"];
 
 const formatValue = (value: number, format: DashboardKpi["format"]) => {
   if (format === "currency") return formatMoney(value);
@@ -155,10 +155,10 @@ const tooltipTextProps = {
 };
 
 const legendText = (value: string) => (
-  <span className="text-slate-700 dark:text-slate-200">{value}</span>
+  <span className="text-muted-foreground">{value}</span>
 );
 
-const CHART_TEXT = "text-slate-600 dark:text-slate-300";
+const CHART_TEXT = "text-muted-foreground";
 
 const axisTick = { fill: "currentColor", fontSize: 12 };
 
@@ -220,7 +220,7 @@ export function BreakdownCard({ breakdown }: { breakdown: DashboardBreakdown }) 
   const total = breakdown.items.reduce((sum, item) => sum + item.value, 0);
 
   return (
-    <Card className="gap-4">
+    <Card className="hover-lift gap-4">
       <CardHeader>
         <CardTitle className="text-base">{breakdown.title}</CardTitle>
       </CardHeader>
@@ -298,7 +298,7 @@ export function ListCard({ list }: { list: DashboardList }) {
   const money = list.valueFormat !== "number";
 
   return (
-    <Card className="gap-4">
+    <Card className="hover-lift gap-4">
       <CardHeader>
         <CardTitle className="text-base">{list.title}</CardTitle>
       </CardHeader>
@@ -345,7 +345,12 @@ export function EmptyState({ text }: { text: string }) {
 }
 
 export function SectionTitle({ children }: { children: ReactNode }) {
-  return <h2 className="text-lg font-semibold tracking-tight">{children}</h2>;
+  return (
+    <h2 className="flex items-center gap-2 text-lg font-semibold tracking-tight">
+      <span aria-hidden="true" className="h-4 w-1 rounded-full bg-gold-deep" />
+      {children}
+    </h2>
+  );
 }
 
 export function OverviewSkeleton() {

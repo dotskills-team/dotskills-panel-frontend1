@@ -118,11 +118,11 @@ const STAT_CARDS: {
 }[] = [
     { key: "total", label: "Total Projects", icon: FolderKanban, linear: "from-blue-600 to-blue-500" },
     { key: "Planning", label: "Planning", icon: ListChecks, linear: "from-slate-800 to-slate-700" },
-    { key: "InProgress", label: "In Progress", icon: Clock, linear: "from-orange-600 to-orange-500" },
-    { key: "QaTesting", label: "QA Testing", icon: ListChecks, linear: "from-violet-700 to-purple-500" },
+    { key: "InProgress", label: "In Progress", icon: Clock, linear: "from-gold-deep to-gold-deep/80" },
+    { key: "QaTesting", label: "QA Testing", icon: ListChecks, linear: "from-primary to-primary/70" },
     { key: "OnHold", label: "On Hold", icon: PauseCircle, linear: "from-red-700 to-rose-500" },
     { key: "Completed", label: "Completed", icon: CheckCircle2, linear: "from-green-700 to-emerald-500" },
-    { key: "DoneDue", label: "Done & Due", icon: Wallet, linear: "from-purple-700 to-fuchsia-500" },
+    { key: "DoneDue", label: "Done & Due", icon: Wallet, linear: "from-primary to-fuchsia-500" },
     { key: "Delivered", label: "Delivered", icon: PackageCheck, linear: "from-teal-700 to-cyan-500" },
 ];
 
@@ -451,7 +451,7 @@ const MyAssignedProjects = () => {
                 <div className="overflow-x-auto">
                     <Table>
                         <TableHeader>
-                            <TableRow className="bg-indigo-500 hover:bg-indigo-500">
+                            <TableRow className="bg-primary hover:bg-primary">
                                 <TableHead className="w-15 text-xs font-semibold text-white">
                                     <SortableHead field="priority" label="Pri" />
                                 </TableHead>

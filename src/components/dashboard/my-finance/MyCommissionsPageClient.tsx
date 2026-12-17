@@ -76,11 +76,11 @@ export function MyCommissionsPageClient() {
                                                     <td className="px-4 py-3 font-medium">
                                                         {formatCurrency(row.commissionAmount)}
                                                     </td>
-                                                    <td className="px-4 py-3 text-emerald-600 dark:text-emerald-400">
+                                                    <td className="px-4 py-3 text-success">
                                                         {formatCurrency(row.earnedAmount)}
                                                     </td>
                                                     <td className="px-4 py-3">{formatCurrency(row.paidAmount)}</td>
-                                                    <td className="px-4 py-3 text-amber-600 dark:text-amber-400">
+                                                    <td className="px-4 py-3 text-warning">
                                                         {formatCurrency(row.dueAmount)}
                                                     </td>
                                                 </tr>

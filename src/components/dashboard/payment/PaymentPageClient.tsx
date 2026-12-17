@@ -37,10 +37,10 @@ const STATUS_OPTIONS: { value: FinancialPaymentStatus; label: string }[] = [
 ];
 
 const statusClass: Record<string, string> = {
-    COMPLETE: "bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-400",
-    PARTIAL: "bg-amber-100 text-amber-700 dark:bg-amber-950 dark:text-amber-400",
-    ADVANCED: "bg-sky-100 text-sky-700 dark:bg-sky-950 dark:text-sky-400",
-    DUE: "bg-rose-100 text-rose-700 dark:bg-rose-950 dark:text-rose-400",
+    COMPLETE: "bg-success-soft text-success",
+    PARTIAL: "bg-warning-soft text-warning",
+    ADVANCED: "bg-info-soft text-info",
+    DUE: "bg-destructive-soft text-destructive",
 };
 
 export function PaymentsPageClient() {
@@ -91,7 +91,7 @@ export function PaymentsPageClient() {
             </div>
 
             {/* Filters */}
-            <Card className="bg-slate-100 dark:bg-slate-950 p-0">
+            <Card className="bg-muted p-0">
                 <CardContent className="flex flex-col gap-3 p-4 lg:flex-row lg:flex-wrap lg:items-end">
                     <div className="flex flex-col gap-1 lg:w-56">
                         <label className="text-xs text-muted-foreground">Account</label>
@@ -172,15 +172,15 @@ export function PaymentsPageClient() {
 
             {/* Summary */}
             <div className="grid grid-cols-3 gap-2 sm:grid-cols-2 sm:gap-3 lg:grid-cols-4">
-                <FinanceStatCard title="Total Amount" value={money(summary?.totalAmount)} caption="All received payments" icon={Banknote} tone="text-blue-100" gradient="from-blue-600 via-indigo-600 to-violet-600" />
+                <FinanceStatCard title="Total Amount" value={money(summary?.totalAmount)} caption="All received payments" icon={Banknote} tone="text-blue-100" gradient="from-primary via-primary/90 to-primary/70" />
                 <FinanceStatCard title="Total Payments" value={String(summary?.totalPayments ?? 0)} caption="Payment records" icon={Receipt} tone="text-emerald-100" gradient="from-emerald-500 via-teal-600 to-cyan-700" />
 
                 {byAccount.map((acc, i) => {
                     const palette = [
-                        ["text-amber-100", "from-amber-500 via-orange-500 to-orange-600"],
+                        ["text-amber-100", "from-gold-deep via-gold-deep to-gold-deep/80"],
                         ["text-rose-100", "from-rose-500 via-pink-600 to-fuchsia-600"],
-                        ["text-violet-100", "from-violet-600 via-purple-600 to-fuchsia-700"],
-                        ["text-blue-100", "from-blue-600 via-indigo-600 to-violet-600"],
+                        ["text-violet-100", "from-primary via-primary/85 to-fuchsia-700"],
+                        ["text-blue-100", "from-primary via-primary/90 to-primary/70"],
                     ][i % 4];
                     return (
                         <div
@@ -213,7 +213,7 @@ export function PaymentsPageClient() {
             </div>
 
             {/* Table */}
-            <Card className="bg-slate-100 dark:bg-slate-950 p-0">
+            <Card className="bg-muted p-0">
                 <CardContent className="flex flex-col gap-4 p-0">
                     {isError ? (
                         <div className="m-4 rounded-lg border border-destructive/30 bg-destructive/5 p-4 text-sm text-destructive">
@@ -234,7 +234,7 @@ export function PaymentsPageClient() {
                         <div className="overflow-x-auto">
                             <table className="w-full min-w-190 text-sm">
                                 <thead>
-                                    <tr className="*:text-white bg-indigo-600 border-b text-left text-xs">
+                                    <tr className="bg-muted/50 border-b text-left text-xs">
                                         <th className="p-3 font-medium">Date</th>
                                         <th className="p-3 font-medium">Project</th>
                                         <th className="p-3 font-medium">Client</th>

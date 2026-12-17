@@ -49,10 +49,10 @@ export function ClientsTrashTable({
   onPermanentlyDelete,
 }: ClientsTrashTableProps) {
   return (
-    <div className="overflow-hidden rounded-xl border border-border/70 bg-gray-100 dark:bg-slate-950 shadow-sm">
+    <div className="overflow-hidden rounded-xl border border-border/70 bg-card shadow-sm">
       <Table>
         <TableHeader>
-          <TableRow className="hover:bg-cyan-800 *:text-white bg-indigo-600">
+          <TableRow className="bg-muted/50 hover:bg-muted/50">
             <TableHead>Client</TableHead>
             <TableHead>Company</TableHead>
             <TableHead>Contact</TableHead>
@@ -96,7 +96,7 @@ export function ClientsTrashTable({
                         <span className="truncate text-sm font-medium text-foreground">
                           {getClientFullName(client)}
                         </span>
-                        <span className="truncate text-xs text-gray-800 dark:text-gray-200">
+                        <span className="truncate text-xs text-foreground">
                           {client.clientCode}
                         </span>
                       </div>
@@ -104,20 +104,20 @@ export function ClientsTrashTable({
                   </TableCell>
 
                   <TableCell>
-                    <span className="text-sm text-gray-800 dark:text-gray-200">
+                    <span className="text-sm text-foreground">
                       {client.companyName || "—"}
                     </span>
                   </TableCell>
 
                   <TableCell>
-                    <div className="flex flex-col gap-0.5 text-xs text-gray-800 dark:text-gray-200">
+                    <div className="flex flex-col gap-0.5 text-xs text-foreground">
                       <span>{client.leadId?.phone || "—"}</span>
                       <span className="truncate">{client.leadId?.email || "—"}</span>
                     </div>
                   </TableCell>
 
                   <TableCell>
-                    <span className="text-sm text-gray-800 dark:text-gray-200">
+                    <span className="text-sm text-foreground">
                       {client.accountManager
                         ? getClientFullName(client.accountManager as any)
                         : "Unassigned"}
@@ -125,13 +125,13 @@ export function ClientsTrashTable({
                   </TableCell>
 
                   <TableCell>
-                    <span className="text-sm text-gray-800 dark:text-gray-200">
+                    <span className="text-sm text-foreground">
                       {client.deletedBy ? getClientFullName(client.deletedBy as any) : "—"}
                     </span>
                   </TableCell>
 
                   <TableCell>
-                    <span className="text-xs text-gray-800 dark:text-gray-200">
+                    <span className="text-xs text-foreground">
                       {formatDeletedDate(client.deletedAt)}
                     </span>
                   </TableCell>

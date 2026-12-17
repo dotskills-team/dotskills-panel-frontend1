@@ -105,11 +105,11 @@ export function KpiExtraItemsField({ control, register, errors, disabled }: Prop
                 aria-label={`Remove extra item ${index + 1}`}
                 onClick={() => remove(index)}
               >
-                <Trash2 className="h-4 w-4 text-red-500" />
+                <Trash2 className="h-4 w-4 text-destructive" />
               </Button>
             </div>
             {rowErrors && (
-              <p className="text-xs text-red-500">
+              <p className="text-xs text-destructive">
                 {rowErrors.name?.message ?? rowErrors.target?.message}
               </p>
             )}
@@ -118,7 +118,7 @@ export function KpiExtraItemsField({ control, register, errors, disabled }: Prop
       })}
 
       {!Array.isArray(itemErrors) && itemErrors?.message && (
-        <p className="text-xs text-red-500">{itemErrors.message}</p>
+        <p className="text-xs text-destructive">{itemErrors.message}</p>
       )}
     </div>
   );

@@ -38,7 +38,7 @@
 // }: CreateUserDialogProps) {
 //   return (
 //     <Dialog open={open} onOpenChange={onOpenChange}>
-//       <DialogContent className="bg-gray-100 dark:bg-slate-950 max-w-2xl">
+//       <DialogContent className="bg-card max-w-2xl">
 //         <DialogHeader>
 //           <DialogTitle>Create New User</DialogTitle>
 //           <DialogDescription>
@@ -77,7 +77,7 @@
 // }: UpdateUserDialogProps) {
 //   return (
 //     <Dialog open={open} onOpenChange={onOpenChange}>
-//       <DialogContent className="bg-gray-100 dark:bg-slate-950 max-w-2xl">
+//       <DialogContent className="bg-card max-w-2xl">
 //         <DialogHeader>
 //           <DialogTitle>Edit User</DialogTitle>
 //           <DialogDescription>
@@ -254,7 +254,7 @@ export function CreateUserDialog({
 }: CreateUserDialogProps) {
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="bg-gray-100 dark:bg-slate-950 max-w-2xl">
+      <DialogContent className="bg-card max-w-2xl">
         <DialogHeader>
           <DialogTitle>Create New User</DialogTitle>
           <DialogDescription>
@@ -298,7 +298,7 @@ export function UpdateUserDialog({
 }: UpdateUserDialogProps) {
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="bg-gray-100 dark:bg-slate-950 max-w-2xl">
+      <DialogContent className="bg-card max-w-2xl">
         <DialogHeader>
           <DialogTitle>Edit User</DialogTitle>
           <DialogDescription>

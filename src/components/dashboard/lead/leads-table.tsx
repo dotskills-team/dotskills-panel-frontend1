@@ -49,7 +49,7 @@ interface LeadsTableProps {
 
 const SORTABLE_COLUMNS = new Set(["lead", "status", "priority", "createdAt"]);
 const COLUMN_TO_FIELD: Record<string, string> = {
-  lead: "firstName",
+  lead: "name",
   status: "status",
   priority: "priority",
   createdAt: "createdAt",
@@ -127,8 +127,8 @@ export function LeadsTable({
   };
 
   return (
-    <div className="rounded-lg border-2 border-slate-100 dark:border-slate-900">
-      <div className="bg-gray-100 dark:bg-slate-950 flex items-center justify-end border-b px-4 py-2">
+    <div className="rounded-lg border-2 border-border">
+      <div className="bg-card flex items-center justify-end border-b px-4 py-2">
         <LeadsColumnVisibility table={table} />
       </div>
 
@@ -143,11 +143,11 @@ export function LeadsTable({
           onAddLead={onAddLead}
         />
       ) : (
-        <div className="overflow-x-auto bg-gray-100 dark:bg-slate-950">
+        <div className="overflow-x-auto bg-card">
           <Table>
             <TableHeader>
               {table.getHeaderGroups().map((headerGroup) => (
-                <TableRow key={headerGroup.id} className="hover:bg-cyan-800 *:text-white bg-indigo-600">
+                <TableRow key={headerGroup.id} className="bg-muted/50 hover:bg-muted/50">
                   {headerGroup.headers.map((header) => (
                     <TableHead key={header.id} style={{ width: header.getSize() }}>
                       {header.isPlaceholder ? null : SORTABLE_COLUMNS.has(

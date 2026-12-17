@@ -74,7 +74,7 @@ export const LEAD_STATUS_CONFIG: Record<
     value: LeadStatus.NEW,
     variant: "secondary",
     className:
-      "bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-200",
+      "bg-muted text-muted-foreground",
   },
 
   CONTACTED: {
@@ -82,7 +82,7 @@ export const LEAD_STATUS_CONFIG: Record<
     value: LeadStatus.CONTACTED,
     variant: "info",
     className:
-      "bg-blue-100 text-blue-700 dark:bg-blue-900/30 dark:text-blue-300",
+      "bg-info-soft text-info",
   },
 
   QUALIFIED: {
@@ -90,7 +90,7 @@ export const LEAD_STATUS_CONFIG: Record<
     value: LeadStatus.QUALIFIED,
     variant: "success",
     className:
-      "bg-emerald-100 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-300",
+      "bg-success-soft text-success",
   },
 
   PROPOSAL_SENT: {
@@ -98,7 +98,7 @@ export const LEAD_STATUS_CONFIG: Record<
     value: LeadStatus.PROPOSAL_SENT,
     variant: "warning",
     className:
-      "bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-300",
+      "bg-warning-soft text-warning",
   },
 
   NEGOTIATION: {
@@ -106,7 +106,7 @@ export const LEAD_STATUS_CONFIG: Record<
     value: LeadStatus.NEGOTIATION,
     variant: "warning",
     className:
-      "bg-orange-100 text-orange-700 dark:bg-orange-900/30 dark:text-orange-300",
+      "bg-warning-soft text-warning",
   },
 
   ON_HOLD: {
@@ -114,14 +114,14 @@ export const LEAD_STATUS_CONFIG: Record<
     value: LeadStatus.ON_HOLD,
     variant: "outline",
     className:
-      "bg-zinc-100 text-zinc-700 dark:bg-zinc-800 dark:text-zinc-200",
+      "bg-muted text-muted-foreground",
   },
   CONFIRMED_MEETING: {
   label: "Confirmed Meeting",
   value: LeadStatus.CONFIRMED_MEETING,
   variant: "success",
   className:
-    "bg-violet-100 text-violet-700 dark:bg-violet-900/30 dark:text-violet-300",
+    "bg-accent text-accent-foreground",
 },
 
   WON: {
@@ -129,7 +129,7 @@ export const LEAD_STATUS_CONFIG: Record<
     value: LeadStatus.WON,
     variant: "success",
     className:
-      "bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-300",
+      "bg-success-soft text-success",
   },
 
   LOST: {
@@ -137,7 +137,7 @@ export const LEAD_STATUS_CONFIG: Record<
     value: LeadStatus.LOST,
     variant: "destructive",
     className:
-      "bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-300",
+      "bg-destructive-soft text-destructive",
   },
 };
 
@@ -186,7 +186,7 @@ export const LEAD_PRIORITY_CONFIG: Record<
     value: LeadPriority.LOW,
     variant: "secondary",
     className:
-      "bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-200",
+      "bg-muted text-muted-foreground",
   },
 
   MEDIUM: {
@@ -194,7 +194,7 @@ export const LEAD_PRIORITY_CONFIG: Record<
     value: LeadPriority.MEDIUM,
     variant: "default",
     className:
-      "bg-blue-100 text-blue-700 dark:bg-blue-900/30 dark:text-blue-300",
+      "bg-info-soft text-info",
   },
 
   HIGH: {
@@ -202,7 +202,7 @@ export const LEAD_PRIORITY_CONFIG: Record<
     value: LeadPriority.HIGH,
     variant: "warning",
     className:
-      "bg-orange-100 text-orange-700 dark:bg-orange-900/30 dark:text-orange-300",
+      "bg-warning-soft text-warning",
   },
 
   URGENT: {
@@ -210,7 +210,7 @@ export const LEAD_PRIORITY_CONFIG: Record<
     value: LeadPriority.URGENT,
     variant: "destructive",
     className:
-      "bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-300",
+      "bg-destructive-soft text-destructive",
   },
 };
 

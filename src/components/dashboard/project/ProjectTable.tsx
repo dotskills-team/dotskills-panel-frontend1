@@ -133,8 +133,8 @@ export function ProjectsTable({
   };
 
   return (
-    <div className="rounded-lg border-2 border-slate-100 dark:border-slate-900">
-      <div className="flex items-center justify-end border-b bg-gray-100 px-4 py-2 dark:bg-slate-950">
+    <div className="rounded-lg border-2 border-border">
+      <div className="flex items-center justify-end border-b bg-muted px-4 py-2">
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
             <Button variant="outline" size="sm" className="gap-2">
@@ -171,13 +171,13 @@ export function ProjectsTable({
           onAddProject={onAddProject}
         />
       ) : (
-        <div className="overflow-x-auto bg-gray-100 dark:bg-slate-950">
+        <div className="overflow-x-auto bg-card">
           <Table>
             <TableHeader>
               {table.getHeaderGroups().map((headerGroup) => (
                 <TableRow
                   key={headerGroup.id}
-                  className="bg-indigo-600 *:text-white hover:bg-cyan-800"
+                  className="bg-muted/50 hover:bg-muted/50"
                 >
                   {headerGroup.headers.map((header) => (
                     <TableHead key={header.id} style={{ width: header.getSize() }}>

@@ -18,9 +18,7 @@ export function AuthCard({
   return (
     <div
       className={cn(
-        "w-full rounded-2xl border border-border/70 bg-card/60 p-6 backdrop-blur-sm sm:p-8",
-        "shadow-[0_1px_2px_rgba(0,0,0,0.04),0_12px_32px_-16px_rgba(0,0,0,0.12)]",
-        "dark:shadow-[0_1px_2px_rgba(0,0,0,0.2),0_20px_40px_-20px_rgba(0,0,0,0.55)]",
+        "glass w-full rounded-2xl bg-card/70 p-6 shadow-pop sm:p-8",
         className,
       )}
     >

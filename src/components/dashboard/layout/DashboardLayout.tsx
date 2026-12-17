@@ -30,8 +30,8 @@ export function DashboardLayout({ children }: DashboardLayoutProps) {
 
         {/* Main Content Area: the window is the only vertical scroller (no nested
             overflow container, which produced a second scrollbar) */}
-        <div className="bg-gray-100 dark:bg-slate-950 min-w-0 flex-1">
-          <div className="flex min-w-0 flex-col gap-4 p-3 sm:p-4">
+        <div className="min-w-0 flex-1 bg-background">
+          <div className="animate-fade-up flex min-w-0 flex-col gap-4 p-3 sm:p-5">
             {children}
           </div>
         </div>

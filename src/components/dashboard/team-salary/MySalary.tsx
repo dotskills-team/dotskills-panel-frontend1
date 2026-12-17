@@ -94,8 +94,8 @@ const STATUS_LABELS: Record<string, string> = {
 const STATUS_BADGE: Record<string, string> = {
     PENDING: "border-yellow-500/40 bg-yellow-500/10 text-yellow-300",
     PARTIAL: "border-orange-500/40 bg-orange-500/10 text-orange-300",
-    PAID: "border-green-500/40 bg-green-500/10 text-green-300",
-    CANCELLED: "border-red-500/40 bg-red-500/10 text-red-300",
+    PAID: "border-green-500/40 bg-success/10 text-green-300",
+    CANCELLED: "border-red-500/40 bg-destructive/10 text-red-300",
 };
 
 // "BANK_TRANSFER" -> "Bank Transfer"
@@ -152,12 +152,12 @@ const STAT_CARDS: {
     linear: string;
     isMoney?: boolean;
 }[] = [
-    { key: "totalSalary", label: "Total Salary", icon: Wallet, linear: "from-purple-600 to-purple-500", isMoney: true },
+    { key: "totalSalary", label: "Total Salary", icon: Wallet, linear: "from-primary to-primary/70", isMoney: true },
     { key: "totalPaid", label: "Total Paid", icon: HandCoins, linear: "from-green-600 to-emerald-500", isMoney: true },
     { key: "totalDue", label: "Total Due", icon: ReceiptText, linear: "from-red-600 to-rose-500", isMoney: true },
     { key: "total", label: "Total Records", icon: FileText, linear: "from-blue-600 to-blue-500" },
-    { key: "Pending", label: "Pending", icon: Clock, linear: "from-yellow-600 to-amber-500" },
-    { key: "Partial", label: "Partial", icon: PieChart, linear: "from-orange-600 to-orange-500" },
+    { key: "Pending", label: "Pending", icon: Clock, linear: "from-yellow-600 to-gold-deep/80" },
+    { key: "Partial", label: "Partial", icon: PieChart, linear: "from-gold-deep to-gold-deep/80" },
     { key: "Paid", label: "Paid", icon: CheckCircle2, linear: "from-teal-700 to-cyan-500" },
 ];
 
@@ -196,7 +196,7 @@ const SalaryDetailsDialog = ({
     return (
         <Dialog open={!!salary} onOpenChange={(open) => !open && onClose()}>
             <DialogContent className="max-w-xl overflow-hidden p-0">
-                <div className="bg-linear-to-br from-indigo-600 to-cyan-700 px-6 py-5 text-white">
+                <div className="bg-linear-to-br from-primary to-cyan-700 px-6 py-5 text-white">
                     <DialogHeader>
                         <div className="flex items-start justify-between gap-4">
                             <DialogTitle className="text-xl font-semibold text-white">
@@ -221,8 +221,8 @@ const SalaryDetailsDialog = ({
                                 value={formatCurrency(salary.extraAmount)}
                             />
                             <Field label="Total" value={formatCurrency(salary.totalAmount)} />
-                            <Field label="Paid" value={formatCurrency(salary.paidAmount)} className="text-green-500" />
-                            <Field label="Due" value={formatCurrency(salary.dueAmount)} className="text-red-500" />
+                            <Field label="Paid" value={formatCurrency(salary.paidAmount)} className="text-success" />
+                            <Field label="Due" value={formatCurrency(salary.dueAmount)} className="text-destructive" />
                         </div>
 
                         {salary.note && (
@@ -582,7 +582,7 @@ const MySalaries = () => {
                 <div className="overflow-x-auto">
                     <Table>
                         <TableHeader>
-                            <TableRow className="bg-indigo-500 hover:bg-indigo-500">
+                            <TableRow className="bg-primary hover:bg-primary">
                                 <TableHead className="text-xs font-semibold text-white">
                                     <SortableHead field="period" label="Month" />
                                 </TableHead>
@@ -705,7 +705,7 @@ const MySalaries = () => {
                                         )}
 
                                         {visible.paid && (
-                                            <TableCell className="whitespace-nowrap text-sm text-green-500">
+                                            <TableCell className="whitespace-nowrap text-sm text-success">
                                                 {formatCurrency(s.paidAmount)}
                                             </TableCell>
                                         )}
@@ -714,8 +714,8 @@ const MySalaries = () => {
                                             <TableCell
                                                 className={`whitespace-nowrap text-sm ${
                                                     s.dueAmount > 0 && s.status !== "CANCELLED"
-                                                        ? "text-red-500"
-                                                        : "text-green-500"
+                                                        ? "text-destructive"
+                                                        : "text-success"
                                                 }`}
                                             >
                                                 {formatCurrency(s.dueAmount)}

@@ -39,10 +39,10 @@ export function ActivityFeed({
   const displayItems = items.slice(0, maxItems);
 
   const typeColors = {
-    success: "bg-green-50 dark:bg-green-950/20 text-green-600 dark:text-green-400",
-    warning: "bg-amber-50 dark:bg-amber-950/20 text-amber-600 dark:text-amber-400",
-    info: "bg-blue-50 dark:bg-blue-950/20 text-blue-600 dark:text-blue-400",
-    default: "bg-gray-50 dark:bg-gray-900/20 text-gray-600 dark:text-gray-400",
+    success: "bg-success-soft text-success",
+    warning: "bg-warning-soft text-warning",
+    info: "bg-info-soft text-info",
+    default: "bg-muted/50 text-muted-foreground",
   };
 
   return (

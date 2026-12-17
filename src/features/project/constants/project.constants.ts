@@ -32,7 +32,7 @@ export const PROJECT_STATUS_CONFIG: Record<
     value: ProjectStatus.PLANNING,
     variant: "secondary",
     className:
-      "bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-200",
+      "bg-muted text-muted-foreground",
   },
 
   IN_PROGRESS: {
@@ -40,7 +40,7 @@ export const PROJECT_STATUS_CONFIG: Record<
     value: ProjectStatus.IN_PROGRESS,
     variant: "info",
     className:
-      "bg-blue-100 text-blue-700 dark:bg-blue-900/30 dark:text-blue-300",
+      "bg-info-soft text-info",
   },
 
   QA_TESTING: {
@@ -48,7 +48,7 @@ export const PROJECT_STATUS_CONFIG: Record<
     value: ProjectStatus.QA_TESTING,
     variant: "info",
     className:
-      "bg-violet-100 text-violet-700 dark:bg-violet-900/30 dark:text-violet-300",
+      "bg-accent text-accent-foreground",
   },
 
   ON_HOLD: {
@@ -56,7 +56,7 @@ export const PROJECT_STATUS_CONFIG: Record<
     value: ProjectStatus.ON_HOLD,
     variant: "warning",
     className:
-      "bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-300",
+      "bg-warning-soft text-warning",
   },
 
   COMPLETED: {
@@ -64,7 +64,7 @@ export const PROJECT_STATUS_CONFIG: Record<
     value: ProjectStatus.COMPLETED,
     variant: "success",
     className:
-      "bg-emerald-100 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-300",
+      "bg-success-soft text-success",
   },
 
   CANCELLED: {
@@ -72,28 +72,28 @@ export const PROJECT_STATUS_CONFIG: Record<
     value: ProjectStatus.CANCELLED,
     variant: "destructive",
     className:
-      "bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-300",
+      "bg-destructive-soft text-destructive",
   },
     DONE_DUE: {
     label: "Done & Due",
     value: ProjectStatus.DONE_DUE,
     variant: "warning",
     className:
-      "bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-300",
+      "bg-warning-soft text-warning",
   },
       DELIVERED: {
     label: "Delivered",
     value: ProjectStatus.DELIVERED,
     variant: "success",
     className:
-      "bg-emerald-100 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-300",
+      "bg-success-soft text-success",
   },
   PENDING: {
     label: "Pending",
     value: ProjectStatus.PENDING,
     variant: "warning",
     className:
-      "bg-emerald-100 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-300",
+      "bg-success-soft text-success",
   },
 };
 
@@ -118,7 +118,7 @@ export const PROJECT_TYPE_CONFIG: Record<
     value: ProjectType.WORDPRESS,
     variant: "info",
     className:
-      "bg-blue-100 text-blue-700 dark:bg-blue-900/30 dark:text-blue-300",
+      "bg-info-soft text-info",
   },
 
   MERN: {
@@ -126,7 +126,7 @@ export const PROJECT_TYPE_CONFIG: Record<
     value: ProjectType.MERN,
     variant: "success",
     className:
-      "bg-emerald-100 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-300",
+      "bg-success-soft text-success",
   },
 
   PERN: {
@@ -134,7 +134,7 @@ export const PROJECT_TYPE_CONFIG: Record<
     value: ProjectType.PERN,
     variant: "success",
     className:
-      "bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-300",
+      "bg-success-soft text-success",
   },
 
   NEXT_JS: {
@@ -142,7 +142,7 @@ export const PROJECT_TYPE_CONFIG: Record<
     value: ProjectType.NEXT_JS,
     variant: "default",
     className:
-      "bg-zinc-100 text-zinc-700 dark:bg-zinc-800 dark:text-zinc-200",
+      "bg-muted text-muted-foreground",
   },
 
   SHOPIFY: {
@@ -150,7 +150,7 @@ export const PROJECT_TYPE_CONFIG: Record<
     value: ProjectType.SHOPIFY,
     variant: "warning",
     className:
-      "bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-300",
+      "bg-warning-soft text-warning",
   },
 
   LARAVEL: {
@@ -158,7 +158,7 @@ export const PROJECT_TYPE_CONFIG: Record<
     value: ProjectType.LARAVEL,
     variant: "destructive",
     className:
-      "bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-300",
+      "bg-destructive-soft text-destructive",
   },
 
   PHP: {
@@ -166,7 +166,7 @@ export const PROJECT_TYPE_CONFIG: Record<
     value: ProjectType.PHP,
     variant: "info",
     className:
-      "bg-indigo-100 text-indigo-700 dark:bg-indigo-900/30 dark:text-indigo-300",
+      "bg-accent text-accent-foreground",
   },
 
   MOBILE_APP: {
@@ -174,7 +174,7 @@ export const PROJECT_TYPE_CONFIG: Record<
     value: ProjectType.MOBILE_APP,
     variant: "secondary",
     className:
-      "bg-purple-100 text-purple-700 dark:bg-purple-900/30 dark:text-purple-300",
+      "bg-accent text-accent-foreground",
   },
 
   UI_UX: {
@@ -218,7 +218,7 @@ export const PROJECT_TYPE_CONFIG: Record<
     value: ProjectType.OTHER,
     variant: "outline",
     className:
-      "bg-zinc-100 text-zinc-700 dark:bg-zinc-800 dark:text-zinc-200",
+      "bg-muted text-muted-foreground",
   },
 };
 
@@ -234,25 +234,25 @@ export const PAYMENT_STATUS_CONFIG: Record<
     label: "Due",
     value: PaymentStatus.DUE,
     className:
-      "bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-300",
+      "bg-destructive-soft text-destructive",
   },
   PARTIAL: {
     label: "Partial",
     value: PaymentStatus.PARTIAL,
     className:
-      "bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-300",
+      "bg-warning-soft text-warning",
   },
   ADVANCED: {
     label: "Advanced",
     value: PaymentStatus.ADVANCED,
     className:
-      "bg-cyan-100 text-cyan-700 dark:bg-cyan-900/30 dark:text-cyan-300",
+      "bg-info-soft text-info",
   },
   COMPLETE: {
     label: "Complete",
     value: PaymentStatus.COMPLETE,
     className:
-      "bg-emerald-100 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-300",
+      "bg-success-soft text-success",
   },
 };
 
@@ -265,19 +265,19 @@ export const PROJECT_PAYMENT_STATE_CONFIG: Record<
 > = {
   DUE: {
     label: "Due",
-    className: "bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-300",
+    className: "bg-destructive-soft text-destructive",
   },
   PARTIAL: {
     label: "Partial",
-    className: "bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-300",
+    className: "bg-warning-soft text-warning",
   },
   PAID: {
     label: "Paid",
-    className: "bg-emerald-100 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-300",
+    className: "bg-success-soft text-success",
   },
   NO_BUDGET: {
     label: "No budget",
-    className: "bg-zinc-100 text-zinc-700 dark:bg-zinc-800 dark:text-zinc-200",
+    className: "bg-muted text-muted-foreground",
   },
 };
 

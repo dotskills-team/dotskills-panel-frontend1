@@ -70,15 +70,15 @@ const getTheme = (accountType: string) => {
   const type = accountType.toUpperCase();
 
   if (type.includes("BANK")) {
-    return { Icon: Building2, tone: "bg-indigo-50 text-indigo-600 dark:bg-indigo-950 dark:text-indigo-300" };
+    return { Icon: Building2, tone: "bg-accent text-accent-foreground" };
   }
   if (type.includes("MOBILE")) {
-    return { Icon: Smartphone, tone: "bg-cyan-50 text-cyan-600 dark:bg-cyan-950 dark:text-cyan-300" };
+    return { Icon: Smartphone, tone: "bg-info-soft text-info" };
   }
   if (type.includes("CASH")) {
-    return { Icon: Banknote, tone: "bg-emerald-50 text-emerald-600 dark:bg-emerald-950 dark:text-emerald-300" };
+    return { Icon: Banknote, tone: "bg-success-soft text-success" };
   }
-  return { Icon: Wallet, tone: "bg-blue-50 text-blue-600 dark:bg-blue-950 dark:text-blue-300" };
+  return { Icon: Wallet, tone: "bg-info-soft text-info" };
 };
 
 /* ------------------------------ UI Building Blocks ------------------------- */
@@ -202,8 +202,8 @@ export function FinancialAccountDetailsSheet({
                   className={cn(
                     "shrink-0",
                     isActive
-                      ? "border-emerald-200 bg-emerald-50 text-emerald-700 dark:border-emerald-900 dark:bg-emerald-950 dark:text-emerald-300"
-                      : "border-slate-200 bg-slate-50 text-slate-600 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300",
+                      ? "border-success/30 bg-success-soft text-success"
+                      : "border-border bg-muted text-muted-foreground",
                   )}
                 >
                   {isActive ? "Active" : "Inactive"}
@@ -219,7 +219,7 @@ export function FinancialAccountDetailsSheet({
                   <BalanceTile
                     label="Current Balance"
                     value={formatMoney(account.currentBalance, account.currency)}
-                    className="col-span-2 border-indigo-200 bg-indigo-50/60 dark:border-indigo-900 dark:bg-indigo-950/40 [&_p:last-child]:text-2xl"
+                    className="col-span-2 border-primary/25 bg-accent/60 [&_p:last-child]:text-2xl"
                   />
                   <BalanceTile
                     label="Opening Balance"
@@ -232,8 +232,8 @@ export function FinancialAccountDetailsSheet({
                     icon={isPositive ? ArrowUpRight : ArrowDownRight}
                     className={
                       isPositive
-                        ? "border-emerald-200 bg-emerald-50/60 text-emerald-700 dark:border-emerald-900 dark:bg-emerald-950/40 dark:text-emerald-300"
-                        : "border-red-200 bg-red-50/60 text-red-700 dark:border-red-900 dark:bg-red-950/40 dark:text-red-300"
+                        ? "border-success/30 bg-success-soft/60 text-success"
+                        : "border-destructive/30 bg-destructive-soft/60 text-destructive"
                     }
                   />
                 </div>
@@ -301,7 +301,7 @@ export function FinancialAccountDetailsSheet({
                 Close
               </Button>
               <Button
-                className="flex-1 gap-2 bg-indigo-600 text-white hover:bg-indigo-500"
+                className="flex-1 gap-2 bg-primary text-white hover:bg-primary"
                 onClick={() => {
                   onOpenChange(false);
                   onEdit(account);

@@ -94,11 +94,11 @@ export function KpiBudgetItemsField({ control, register, errors, disabled }: Pro
                 aria-label={`Remove budget item ${index + 1}`}
                 onClick={() => remove(index)}
               >
-                <Trash2 className="h-4 w-4 text-red-500" />
+                <Trash2 className="h-4 w-4 text-destructive" />
               </Button>
             </div>
             {rowErrors && (
-              <p className="text-xs text-red-500">
+              <p className="text-xs text-destructive">
                 {rowErrors.name?.message ?? rowErrors.amount?.message}
               </p>
             )}
@@ -107,7 +107,7 @@ export function KpiBudgetItemsField({ control, register, errors, disabled }: Pro
       })}
 
       {!Array.isArray(itemErrors) && itemErrors?.message && (
-        <p className="text-xs text-red-500">{itemErrors.message}</p>
+        <p className="text-xs text-destructive">{itemErrors.message}</p>
       )}
 
       <div className="flex items-center justify-between rounded-md bg-muted/40 px-3 py-2 text-sm">

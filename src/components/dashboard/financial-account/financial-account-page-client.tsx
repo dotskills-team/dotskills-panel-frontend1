@@ -459,7 +459,7 @@ export function FinancialAccountPageClient() {
         </div>
 
         {/* <Button
-          className="w-full cursor-pointer bg-indigo-600 text-white transition-all hover:scale-[1.02] hover:bg-indigo-500 sm:w-auto"
+          className="w-full cursor-pointer bg-primary text-white transition-all hover:scale-[1.02] hover:bg-primary sm:w-auto"
           onClick={openCreate}
         >
           <Plus />
@@ -483,7 +483,7 @@ export function FinancialAccountPageClient() {
             Add Money
           </Button>
           <Button
-            className="cursor-pointer bg-indigo-600 text-white transition-all hover:scale-[1.02] hover:bg-indigo-500"
+            className="cursor-pointer bg-primary text-white transition-all hover:scale-[1.02] hover:bg-primary"
             onClick={openCreate}
           >
             <Plus />
@@ -503,7 +503,7 @@ export function FinancialAccountPageClient() {
           caption="Current balance across accounts"
           icon={Wallet}
           tone="text-blue-100"
-          gradient="from-blue-600 to-indigo-600"
+          gradient="from-primary to-primary/70"
         />
 
         <FinanceStatCard
@@ -512,7 +512,7 @@ export function FinancialAccountPageClient() {
           caption="All financial accounts"
           icon={WalletCards}
           tone="text-violet-100"
-          gradient="from-violet-600 to-purple-600"
+          gradient="from-primary to-primary/70"
         />
 
         <FinanceStatCard
@@ -572,7 +572,7 @@ export function FinancialAccountPageClient() {
       {/*                              Filters                               */}
       {/* ------------------------------------------------------------------ */}
 
-      <Card className="overflow-hidden border bg-slate-100/70 p-0 dark:bg-slate-950">
+      <Card className="overflow-hidden border bg-muted/70 p-0">
         <CardContent className="p-0">
           <div className="flex flex-col gap-3 px-4 pb-3 pt-5 lg:flex-row lg:items-center">
             {/* Search */}
@@ -709,7 +709,7 @@ export function FinancialAccountPageClient() {
             <div className="overflow-x-auto">
               <table className="w-full min-w-190 text-sm">
                 <thead>
-                  <tr className="border-b bg-indigo-600 text-left text-xs text-white">
+                  <tr className="border-b bg-primary text-left text-xs text-white">
                     <th className="p-3 font-medium">Account</th>
                     <th className="p-3 font-medium">Type</th>
                     <th className="p-3 font-medium">Owner</th>
@@ -772,8 +772,8 @@ export function FinancialAccountPageClient() {
                           className={cn(
                             "font-semibold",
                             account.currentBalance >= 0
-                              ? "text-emerald-600"
-                              : "text-red-600",
+                              ? "text-success"
+                              : "text-destructive",
                           )}
                         >
                           {money(account.currentBalance)}
@@ -786,8 +786,8 @@ export function FinancialAccountPageClient() {
                           variant="outline"
                           className={
                             account.status === "ACTIVE"
-                              ? "border-emerald-200 bg-emerald-50 text-emerald-700"
-                              : "border-slate-200 bg-slate-50 text-slate-600"
+                              ? "border-success/30 bg-success-soft text-success"
+                              : "border-border bg-muted text-muted-foreground"
                           }
                         >
                           {account.status}

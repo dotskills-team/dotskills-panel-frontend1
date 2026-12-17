@@ -195,7 +195,7 @@ export function KpiFormDialog({
         </DialogHeader>
 
         {isEdit && fullKpiQuery.isError ? (
-          <p className="py-6 text-center text-sm text-red-500">Could not load this KPI.</p>
+          <p className="py-6 text-center text-sm text-destructive">Could not load this KPI.</p>
         ) : (
           <form onSubmit={handleSubmit(onSubmit)} className="space-y-4" noValidate>
             {!isTeam && !isEdit && (
@@ -223,7 +223,7 @@ export function KpiFormDialog({
                   )}
                 />
                 {membersQuery.isError && (
-                  <p className="text-xs text-red-500">Could not load team members.</p>
+                  <p className="text-xs text-destructive">Could not load team members.</p>
                 )}
                 {!membersQuery.isLoading && !membersQuery.isError && members.length === 0 && (
                   <p className="text-xs text-muted-foreground">No team members found.</p>
@@ -243,7 +243,7 @@ export function KpiFormDialog({
                   {...register("targetSales")}
                 />
                 {errors.targetSales && (
-                  <p className="text-xs text-red-500">{errors.targetSales.message}</p>
+                  <p className="text-xs text-destructive">{errors.targetSales.message}</p>
                 )}
               </div>
               <div className="space-y-1.5">
@@ -257,7 +257,7 @@ export function KpiFormDialog({
                   {...register("targetProjects")}
                 />
                 {errors.targetProjects && (
-                  <p className="text-xs text-red-500">{errors.targetProjects.message}</p>
+                  <p className="text-xs text-destructive">{errors.targetProjects.message}</p>
                 )}
               </div>
             </div>
@@ -286,7 +286,7 @@ export function KpiFormDialog({
                 disabled={loadingExisting}
                 {...register("note")}
               />
-              {errors.note && <p className="text-xs text-red-500">{errors.note.message}</p>}
+              {errors.note && <p className="text-xs text-destructive">{errors.note.message}</p>}
             </div>
 
             {!isEdit && (

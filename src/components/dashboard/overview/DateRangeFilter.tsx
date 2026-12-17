@@ -68,7 +68,7 @@ export function DateRangeFilter({
           <Button
             size="sm"
             variant={preset === "all" ? "default" : "outline"}
-            className={cn(preset === "all" && "bg-indigo-600 text-white hover:bg-indigo-500")}
+            className={cn(preset === "all" && "bg-primary text-white hover:bg-primary")}
             onClick={() => onPresetChange("all")}
           >
             All time
@@ -79,7 +79,7 @@ export function DateRangeFilter({
             key={p.value}
             size="sm"
             variant={preset === p.value ? "default" : "outline"}
-            className={cn(preset === p.value && "bg-indigo-600 text-white hover:bg-indigo-500")}
+            className={cn(preset === p.value && "bg-primary text-white hover:bg-primary")}
             onClick={() => onPresetChange(p.value)}
           >
             {p.label}
@@ -88,7 +88,7 @@ export function DateRangeFilter({
         <Button
           size="sm"
           variant={preset === "custom" ? "default" : "outline"}
-          className={cn(preset === "custom" && "bg-indigo-600 text-white hover:bg-indigo-500")}
+          className={cn(preset === "custom" && "bg-primary text-white hover:bg-primary")}
           onClick={() => onPresetChange("custom")}
         >
           Custom

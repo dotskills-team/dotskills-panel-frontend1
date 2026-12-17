@@ -326,7 +326,7 @@
 
 //     return (
 //         <Dialog open={open} onOpenChange={onOpenChange}>
-//             <DialogContent className="max-w-4xl w-full overflow-y-auto bg-gray-100 dark:bg-slate-950">
+//             <DialogContent className="max-w-4xl w-full overflow-y-auto bg-card">
 //                 <DialogHeader>
 //                     <DialogTitle>{mode === "create" ? "Add Project" : "Edit Project"}</DialogTitle>
 //                 </DialogHeader>
@@ -584,13 +584,13 @@
 //                                 </div>
 //                                 <div className="flex flex-col gap-0.5">
 //                                     <span className="text-xs text-muted-foreground">Total Paid</span>
-//                                     <span className="text-sm font-medium text-emerald-600 dark:text-emerald-400">
+//                                     <span className="text-sm font-medium text-success">
 //                                         {formatCurrency(totalPaid)}
 //                                     </span>
 //                                 </div>
 //                                 <div className="flex flex-col gap-0.5">
 //                                     <span className="text-xs text-muted-foreground">Amount Due</span>
-//                                     <span className="text-sm font-semibold text-red-600 dark:text-red-400">
+//                                     <span className="text-sm font-semibold text-destructive">
 //                                         {amountDue !== undefined ? formatCurrency(amountDue) : "—"}
 //                                     </span>
 //                                 </div>
@@ -830,8 +830,8 @@
 //                             {mode === "create" && paymentScheduleArray.fields.length > 0 && (
 //                                 <p
 //                                     className={`text-right text-xs ${scheduledPercentageTotal === 100
-//                                         ? "text-emerald-600 dark:text-emerald-400"
-//                                         : "text-amber-600 dark:text-amber-400"
+//                                         ? "text-success"
+//                                         : "text-warning"
 //                                         }`}
 //                                 >
 //                                     Total scheduled: {scheduledPercentageTotal}%
@@ -853,7 +853,7 @@
 //                                 type="submit"
 //                                 disabled={isSubmitting}
 //                                 variant="default"
-//                                 className="gap-2 text-white bg-indigo-600 transition-transform duration-500 ease-in-out hover:scale-105 hover:cursor-pointer hover:bg-cyan-800"
+//                                 className="gap-2 text-white bg-primary transition-transform duration-500 ease-in-out hover:scale-105 hover:cursor-pointer hover:bg-primary/90"
 //                             >
 //                                 {isSubmitting && <Loader2 className="h-4 w-4 animate-spin" />}
 //                                 {mode === "create" ? "Create Project" : "Save Changes"}
@@ -1231,7 +1231,7 @@ export function ProjectFormDialog({
 
     return (
         <Dialog open={open} onOpenChange={onOpenChange}>
-            <DialogContent className="max-w-4xl w-full overflow-y-auto bg-gray-100 dark:bg-slate-950">
+            <DialogContent className="max-w-4xl w-full overflow-y-auto bg-card">
                 <DialogHeader>
                     <DialogTitle>{mode === "create" ? "Add Project" : "Edit Project"}</DialogTitle>
                 </DialogHeader>
@@ -1502,13 +1502,13 @@ export function ProjectFormDialog({
                                         </div>
                                         <div className="flex flex-col gap-0.5">
                                             <span className="text-xs text-muted-foreground">Total Paid</span>
-                                            <span className="text-sm font-medium text-emerald-600 dark:text-emerald-400">
+                                            <span className="text-sm font-medium text-success">
                                                 {formatCurrency(totalPaid)}
                                             </span>
                                         </div>
                                         <div className="flex flex-col gap-0.5">
                                             <span className="text-xs text-muted-foreground">Amount Due</span>
-                                            <span className="text-sm font-semibold text-red-600 dark:text-red-400">
+                                            <span className="text-sm font-semibold text-destructive">
                                                 {amountDue !== undefined ? formatCurrency(amountDue) : "—"}
                                             </span>
                                         </div>
@@ -1767,8 +1767,8 @@ export function ProjectFormDialog({
                                     {mode === "create" && paymentScheduleArray.fields.length > 0 && (
                                         <p
                                             className={`text-right text-xs ${scheduledPercentageTotal === 100
-                                                ? "text-emerald-600 dark:text-emerald-400"
-                                                : "text-amber-600 dark:text-amber-400"
+                                                ? "text-success"
+                                                : "text-warning"
                                                 }`}
                                         >
                                             Total scheduled: {scheduledPercentageTotal}%
@@ -1792,7 +1792,7 @@ export function ProjectFormDialog({
                                 type="submit"
                                 disabled={isSubmitting}
                                 variant="default"
-                                className="gap-2 text-white bg-indigo-600 transition-transform duration-500 ease-in-out hover:scale-105 hover:cursor-pointer hover:bg-cyan-800"
+                                className="gap-2 text-white bg-primary transition-transform duration-500 ease-in-out hover:scale-105 hover:cursor-pointer hover:bg-primary/90"
                             >
                                 {isSubmitting && <Loader2 className="h-4 w-4 animate-spin" />}
                                 {mode === "create" ? "Create Project" : "Save Changes"}

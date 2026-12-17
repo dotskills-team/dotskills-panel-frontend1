@@ -5,7 +5,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 export default function DashboardSkeleton() {
   return (
     <div className="flex h-screen">
-      <aside className="w-64 border-r bg-gray-50 dark:bg-slate-900 p-4 flex flex-col gap-4">
+      <aside className="w-64 border-r border-sidebar-border bg-sidebar p-4 flex flex-col gap-4">
         <Skeleton className="h-8 w-40 mx-auto" /> 
         <div className="flex flex-col gap-3 mt-4">
           <Skeleton className="h-5 w-32" />
@@ -19,7 +19,7 @@ export default function DashboardSkeleton() {
       </aside>
 
       <div className="flex-1 flex flex-col">
-        <header className="h-16 border-b flex items-center gap-3 px-4">
+        <header className="glass h-16 border-x-0 border-t-0 flex items-center gap-3 px-4">
           <Skeleton className="h-6 w-6 rounded" /> 
           <Skeleton className="h-6 w-screen" />
         </header>

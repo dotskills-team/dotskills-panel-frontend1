@@ -118,8 +118,8 @@ const dueClass = (due?: number) =>
     due === undefined
         ? "text-muted-foreground"
         : due === 0
-          ? "text-green-500"
-          : "text-red-600 dark:text-red-400";
+          ? "text-success"
+          : "text-destructive";
 
 const getLinks = (p: IProject) =>
     [
@@ -550,7 +550,7 @@ export function ProjectsListTable({
             <div className="hidden lg:block">
                 <Table>
                     <TableHeader>
-                        <TableRow className="bg-indigo-500 hover:bg-indigo-500">
+                        <TableRow className="bg-primary hover:bg-primary">
                             {selectable && (
                                 <TableHead className="w-10">
                                     <Checkbox

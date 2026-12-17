@@ -73,14 +73,14 @@ const FEATURES = [
 
 export function AuthIllustration() {
   return (
-    <div className="relative flex h-full w-full flex-col overflow-hidden bg-gradient-to-br from-[#0a0a14] via-[#0e0e1f] to-[#0b0b16] px-10 py-8">
+    <div className="relative flex h-full w-full flex-col overflow-hidden bg-gradient-to-br from-[oklch(0.15_0.04_275)] via-[oklch(0.19_0.07_275)] to-[oklch(0.14_0.04_272)] px-10 py-8">
       {/* Ambient glow */}
       <div
-        className="pointer-events-none absolute -left-32 -top-32 h-96 w-96 rounded-full bg-indigo-600/25 blur-[100px]"
+        className="pointer-events-none absolute -left-32 -top-32 h-96 w-96 rounded-full bg-primary/25 blur-[100px]"
         aria-hidden="true"
       />
       <div
-        className="pointer-events-none absolute -bottom-24 -right-16 h-72 w-72 rounded-full bg-indigo-500/15 blur-[100px]"
+        className="pointer-events-none absolute -bottom-24 -right-16 h-72 w-72 rounded-full bg-gold/20 blur-[100px]"
         aria-hidden="true"
       />
 

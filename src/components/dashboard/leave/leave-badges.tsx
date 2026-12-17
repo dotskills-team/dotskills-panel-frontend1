@@ -3,10 +3,10 @@ import { cn } from "@/lib/utils";
 import type { LeaveStatus, LeaveUserRef } from "@/types/leave.types";
 
 const STATUS_STYLE: Record<LeaveStatus, string> = {
-  pending: "border-amber-200 bg-amber-50 text-amber-700",
-  approved: "border-emerald-200 bg-emerald-50 text-emerald-700",
-  rejected: "border-red-200 bg-red-50 text-red-700",
-  cancelled: "border-slate-200 bg-slate-50 text-slate-600",
+  pending: "border-warning/30 bg-warning-soft text-warning",
+  approved: "border-success/30 bg-success-soft text-success",
+  rejected: "border-destructive/30 bg-destructive-soft text-destructive",
+  cancelled: "border-border bg-muted text-muted-foreground",
 };
 
 export function LeaveStatusBadge({ status }: { status: LeaveStatus }) {
@@ -20,7 +20,7 @@ export function LeaveStatusBadge({ status }: { status: LeaveStatus }) {
 export function ExtraLeaveBadge({ days }: { days: number }) {
   if (!days) return null;
   return (
-    <Badge variant="outline" className="border-red-200 bg-red-50 text-red-700">
+    <Badge variant="outline" className="border-destructive/30 bg-destructive-soft text-destructive">
       Extra leave · {days}d
     </Badge>
   );

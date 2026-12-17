@@ -45,10 +45,10 @@
 // };
 
 // const PAYMENT_STATUS_CLASSNAMES: Record<PaymentStatus, string> = {
-//   [PaymentStatus.DUE]: "border-red-300 bg-red-50 text-red-700 dark:bg-red-950 dark:text-red-300",
-//   [PaymentStatus.PARTIAL]: "border-amber-300 bg-amber-50 text-amber-700 dark:bg-amber-950 dark:text-amber-300",
-//   [PaymentStatus.ADVANCED]: "border-cyan-300 bg-cyan-50 text-cyan-700 dark:bg-cyan-950 dark:text-cyan-300",
-//   [PaymentStatus.COMPLETE]: "border-green-300 bg-green-50 text-green-700 dark:bg-green-950 dark:text-green-300",
+//   [PaymentStatus.DUE]: "border-destructive/30 bg-destructive-soft text-destructive",
+//   [PaymentStatus.PARTIAL]: "border-warning/30 bg-warning-soft text-warning",
+//   [PaymentStatus.ADVANCED]: "border-cyan-300 bg-info-soft text-info",
+//   [PaymentStatus.COMPLETE]: "border-success/30 bg-success-soft text-success",
 // };
 
 // interface ProjectDetailsDialogProps {
@@ -75,7 +75,7 @@
 // }) {
 //   return (
 //     <div className="flex items-start gap-3">
-//       <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-indigo-600/10 text-indigo-600">
+//       <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-primary/10 text-primary">
 //         <Icon className="h-4 w-4" />
 //       </div>
 //       <div className="flex flex-col">
@@ -101,7 +101,7 @@
 //       href={url}
 //       target="_blank"
 //       rel="noopener noreferrer"
-//       className="flex items-center justify-between gap-2 rounded-md border bg-background px-3 py-2 text-sm transition-colors hover:border-indigo-300 hover:bg-indigo-50 dark:hover:bg-indigo-950"
+//       className="flex items-center justify-between gap-2 rounded-md border bg-background px-3 py-2 text-sm transition-colors hover:border-primary/25 hover:bg-accent "
 //     >
 //       <span className="flex items-center gap-2">
 //         <Icon className="h-4 w-4 text-muted-foreground" />
@@ -135,8 +135,8 @@
 
 //   return (
 //     <Dialog open={open} onOpenChange={onOpenChange}>
-//       <DialogContent className="max-w-2xl overflow-hidden bg-gray-100 p-0 dark:bg-slate-950">
-//         <div className="bg-linear-to-br from-indigo-600 to-cyan-700 px-6 py-5 text-white">
+//       <DialogContent className="max-w-2xl overflow-hidden bg-muted p-0">
+//         <div className="bg-linear-to-br from-primary to-cyan-700 px-6 py-5 text-white">
 //           <DialogHeader>
 //             <div className="flex items-start justify-between gap-4">
 //               <div className="flex flex-col gap-1.5">
@@ -197,7 +197,7 @@
 //               <div className="flex flex-wrap items-center gap-6">
 //                 <div className="flex items-center gap-2.5">
 //                   <Avatar className="h-9 w-9">
-//                     <AvatarFallback className="bg-indigo-600 text-white">
+//                     <AvatarFallback className="bg-primary text-white">
 //                       {initials(project.projectManager?.firstName, project.projectManager?.lastName)}
 //                     </AvatarFallback>
 //                   </Avatar>
@@ -215,7 +215,7 @@
 //                       {project.developers.map((dev) => (
 //                         <Avatar
 //                           key={dev._id}
-//                           className="h-9 w-9 border-2 border-gray-100 dark:border-slate-950"
+//                           className="h-9 w-9 border-2 border-border"
 //                           title={getUserFullName(dev)}
 //                         >
 //                           <AvatarFallback className="bg-cyan-700 text-white text-xs">
@@ -332,7 +332,7 @@
 //                       icon={Wallet}
 //                       label="Amount Due"
 //                       value={amountDue !== undefined ? formatCurrency(amountDue) : "—"}
-//                       valueClassName="text-red-600 dark:text-red-400"
+//                       valueClassName="text-destructive"
 //                     />
 //                     {project.nextPaymentDate && (
 //                       <InfoItem
@@ -394,7 +394,7 @@
 //                           >
 //                             <div className="flex items-center gap-2">
 //                               {installment.isCompleted ? (
-//                                 <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600 dark:text-emerald-400" />
+//                                 <CheckCircle2 className="h-4 w-4 shrink-0 text-success" />
 //                               ) : (
 //                                 <Circle className="h-4 w-4 shrink-0 text-muted-foreground" />
 //                               )}
@@ -412,8 +412,8 @@
 //                                 variant="outline"
 //                                 className={
 //                                   installment.isCompleted
-//                                     ? "border-green-300 bg-green-50 text-green-700 dark:bg-green-950 dark:text-green-300"
-//                                     : "border-amber-300 bg-amber-50 text-amber-700 dark:bg-amber-950 dark:text-amber-300"
+//                                     ? "border-success/30 bg-success-soft text-success"
+//                                     : "border-warning/30 bg-warning-soft text-warning"
 //                                 }
 //                               >
 //                                 {installment.isCompleted ? "Completed" : "Pending"}
@@ -436,7 +436,7 @@
 //           <ScrollBar orientation="vertical" />
 //         </ScrollArea>
 
-//         <div className="flex items-center justify-end gap-2 border-t bg-gray-100 px-6 py-3 dark:bg-slate-950">
+//         <div className="flex items-center justify-end gap-2 border-t bg-muted px-6 py-3">
 //           <Button variant="outline" onClick={() => onOpenChange(false)}>
 //             Close
 //           </Button>
@@ -445,7 +445,7 @@
 //               onOpenChange(false);
 //               onEdit(project);
 //             }}
-//             className="gap-2 bg-indigo-600 text-white hover:bg-cyan-800"
+//             className="gap-2 bg-primary text-white hover:bg-primary/90"
 //           >
 //             <Pencil className="h-3.5 w-3.5" />
 //             Edit Project
@@ -511,12 +511,12 @@ const PAYMENT_STATUS_LABELS: Record<string, string> = {
 };
 
 const PAYMENT_STATUS_CLASSNAMES: Record<string, string> = {
-  DUE: "border-red-300 bg-red-50 text-red-700 dark:bg-red-950 dark:text-red-300",
-  PARTIAL: "border-amber-300 bg-amber-50 text-amber-700 dark:bg-amber-950 dark:text-amber-300",
-  PAID: "border-emerald-300 bg-emerald-50 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300",
-  NO_BUDGET: "border-zinc-300 bg-zinc-50 text-zinc-700 dark:bg-zinc-900 dark:text-zinc-200",
-  [PaymentStatus.ADVANCED]: "border-cyan-300 bg-cyan-50 text-cyan-700 dark:bg-cyan-950 dark:text-cyan-300",
-  [PaymentStatus.COMPLETE]: "border-green-300 bg-green-50 text-green-700 dark:bg-green-950 dark:text-green-300",
+  DUE: "border-destructive/30 bg-destructive-soft text-destructive",
+  PARTIAL: "border-warning/30 bg-warning-soft text-warning",
+  PAID: "border-success/30 bg-success-soft text-success",
+  NO_BUDGET: "border-border bg-muted text-muted-foreground",
+  [PaymentStatus.ADVANCED]: "border-cyan-300 bg-info-soft text-info",
+  [PaymentStatus.COMPLETE]: "border-success/30 bg-success-soft text-success",
 };
 
 // Roles that can see budget / payment data.
@@ -553,7 +553,7 @@ function InfoItem({
 }) {
   return (
     <div className="flex items-start gap-3">
-      <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-indigo-600/10 text-indigo-600">
+      <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-primary/10 text-primary">
         <Icon className="h-4 w-4" />
       </div>
       <div className="flex flex-col">
@@ -579,7 +579,7 @@ function LinkRow({
       href={url}
       target="_blank"
       rel="noopener noreferrer"
-      className="flex items-center justify-between gap-2 rounded-md border bg-background px-3 py-2 text-sm transition-colors hover:border-indigo-300 hover:bg-indigo-50 dark:hover:bg-indigo-950"
+      className="flex items-center justify-between gap-2 rounded-md border bg-background px-3 py-2 text-sm transition-colors hover:border-primary/25 hover:bg-accent "
     >
       <span className="flex items-center gap-2">
         <Icon className="h-4 w-4 text-muted-foreground" />
@@ -622,8 +622,8 @@ export function ProjectDetailsDialog({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-2xl overflow-hidden bg-gray-100 p-0 dark:bg-slate-950">
-        <div className="bg-linear-to-br from-indigo-600 to-cyan-700 px-6 py-5 text-white">
+      <DialogContent className="max-w-2xl overflow-hidden bg-muted p-0">
+        <div className="bg-linear-to-br from-primary to-cyan-700 px-6 py-5 text-white">
           <DialogHeader>
             <div className="flex items-start justify-between gap-4">
               <div className="flex flex-col gap-1.5">
@@ -686,7 +686,7 @@ export function ProjectDetailsDialog({
               <div className="flex flex-wrap items-center gap-6">
                 <div className="flex items-center gap-2.5">
                   <Avatar className="h-9 w-9">
-                    <AvatarFallback className="bg-indigo-600 text-white">
+                    <AvatarFallback className="bg-primary text-white">
                       {initials(project.projectManager?.firstName, project.projectManager?.lastName)}
                     </AvatarFallback>
                   </Avatar>
@@ -704,7 +704,7 @@ export function ProjectDetailsDialog({
                       {project.developers.map((dev: any) => (
                         <Avatar
                           key={dev._id}
-                          className="h-9 w-9 border-2 border-gray-100 dark:border-slate-950"
+                          className="h-9 w-9 border-2 border-border"
                           title={getUserFullName(dev)}
                         >
                           <AvatarFallback className="bg-cyan-700 text-white text-xs">
@@ -822,7 +822,7 @@ export function ProjectDetailsDialog({
                       value={formatCurrency(
                         ((full.budget ?? 0) * (full.commissionPercentage ?? 0)) / 100,
                       )}
-                      valueClassName="text-emerald-600 dark:text-emerald-400"
+                      valueClassName="text-success"
                     />
                   </div>
                 </section>
@@ -854,14 +854,14 @@ export function ProjectDetailsDialog({
                       icon={Wallet}
                       label="Amount Due"
                       value={amountDue !== undefined ? formatCurrency(amountDue) : "—"}
-                      valueClassName="text-red-600 dark:text-red-400"
+                      valueClassName="text-destructive"
                     />
                     {overpaid > 0 && (
                       <InfoItem
                         icon={Wallet}
                         label="Overpaid"
                         value={formatCurrency(overpaid)}
-                        valueClassName="text-emerald-600 dark:text-emerald-400"
+                        valueClassName="text-success"
                       />
                     )}
                     {full.nextPaymentDate && (
@@ -924,7 +924,7 @@ export function ProjectDetailsDialog({
                           >
                             <div className="flex items-center gap-2">
                               {installment.isCompleted ? (
-                                <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600 dark:text-emerald-400" />
+                                <CheckCircle2 className="h-4 w-4 shrink-0 text-success" />
                               ) : (
                                 <Circle className="h-4 w-4 shrink-0 text-muted-foreground" />
                               )}
@@ -942,8 +942,8 @@ export function ProjectDetailsDialog({
                                 variant="outline"
                                 className={
                                   installment.isCompleted
-                                    ? "border-green-300 bg-green-50 text-green-700 dark:bg-green-950 dark:text-green-300"
-                                    : "border-amber-300 bg-amber-50 text-amber-700 dark:bg-amber-950 dark:text-amber-300"
+                                    ? "border-success/30 bg-success-soft text-success"
+                                    : "border-warning/30 bg-warning-soft text-warning"
                                 }
                               >
                                 {installment.isCompleted ? "Completed" : "Pending"}
@@ -970,7 +970,7 @@ export function ProjectDetailsDialog({
           <ScrollBar orientation="vertical" />
         </ScrollArea>
 
-        <div className="flex items-center justify-end gap-2 border-t bg-gray-100 px-6 py-3 dark:bg-slate-950">
+        <div className="flex items-center justify-end gap-2 border-t bg-muted px-6 py-3">
           <Button variant="outline" onClick={() => onOpenChange(false)}>
             Close
           </Button>
@@ -980,7 +980,7 @@ export function ProjectDetailsDialog({
                 onOpenChange(false);
                 onEdit!(full);
               }}
-              className="gap-2 bg-indigo-600 text-white hover:bg-cyan-800"
+              className="gap-2 bg-primary text-white hover:bg-primary/90"
             >
               <Pencil className="h-3.5 w-3.5" />
               Edit Project

@@ -83,7 +83,7 @@ export function MyExpensesPageClient() {
         <Button
           onClick={openCreate}
           disabled={!hasAccount}
-          className="cursor-pointer bg-indigo-600 text-white transition hover:scale-[1.02] hover:bg-indigo-500"
+          className="cursor-pointer bg-primary text-white transition hover:scale-[1.02] hover:bg-primary"
         >
           <Plus />
           Add Expense
@@ -91,7 +91,7 @@ export function MyExpensesPageClient() {
       </div>
 
       {accounts.isSuccess && !hasAccount && (
-        <div className="rounded-xl border border-amber-300 bg-amber-50 p-4 text-sm text-amber-900 dark:border-amber-500/40 dark:bg-amber-500/10 dark:text-amber-200">
+        <div className="rounded-xl border border-warning/30 bg-warning-soft p-4 text-sm text-amber-900 dark:text-amber-200">
           You don&apos;t have a financial account yet, so you can&apos;t add expenses. Ask an administrator to assign one to you.
         </div>
       )}
@@ -126,7 +126,7 @@ export function MyExpensesPageClient() {
           caption={`${stats?.thisMonthCount ?? 0} expenses this month`}
           icon={CalendarDays}
           tone="text-amber-100"
-          gradient="from-amber-500 via-orange-500 to-red-500"
+          gradient="from-gold-deep via-gold-deep to-red-500"
         />
         <FinanceStatCard
           title="Average Expense"
@@ -134,7 +134,7 @@ export function MyExpensesPageClient() {
           caption="Per expense recorded"
           icon={BarChart3}
           tone="text-blue-100"
-          gradient="from-blue-600 via-indigo-600 to-violet-600"
+          gradient="from-primary via-primary/90 to-primary/70"
         />
         <FinanceStatCard
           title="Largest Expense"
@@ -142,7 +142,7 @@ export function MyExpensesPageClient() {
           caption={stats?.latestExpenseDate ? `Latest on ${formatDate(stats.latestExpenseDate)}` : "No expenses yet"}
           icon={TrendingUp}
           tone="text-violet-100"
-          gradient="from-violet-600 via-purple-600 to-fuchsia-700"
+          gradient="from-primary via-primary/85 to-fuchsia-700"
         />
         <FinanceStatCard
           title="Accounts Used"
@@ -158,7 +158,7 @@ export function MyExpensesPageClient() {
           caption={topCategories[0] ? `${formatMoney(topCategories[0].amount)} spent` : "No category data yet"}
           icon={Tag}
           tone="text-sky-100"
-          gradient="from-sky-500 via-blue-600 to-indigo-700"
+          gradient="from-sky-500 via-blue-600 to-primary/70"
         />
       </div>
 
@@ -191,12 +191,12 @@ export function MyExpensesPageClient() {
         </Card>
       )}
 
-      <Card className="bg-slate-100 p-0 dark:bg-slate-950">
+      <Card className="bg-muted p-0">
         <CardContent className="p-0">
           {list.isLoading ? (
             <div className="p-6 text-sm text-muted-foreground">Loading expenses…</div>
           ) : list.isError ? (
-            <div className="p-6 text-sm text-red-600 dark:text-red-400">Could not load your expenses.</div>
+            <div className="p-6 text-sm text-destructive">Could not load your expenses.</div>
           ) : rows.length === 0 ? (
             <div className="flex flex-col items-center gap-2 p-10 text-center text-sm text-muted-foreground">
               <Receipt className="h-8 w-8 opacity-50" />
@@ -206,7 +206,7 @@ export function MyExpensesPageClient() {
             <div className="overflow-x-auto">
               <table className="w-full min-w-150 text-sm">
                 <thead>
-                  <tr className="bg-indigo-600 text-left text-xs text-white">
+                  <tr className="bg-primary text-left text-xs text-white">
                     <th className="p-3 font-medium">Date</th>
                     <th className="p-3 font-medium">Description</th>
                     <th className="p-3 font-medium">Category</th>

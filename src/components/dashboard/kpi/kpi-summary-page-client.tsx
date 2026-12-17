@@ -62,7 +62,7 @@ export default function KpiSummaryPageClient() {
         ) : query.isError || !summary ? (
           <Card>
             <CardContent className="flex flex-col items-center gap-3 py-12">
-              <p className="text-sm text-red-500">Could not load the team summary.</p>
+              <p className="text-sm text-destructive">Could not load the team summary.</p>
               <Button variant="outline" size="sm" onClick={() => query.refetch()}>
                 Try again
               </Button>

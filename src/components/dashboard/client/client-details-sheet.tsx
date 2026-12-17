@@ -93,33 +93,33 @@ const COMPLETED_STATUSES = ["COMPLETED", "DELIVERED", "DONE_DUE"];
 const ACTIVE_STATUSES = ["IN_PROGRESS"];
 
 const PROJECT_STATUS_STYLES: Record<string, string> = {
-  PLANNING: "bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300",
+  PLANNING: "bg-muted text-muted-foreground",
   IN_PROGRESS:
-    "bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-400",
+    "bg-warning-soft text-warning",
   QA_TESTING:
-    "bg-violet-100 text-violet-700 dark:bg-violet-900/30 dark:text-violet-400",
+    "bg-accent text-accent-foreground",
   ON_HOLD:
-    "bg-orange-100 text-orange-700 dark:bg-orange-900/30 dark:text-orange-400",
+    "bg-warning-soft text-warning",
   COMPLETED:
-    "bg-emerald-100 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-400",
+    "bg-success-soft text-success",
   DELIVERED:
-    "bg-emerald-100 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-400",
+    "bg-success-soft text-success",
   DONE_DUE:
-    "bg-blue-100 text-blue-700 dark:bg-blue-900/30 dark:text-blue-400",
-  CANCELLED: "bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-400",
+    "bg-info-soft text-info",
+  CANCELLED: "bg-destructive-soft text-destructive",
   PENDING:
-    "bg-yellow-100 text-yellow-700 dark:bg-yellow-900/30 dark:text-yellow-400",
+    "bg-warning-soft text-warning",
 };
 
 const PAYMENT_STATUS_STYLES: Record<string, string> = {
-  DUE: "bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-400",
-  PAID: "bg-emerald-100 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-400",
-  NO_BUDGET: "bg-zinc-100 text-zinc-700 dark:bg-zinc-800 dark:text-zinc-200",
+  DUE: "bg-destructive-soft text-destructive",
+  PAID: "bg-success-soft text-success",
+  NO_BUDGET: "bg-muted text-muted-foreground",
   PARTIAL:
-    "bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-400",
-  ADVANCED: "bg-blue-100 text-blue-700 dark:bg-blue-900/30 dark:text-blue-400",
+    "bg-warning-soft text-warning",
+  ADVANCED: "bg-info-soft text-info",
   COMPLETE:
-    "bg-emerald-100 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-400",
+    "bg-success-soft text-success",
 };
 
 const labelize = (value?: string) =>
@@ -252,8 +252,8 @@ function ActivityRow({ entry }: { entry: ActivityEntry }) {
         className={cn(
           "mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full",
           entry.type === "note"
-            ? "bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-400"
-            : "bg-blue-100 text-blue-700 dark:bg-blue-900/30 dark:text-blue-400",
+            ? "bg-warning-soft text-warning"
+            : "bg-info-soft text-info",
         )}
       >
         <Icon className="h-3.5 w-3.5" aria-hidden="true" />
@@ -347,13 +347,13 @@ function ProjectCard({
           <StatPill
             label="Paid"
             value={formatCurrency(paid)}
-            valueClassName="text-emerald-600 dark:text-emerald-400"
+            valueClassName="text-success"
           />
           <StatPill
             label="Due"
             value={formatCurrency(due)}
             valueClassName={
-              due > 0 ? "text-red-600 dark:text-red-400" : undefined
+              due > 0 ? "text-destructive" : undefined
             }
           />
         </div>
@@ -494,7 +494,7 @@ export function ClientDetailsSheet({
         >
           <ScrollArea className="max-w-3xl px-4">
             {" "}
-            <TabsList className="h-auto w-full justify-start rounded-xl gap-1 border-b border-indigo-200 py-2 bg-indigo-600 px-6">
+            <TabsList className="h-auto w-full justify-start rounded-xl gap-1 border-b border-primary/25 py-2 bg-primary px-6">
               {[
                 { value: "overview", label: "Overview" },
                 { value: "details", label: "Details" },
@@ -515,7 +515,7 @@ export function ClientDetailsSheet({
                 <TabsTrigger
                   key={tab.value}
                   value={tab.value}
-                  className="border-b-2 *:border-transparent rounded-xl px-3 py-2.5 text-sm font-medium dark:text-white text-white/90 shadow-none data-[state=active]:border-indigo-300 data-[state=active]:bg-teal-700 dark:data-[state=active]:border-indigo-300 dark:data-[state=active]:bg-teal-700 data-[state=active]:text-white data-[state=active]:shadow-none dark:data-[state=active]:text-white dark:data-[state=active]:shadow-none"
+                  className="border-b-2 *:border-transparent rounded-xl px-3 py-2.5 text-sm font-medium dark:text-white text-white/90 shadow-none data-[state=active]:border-primary/25 data-[state=active]:bg-teal-700 dark:data-[state=active]:border-primary/25 dark:data-[state=active]:bg-teal-700 data-[state=active]:text-white data-[state=active]:shadow-none dark:data-[state=active]:text-white dark:data-[state=active]:shadow-none"
                 >
                   {tab.label}
                 </TabsTrigger>
@@ -593,14 +593,14 @@ export function ClientDetailsSheet({
                     <StatPill
                       label="Total Paid"
                       value={formatCurrency(client.totalPaid)}
-                      valueClassName="text-emerald-600 dark:text-emerald-400"
+                      valueClassName="text-success"
                     />
                     <StatPill
                       label="Total Due"
                       value={formatCurrency(client.totalDue)}
                       valueClassName={
                         (client.totalDue ?? 0) > 0
-                          ? "text-red-600 dark:text-red-400"
+                          ? "text-destructive"
                           : undefined
                       }
                     />
@@ -626,12 +626,12 @@ export function ClientDetailsSheet({
                     <StatPill
                       label="Completed"
                       value={formatNumber(projectStats.completed)}
-                      valueClassName="text-emerald-600 dark:text-emerald-400"
+                      valueClassName="text-success"
                     />
                     <StatPill
                       label="In Progress"
                       value={formatNumber(projectStats.active)}
-                      valueClassName="text-amber-600 dark:text-amber-400"
+                      valueClassName="text-warning"
                     />
                     {showValue && (
                       <StatPill
@@ -823,14 +823,14 @@ export function ClientDetailsSheet({
                         Paid / Due
                       </span>
                       <span className="text-base font-semibold">
-                        <span className="text-emerald-600 dark:text-emerald-400">
+                        <span className="text-success">
                           {formatCurrency(projectStats.totalPaid)}
                         </span>
                         <span className="mx-1.5 text-muted-foreground">/</span>
                         <span
                           className={
                             projectStats.totalDue > 0
-                              ? "text-red-600 dark:text-red-400"
+                              ? "text-destructive"
                               : "text-foreground"
                           }
                         >
@@ -932,7 +932,7 @@ export function ClientDetailsSheet({
             {onAddNote && (
               <Button
                 onClick={() => onAddNote(client)}
-                className="bg-indigo-600 text-white hover:bg-indigo-700"
+                className="bg-primary text-white hover:bg-primary/90"
               >
                 Add Note
               </Button>

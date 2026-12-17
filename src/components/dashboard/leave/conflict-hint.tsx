@@ -30,7 +30,7 @@ export function ConflictHint({ request }: { request: ILeaveRequest }) {
 
   return (
     <p
-      className="mt-1 inline-flex items-center gap-1 rounded-md bg-amber-50 px-1.5 py-0.5 text-[11px] text-amber-800"
+      className="mt-1 inline-flex items-center gap-1 rounded-md bg-warning-soft px-1.5 py-0.5 text-[11px] text-warning"
       title={names}
     >
       <Users className="size-3" />

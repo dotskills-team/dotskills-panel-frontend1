@@ -221,7 +221,7 @@ export function AddMoneyDialog({ open, onOpenChange }: Props) {
             <Button
               type="submit"
               disabled={isPending}
-              className="cursor-pointer bg-indigo-600 text-white transition hover:scale-[1.02] hover:bg-indigo-500"
+              className="cursor-pointer bg-primary text-white transition hover:scale-[1.02] hover:bg-primary"
             >
               {isPending ? "Saving..." : form.kind === "LOAN" ? "Record Loan" : "Add Money"}
             </Button>

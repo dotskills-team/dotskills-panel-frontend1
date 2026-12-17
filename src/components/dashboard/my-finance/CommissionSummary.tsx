@@ -22,7 +22,7 @@ export function CommissionSummary({
                 caption={`From ${stats?.totalProjects ?? 0} project(s)`}
                 icon={HandCoins}
                 tone="text-violet-100"
-                gradient="from-violet-600 via-purple-600 to-fuchsia-600"
+                gradient="from-primary via-primary/85 to-fuchsia-600"
                 loading={loading}
             />
             <FinanceStatCard
@@ -31,7 +31,7 @@ export function CommissionSummary({
                 caption="From payments received"
                 icon={Wallet}
                 tone="text-blue-100"
-                gradient="from-blue-600 via-indigo-600 to-violet-600"
+                gradient="from-primary via-primary/90 to-primary/70"
                 loading={loading}
             />
             <FinanceStatCard
@@ -49,7 +49,7 @@ export function CommissionSummary({
                 caption="Earned, not paid yet"
                 icon={Clock}
                 tone="text-amber-100"
-                gradient="from-amber-500 via-orange-500 to-rose-500"
+                gradient="from-gold-deep via-gold-deep to-rose-500"
                 loading={loading}
             />
         </div>

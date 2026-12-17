@@ -127,7 +127,7 @@
 //   );
 
 //   return (
-//     <div className="bg-gray-100 dark:bg-slate-950 space-y-6">
+//     <div className="bg-card space-y-6">
 //       <div className="flex items-center justify-between">
 //         <div>
 //           <h1 className="text-2xl font-semibold tracking-tight text-foreground">
@@ -139,7 +139,7 @@
 //         </div>
 //         <Button
 //           onClick={() => setDialogState((p) => ({ ...p, createOpen: true }))}
-//           className="gap-2 duration-500 hover:cursor-pointer hover:scale-105 transition-transform transform ease-in-out hover:bg-cyan-800 text-white bg-indigo-600"
+//           className="gap-2 duration-500 hover:cursor-pointer hover:scale-105 transition-transform transform ease-in-out hover:bg-primary/90 text-white bg-primary"
 //         >
 //           <Plus className="h-4 w-4" />
 //           Add user
@@ -396,7 +396,7 @@ const canChangePassword =
   );
 
   return (
-    <div className="bg-gray-100 dark:bg-slate-950 space-y-6">
+    <div className="bg-card space-y-6">
       <div className="flex items-center justify-between">
         <div>
           <h1 className="text-2xl font-semibold tracking-tight text-foreground">
@@ -408,7 +408,7 @@ const canChangePassword =
         </div>
         <Button
           onClick={() => setDialogState((p) => ({ ...p, createOpen: true }))}
-          className="gap-2 duration-500 hover:cursor-pointer hover:scale-105 transition-transform transform ease-in-out hover:bg-cyan-800 text-white bg-indigo-600"
+          className="gap-2 duration-500 hover:cursor-pointer hover:scale-105 transition-transform transform ease-in-out hover:bg-primary/90 text-white bg-primary"
         >
           <Plus className="h-4 w-4" />
           Add user

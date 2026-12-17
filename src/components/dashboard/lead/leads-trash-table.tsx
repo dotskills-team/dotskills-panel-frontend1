@@ -11,7 +11,7 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { LEAD_STATUS_CONFIG } from "@/features/leads/constants/lead.constant";
-import { formatDateTime, getInitials, getLeadFullName } from "@/features/leads/utils/lead.utils";
+import { formatDateTime, getInitials, getLeadFullName, getNameInitials } from "@/features/leads/utils/lead.utils";
 import { LeadsTrashEmptyState } from "./leads-trash-empty-state";
 import { LeadsTrashRowActions } from "./leads-trash-row-actions";
 import { LeadsTableError, LeadsTableSkeleton } from "./leads-table-states";
@@ -57,7 +57,7 @@ export function LeadsTrashTable({
         <div className="overflow-x-auto rounded-lg border border-border/50 overflow-hidden">
           <Table>
             <TableHeader>
-              <TableRow className="hover:bg-cyan-800 *:text-white bg-indigo-600 rounded-xl">
+              <TableRow className="bg-muted/50 hover:bg-muted/50 rounded-xl">
                 <TableHead>Lead</TableHead>
                 <TableHead>Company</TableHead>
                 <TableHead>Contact</TableHead>
@@ -77,11 +77,11 @@ export function LeadsTrashTable({
                       <div className="flex items-center gap-3">
                         <Avatar className="h-9 w-9">
                           <AvatarFallback>
-                            {getInitials(lead.firstName, lead.lastName)}
+                            {getNameInitials(lead.name)}
                           </AvatarFallback>
                         </Avatar>
                         <div className="flex flex-col">
-                          <span className="font-medium">{getLeadFullName(lead)}</span>
+                          <span className="font-medium">{lead.name}</span>
                           <span className="text-xs text-muted-foreground">
                             {lead.email || "—"}
                           </span>

@@ -67,25 +67,25 @@ export const CLIENT_STATUS_BADGES: Record<
   [ClientStatus.ACTIVE]: {
     label: "Active",
     className:
-      "bg-emerald-100 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-400",
+      "bg-success-soft text-success",
   },
 
   [ClientStatus.INACTIVE]: {
     label: "Inactive",
     className:
-      "bg-slate-100 text-slate-700 dark:bg-slate-900/30 dark:text-slate-400",
+      "bg-muted text-muted-foreground",
   },
 
   [ClientStatus.ON_HOLD]: {
     label: "On Hold",
     className:
-      "bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-400",
+      "bg-warning-soft text-warning",
   },
 
   [ClientStatus.BLACKLISTED]: {
     label: "Blacklisted",
     className:
-      "bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-400",
+      "bg-destructive-soft text-destructive",
   },
 };
 
@@ -99,13 +99,13 @@ export const CLIENT_TYPE_BADGES: Record<
   [ClientType.INDIVIDUAL]: {
     label: "Individual",
     className:
-      "bg-indigo-100 text-indigo-700 dark:bg-indigo-900/30 dark:text-indigo-400",
+      "bg-accent text-accent-foreground",
   },
 
   [ClientType.COMPANY]: {
     label: "Company",
     className:
-      "bg-blue-100 text-blue-700 dark:bg-blue-900/30 dark:text-blue-400",
+      "bg-info-soft text-info",
   },
 };
 

@@ -189,7 +189,7 @@ export function TransferDialog({
             <Button
               type="submit"
               disabled={mutation.isPending}
-              className="cursor-pointer bg-indigo-600 text-white transition hover:scale-[1.02] hover:bg-indigo-500"
+              className="cursor-pointer bg-primary text-white transition hover:scale-[1.02] hover:bg-primary"
             >
               {mutation.isPending ? "Transferring..." : "Transfer"}
             </Button>

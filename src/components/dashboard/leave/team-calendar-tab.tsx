@@ -25,9 +25,9 @@ function buildGrid(year: number, month: number) {
 }
 
 function chipStyle(e: ILeaveCalendarEntry) {
-  if (e.isExtra) return "bg-red-100 text-red-800 dark:bg-red-950 dark:text-red-200";
-  if (e.status === "pending") return "bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-200";
-  return "bg-indigo-100 text-indigo-800 dark:bg-indigo-950 dark:text-indigo-200";
+  if (e.isExtra) return "bg-destructive-soft text-destructive";
+  if (e.status === "pending") return "bg-warning-soft text-warning";
+  return "bg-accent text-accent-foreground";
 }
 
 function entryLabel(e: ILeaveCalendarEntry) {
@@ -138,13 +138,13 @@ export function TeamCalendarTab() {
                     className={cn(
                       "flex min-h-20 flex-col items-stretch gap-1 border-b border-r p-1.5 text-left align-top transition-colors last:border-r-0 hover:bg-muted/40 sm:min-h-28",
                       !inMonth && "bg-muted/20 text-muted-foreground/60",
-                      off && inMonth && "bg-slate-50 dark:bg-slate-900/40",
-                      selected === key && "ring-2 ring-inset ring-indigo-500",
+                      off && inMonth && "bg-muted/50",
+                      selected === key && "ring-2 ring-inset ring-ring",
                     )}
                     aria-label={`${key}, ${entries.length} on leave${holiday ? `, ${holiday}` : ""}`}
                   >
                     <span className="text-xs font-medium">{d.getUTCDate()}</span>
-                    {holiday && <span className="truncate text-[10px] text-emerald-700">{holiday}</span>}
+                    {holiday && <span className="truncate text-[10px] text-success">{holiday}</span>}
                     {entries.slice(0, 2).map((e) => (
                       <span
                         key={e._id}
@@ -176,7 +176,7 @@ export function TeamCalendarTab() {
               })}
             </h3>
             {holidays.get(selected) && (
-              <p className="text-sm text-emerald-700">Public holiday: {holidays.get(selected)}</p>
+              <p className="text-sm text-success">Public holiday: {holidays.get(selected)}</p>
             )}
             {selectedEntries.length === 0 ? (
               <p className="text-sm text-muted-foreground">No one is on leave.</p>
@@ -192,8 +192,8 @@ export function TeamCalendarTab() {
                     </span>
                     <span className="flex items-center gap-2 text-xs text-muted-foreground">
                       {e.leaveType && <span>{LEAVE_TYPE_LABEL[e.leaveType]}</span>}
-                      {e.status === "pending" && <span className="text-amber-700">Pending</span>}
-                      {e.isExtra && <span className="font-medium text-red-600">Extra leave</span>}
+                      {e.status === "pending" && <span className="text-warning">Pending</span>}
+                      {e.isExtra && <span className="font-medium text-destructive">Extra leave</span>}
                     </span>
                   </li>
                 ))}

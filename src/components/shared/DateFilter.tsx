@@ -114,8 +114,8 @@ const DateFilter = ({ onChange }: DateFilterProps) => {
                     className={cn(
                         "inline-flex  shrink-0 items-center gap-2 rounded-lg border px-3 text-sm font-medium transition-all duration-200",
                         dateFilter.from
-                            ? "border-blue-300 bg-blue-50 text-blue-700 dark:border-blue-700 dark:bg-blue-900/20 dark:text-blue-400"
-                            : "border-gray-200 bg-gray-50/60 text-gray-600 hover:border-gray-300 hover:bg-muted dark:border-gray-700 dark:bg-gray-800/60 dark:text-gray-400 dark:hover:border-gray-600 dark:hover:bg-gray-800",
+                            ? "border-blue-300 bg-info-soft text-info"
+                            : "border-border bg-muted/50/60 text-muted-foreground hover:border-border hover:bg-muted",
                     )}
                 >
                     {dateFilter.from ? (
@@ -138,12 +138,12 @@ const DateFilter = ({ onChange }: DateFilterProps) => {
             <PopoverContent
                 align="end"
                 side="bottom"
-                className="w-auto p-0 rounded-2xl border-gray-200/80 dark:border-gray-700/60 shadow-xl overflow-hidden"
+                className="w-auto p-0 rounded-2xl border-border shadow-xl overflow-hidden"
             >
                 <div className="flex">
                     {/* Presets */}
-                    <div className="border-b border-gray-100 dark:border-gray-800 sm:border-b-0 sm:border-r w-30 sm:w-36 p-3 space-y-0.5">
-                        <p className="px-2 pb-1.5 text-[10px] font-bold uppercase tracking-widest text-gray-400 dark:text-gray-500">
+                    <div className="border-b border-border sm:border-b-0 sm:border-r w-30 sm:w-36 p-3 space-y-0.5">
+                        <p className="px-2 pb-1.5 text-[10px] font-bold uppercase tracking-widest text-muted-foreground">
                             Quick select
                         </p>
                         {PRESETS.map((preset) => {9
@@ -163,8 +163,8 @@ const DateFilter = ({ onChange }: DateFilterProps) => {
                                         " font-medium" +
                                         " transition-colors duration-150",
                                         isActive
-                                            ? "bg-blue-50 text-blue-700 dark:bg-blue-900/30 dark:text-blue-400"
-                                            : "text-gray-600 hover:bg-gray-50 dark:text-gray-400 dark:hover:bg-gray-800",
+                                            ? "bg-info-soft text-info"
+                                            : "text-muted-foreground hover:bg-muted/50",
                                     )}
                                 >
                                     {preset.label}
@@ -174,14 +174,14 @@ const DateFilter = ({ onChange }: DateFilterProps) => {
 
                         {dateFilter.from && (
                             <>
-                                <div className="my-1.5 border-t border-gray-100 dark:border-gray-800" />
+                                <div className="my-1.5 border-t border-border" />
                                 <Button
                                     variant={"outline"}
                                     onClick={() => {
                                         clearDate();
                                         setOpen(false);
                                     }}
-                                    className="w-full cursor-pointer rounded-lg px-2.5 py-1.5 text-left text-xs font-medium text-red-500 hover:bg-red-50 dark:text-red-400 dark:hover:bg-red-900/20 transition-colors"
+                                    className="w-full cursor-pointer rounded-lg px-2.5 py-1.5 text-left text-xs font-medium text-destructive hover:bg-destructive-soft transition-colors"
                                 >
                                     Clear date
                                 </Button>
@@ -191,7 +191,7 @@ const DateFilter = ({ onChange }: DateFilterProps) => {
 
                     {/* Calendar */}
                     <div className="p-3 ">
-                        <p className="px-1 pb-1.5 text-[10px] font-bold uppercase tracking-widest text-gray-400 dark:text-gray-500">
+                        <p className="px-1 pb-1.5 text-[10px] font-bold uppercase tracking-widest text-muted-foreground">
                             Custom range
                         </p>
                         <Calendar
@@ -203,15 +203,15 @@ const DateFilter = ({ onChange }: DateFilterProps) => {
                             initialFocus
                             className="rounded-xl"
                             classNames={{
-                                day_selected: "bg-blue-600 text-white hover:bg-blue-600 focus:bg-blue-600 dark:bg-blue-700",
-                                day_range_middle: "bg-blue-50 text-blue-700 dark:bg-blue-900/30 dark:text-blue-300",
-                                day_range_start: "bg-blue-600 text-white rounded-l-full dark:bg-blue-700",
-                                day_range_end: "bg-blue-600 text-white rounded-r-full dark:bg-blue-700",
-                                day_today: "border border-blue-400 text-blue-700 font-bold dark:border-blue-500 dark:text-blue-400",
+                                day_selected: "bg-info text-white hover:bg-info focus:bg-info",
+                                day_range_middle: "bg-info-soft text-info",
+                                day_range_start: "bg-info text-white rounded-l-full",
+                                day_range_end: "bg-info text-white rounded-r-full",
+                                day_today: "border border-blue-400 text-info font-bold",
                             }}
                         />
                         {calendarRange?.from && !calendarRange?.to && (
-                            <p className="mt-2 px-1 text-[11px] text-gray-400 dark:text-gray-500">
+                            <p className="mt-2 px-1 text-[11px] text-muted-foreground">
                                 Click another date to complete the range.
                             </p>
                         )}

@@ -279,14 +279,14 @@ export function LeaveRequestFormDialog({
                     {previewData.extraDays > 0 && (
                       <>
                         {" "}
-                        · <strong className="text-red-600">{previewData.extraDays}</strong> extra
+                        · <strong className="text-destructive">{previewData.extraDays}</strong> extra
                       </>
                     )}
                   </span>
                 )}
               </div>
               {previewData.warning && (
-                <div className="flex gap-2 rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-700">
+                <div className="flex gap-2 rounded-lg border border-destructive/30 bg-destructive-soft p-3 text-sm text-destructive">
                   <AlertTriangle className="mt-0.5 size-4 shrink-0" />
                   <span>{previewData.warning}</span>
                 </div>

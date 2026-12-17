@@ -82,7 +82,7 @@ function Section({
     <Card className="overflow-hidden">
       <CardContent className="space-y-5 p-0">
         <div className="flex items-start gap-3 border-b bg-muted/30 px-5 py-4">
-          <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-indigo-100 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300">
+          <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-accent text-accent-foreground">
             <Icon className="size-4.5" aria-hidden="true" />
           </span>
           <div>
@@ -365,7 +365,7 @@ export function PolicyTab() {
         <p className="text-sm text-muted-foreground">
           {isDirty ? "You have unsaved changes." : "All changes saved."}
         </p>
-        <Button type="submit" className="bg-indigo-600 text-white hover:bg-indigo-500" disabled={save.isPending}>
+        <Button type="submit" className="bg-primary text-white hover:bg-primary" disabled={save.isPending}>
           {save.isPending && <Loader2 className="animate-spin" />}
           Save policy
         </Button>
