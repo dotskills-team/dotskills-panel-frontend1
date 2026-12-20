@@ -88,7 +88,7 @@ export function LeadsToolbar({
           <Button
             variant="default"
             size="sm"
-            className="gap-2 hover:cursor-pointer hover:scale-105 transition-transform duration-500 transform ease-in-out hover:bg-rose-800 text-white bg-red-600"
+            className="gap-2 hover:cursor-pointer hover:scale-105 transition-transform duration-500 transform ease-in-out hover:bg-destructive/90 text-white bg-destructive"
             asChild
           >
             <Link href="/dashboard/leads/trash">
@@ -103,7 +103,7 @@ export function LeadsToolbar({
           <Button
             onClick={onAddLead}
             variant={"default"}
-            className="gap-2 duration-500 hover:cursor-pointer hover:scale-105 transition-transform transform ease-in-out hover:bg-cyan-800 text-white bg-indigo-600"
+            className="gap-2 duration-500 hover:cursor-pointer hover:scale-105 transition-transform transform ease-in-out hover:bg-primary/90 text-white bg-primary"
           >
             <Plus className="h-4 w-4" />
             Add Lead

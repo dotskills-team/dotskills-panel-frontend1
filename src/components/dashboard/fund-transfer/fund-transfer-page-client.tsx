@@ -85,7 +85,7 @@ export function FundTransferPageClient() {
                     </p>
                 </div>
                 <Button
-                    className="cursor-pointer text-white bg-indigo-600 transition hover:scale-[1.02] hover:bg-indigo-500"
+                    className="cursor-pointer text-white bg-primary transition hover:scale-[1.02] hover:bg-primary"
                     onClick={() => setFormOpen(true)}
                 >
                     <Plus />
@@ -93,7 +93,7 @@ export function FundTransferPageClient() {
                 </Button>
             </div>
 
-            <Card className="bg-slate-100 dark:bg-slate-950 p-0">
+            <Card className="bg-muted p-0">
                 <CardContent className="flex flex-col gap-4 p-0">
                     {list.isError ? (
                         <div className="m-4 rounded-lg border border-destructive/30 bg-destructive/5 p-4 text-sm text-destructive">
@@ -114,7 +114,7 @@ export function FundTransferPageClient() {
                         <div className="overflow-x-auto">
                             <table className="w-full min-w-190 text-sm">
                                 <thead>
-                                    <tr className="*:text-white bg-indigo-600 border-b text-left text-xs">
+                                    <tr className="bg-muted/50 border-b text-left text-xs">
                                         <th className="p-3 font-medium">Date</th>
                                         <th className="p-3 font-medium">From</th>
                                         <th className="p-3 font-medium">To</th>

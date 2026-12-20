@@ -39,11 +39,11 @@ export default function NotFound() {
     <div className="relative flex min-h-screen w-full flex-col items-center justify-center overflow-hidden bg-background px-6 py-16">
       {/* Ambient glow, matching the auth illustration panel */}
       <div
-        className="pointer-events-none absolute -left-32 -top-32 h-96 w-96 rounded-full bg-indigo-500/20 blur-[110px] dark:bg-indigo-500/25"
+        className="pointer-events-none absolute -left-32 -top-32 h-96 w-96 rounded-full bg-primary/20 blur-[110px]"
         aria-hidden="true"
       />
       <div
-        className="pointer-events-none absolute -bottom-24 -right-16 h-80 w-80 rounded-full bg-indigo-400/10 blur-[110px] dark:bg-indigo-400/15"
+        className="pointer-events-none absolute -bottom-24 -right-16 h-80 w-80 rounded-full bg-gold/15 blur-[110px]"
         aria-hidden="true"
       />
 

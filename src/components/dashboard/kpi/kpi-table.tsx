@@ -63,7 +63,7 @@ export function KpiTable({
   if (isError) {
     return (
       <div className="flex flex-col items-center gap-3 py-12">
-        <p className="text-sm text-red-500">Could not load the team KPIs.</p>
+        <p className="text-sm text-destructive">Could not load the team KPIs.</p>
         <Button variant="outline" size="sm" onClick={onRetry}>
           Try again
         </Button>

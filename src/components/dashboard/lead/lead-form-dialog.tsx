@@ -57,8 +57,7 @@ type LeadFormDialogValues = CreateLeadFormValues & {
 };
 
 const EMPTY_VALUES: LeadFormDialogValues = {
-  firstName: "",
-  lastName: "",
+  name: "",
   email: "",
   phone: "",
   alternatePhone: "",
@@ -88,8 +87,7 @@ const EMPTY_VALUES: LeadFormDialogValues = {
 };
 
 const leadToFormValues = (lead: ILead): LeadFormDialogValues => ({
-  firstName: lead.firstName,
-  lastName: lead.lastName,
+  name: lead.name,
   email: lead.email ?? "",
   phone: lead.phone,
   alternatePhone: lead.alternatePhone ?? "",
@@ -218,21 +216,12 @@ export function LeadFormDialog({
             : "Update this lead's information."}
         </DialogDescription>
       </DialogHeader>
-      <DialogContent className="bg-gray-100 dark:bg-slate-950 not-last-of-type:max-h-[90vh] max-w-2xl overflow-y-auto">
+      <DialogContent className="bg-card not-last-of-type:max-h-[90vh] max-w-2xl overflow-y-auto">
         <ScrollArea className="max-h-[80vh] pr-2">
           <form onSubmit={onSubmit} className="flex flex-col gap-6">
             <section className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-              <Field
-                label="First Name"
-                error={form.formState.errors.firstName?.message}
-              >
-                <Input {...form.register("firstName")} placeholder="Brooklyn" />
-              </Field>
-              <Field
-                label="Last Name"
-                error={form.formState.errors.lastName?.message}
-              >
-                <Input {...form.register("lastName")} placeholder="Simmons" />
+              <Field label="Name" error={form.formState.errors.name?.message}>
+                <Input {...form.register("name")} placeholder="Brooklyn Simmons" />
               </Field>
               <Field label="Email" error={form.formState.errors.email?.message}>
                 <Input
@@ -484,7 +473,7 @@ export function LeadFormDialog({
                         href={url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="truncate text-blue-600 hover:underline"
+                        className="truncate text-info hover:underline"
                       >
                         {url.split("/").pop()}
                       </a>
@@ -516,7 +505,7 @@ export function LeadFormDialog({
                 type="submit"
                 disabled={isSubmitting || isUploading}
                 variant="default"
-                className="gap-2 duration-500 hover:cursor-pointer hover:scale-105 transition-transform transform ease-in-out hover:bg-cyan-800 text-white bg-indigo-600"
+                className="gap-2 duration-500 hover:cursor-pointer hover:scale-105 transition-transform transform ease-in-out hover:bg-primary/90 text-white bg-primary"
               >
                 {isSubmitting && <Loader2 className="h-4 w-4 animate-spin" />}
                 {mode === "create" ? "Create Lead" : "Save Changes"}

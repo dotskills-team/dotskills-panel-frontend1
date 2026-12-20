@@ -32,7 +32,7 @@ export default function Filter({
         onValueChange={(value) => onChange?.(value)}
       >
         <SelectTrigger className="h-[35px] w-40 flex items-center gap-2" id={id}>
-          <FilterIcon size={16} className="text-gray-500" />
+          <FilterIcon size={16} className="text-muted-foreground" />
           <SelectValue placeholder={placeholder} />
         </SelectTrigger>
 

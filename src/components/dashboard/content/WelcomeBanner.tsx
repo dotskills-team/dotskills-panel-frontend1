@@ -38,8 +38,8 @@ export function WelcomeBanner({
   const variantStyles = {
     default: "bg-gradient-to-r from-blue-600 to-blue-500 dark:from-blue-600 dark:to-blue-500",
     success: "bg-gradient-to-r from-green-600 to-green-500 dark:from-green-600 dark:to-green-500",
-    info: "bg-gradient-to-r from-purple-600 to-purple-500 dark:from-purple-600 dark:to-purple-500",
-    warning: "bg-gradient-to-r from-amber-600 to-amber-500 dark:from-amber-600 dark:to-amber-500",
+    info: "bg-gradient-to-r from-primary to-primary/70 dark:from-primary dark:to-primary/70",
+    warning: "bg-gradient-to-r from-gold-deep to-gold-deep/80 dark:from-gold-deep dark:to-gold-deep/80",
   };
 
   const handleDismiss = () => {

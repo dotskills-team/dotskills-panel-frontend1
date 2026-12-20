@@ -118,8 +118,8 @@ const dueClass = (due?: number) =>
     due === undefined
         ? "text-muted-foreground"
         : due === 0
-          ? "text-green-500"
-          : "text-red-600 dark:text-red-400";
+          ? "text-success"
+          : "text-destructive";
 
 const getLinks = (p: IProject) =>
     [
@@ -510,14 +510,14 @@ export function ProjectsListTable({
                                             </dd>
                                         </div>
                                     )}
-                                    {show("developers") && p.developers?.length > 0 && (
+                                     {show("developers") && p.developers?.length > 0 && (
                                         <div className="col-span-2 min-w-0">
                                             <dt className="text-muted-foreground">Assigned Members</dt>
                                             <dd className="font-medium">
                                                 {p.developers.map((d) => fullName(d)).join(", ")}
                                             </dd>
                                         </div>
-                                    )}
+                                    )} 
                                 </dl>
 
                                 {/* Dates */}
@@ -550,7 +550,7 @@ export function ProjectsListTable({
             <div className="hidden lg:block">
                 <Table>
                     <TableHeader>
-                        <TableRow className="bg-indigo-500 hover:bg-indigo-500">
+                        <TableRow className="bg-primary hover:bg-primary">
                             {selectable && (
                                 <TableHead className="w-10">
                                     <Checkbox
@@ -581,9 +581,9 @@ export function ProjectsListTable({
                             {show("manager") && (
                                 <TableHead className={cn(HEAD, RESPONSIVE.manager)}>Project Manager</TableHead>
                             )}
-                            {show("developers") && (
+                           {show("developers") && (
                                 <TableHead className={cn(HEAD, RESPONSIVE.developers)}>Assigned Members</TableHead>
-                            )}
+                            )} 
                             {show("technologies") && (
                                 <TableHead className={cn(HEAD, RESPONSIVE.technologies)}>Technologies</TableHead>
                             )}

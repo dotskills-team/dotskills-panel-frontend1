@@ -123,7 +123,7 @@ function DomainDetails({ record, canSeeCredentials, recordId }: { record: Domain
       </dl>
 
       {record.registrarUrl && (
-        <Link href={record.registrarUrl} target="_blank" rel="noreferrer" className="text-sm text-indigo-600 underline">
+        <Link href={record.registrarUrl} target="_blank" rel="noreferrer" className="text-sm text-primary underline">
           Open registrar
         </Link>
       )}

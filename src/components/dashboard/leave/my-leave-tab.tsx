@@ -39,29 +39,29 @@ type TileTone = "indigo" | "slate" | "emerald" | "amber" | "red";
 // Each tone pairs a light-mode tint with a dark-mode tint so text keeps its contrast in both themes.
 const TILE_TONES: Record<TileTone, { box: string; label: string; value: string }> = {
   indigo: {
-    box: "bg-indigo-50 border-indigo-100 dark:bg-indigo-950/40 dark:border-indigo-900/60",
-    label: "text-indigo-700/80 dark:text-indigo-300/80",
+    box: "bg-accent border-primary/25",
+    label: "text-primary/80",
     value: "text-indigo-900 dark:text-indigo-100",
   },
   slate: {
-    box: "bg-slate-50 border-slate-200 dark:bg-slate-900/60 dark:border-slate-800",
-    label: "text-slate-600 dark:text-slate-400",
-    value: "text-slate-900 dark:text-slate-100",
+    box: "bg-muted/50 border-border",
+    label: "text-muted-foreground",
+    value: "text-foreground",
   },
   emerald: {
-    box: "bg-emerald-50 border-emerald-100 dark:bg-emerald-950/40 dark:border-emerald-900/60",
-    label: "text-emerald-700/80 dark:text-emerald-300/80",
-    value: "text-emerald-900 dark:text-emerald-100",
+    box: "bg-success-soft border-emerald-100",
+    label: "text-success/80",
+    value: "text-emerald-900",
   },
   amber: {
-    box: "bg-amber-50 border-amber-100 dark:bg-amber-950/40 dark:border-amber-900/60",
-    label: "text-amber-700/80 dark:text-amber-300/80",
+    box: "bg-warning-soft border-amber-100",
+    label: "text-warning/80",
     value: "text-amber-900 dark:text-amber-100",
   },
   red: {
-    box: "bg-red-50 border-red-100 dark:bg-red-950/40 dark:border-red-900/60",
-    label: "text-red-700/80 dark:text-red-300/80",
-    value: "text-red-900 dark:text-red-100",
+    box: "bg-destructive-soft border-red-100",
+    label: "text-destructive/80",
+    value: "text-red-900",
   },
 };
 
@@ -97,7 +97,7 @@ function BalanceCard() {
   return (
     <Card className="relative overflow-hidden rounded-2xl border bg-card shadow-sm transition-shadow duration-200 hover:shadow-md">
       {/* Accent stripe: indigo normally, red once the balance is used up */}
-      <div className={`absolute inset-x-0 top-0 h-1 ${exhausted ? "bg-red-500" : "bg-linear-to-r from-indigo-500 to-violet-500"}`} />
+      <div className={`absolute inset-x-0 top-0 h-1 ${exhausted ? "bg-destructive" : "bg-linear-to-r from-primary to-primary/70"}`} />
       <CardContent className="space-y-5 p-5 sm:p-6">
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div>
@@ -105,7 +105,7 @@ function BalanceCard() {
             <p className="mt-1 flex items-baseline gap-2">
               <span
                 className={`text-4xl font-bold tracking-tight ${
-                  exhausted ? "text-red-600 dark:text-red-400" : "text-foreground"
+                  exhausted ? "text-destructive" : "text-foreground"
                 }`}
               >
                 {fmtDays(Math.max(b.remaining, 0))}
@@ -130,7 +130,7 @@ function BalanceCard() {
             aria-label="Leave used"
           >
             <div
-              className={`h-full rounded-full transition-all ${exhausted ? "bg-red-500" : "bg-indigo-600 dark:bg-indigo-500"}`}
+              className={`h-full rounded-full transition-all ${exhausted ? "bg-destructive" : "bg-primary"}`}
               style={{ width: `${usedPct}%` }}
             />
           </div>
@@ -147,7 +147,7 @@ function BalanceCard() {
         </div>
 
         {(b.extraDays > 0 || b.pendingExtraDays > 0) && (
-          <p className="rounded-xl border border-red-200 bg-red-50 px-4 py-2.5 text-sm text-red-800 dark:border-red-900/60 dark:bg-red-950/40 dark:text-red-200">
+          <p className="rounded-xl border border-destructive/30 bg-destructive-soft px-4 py-2.5 text-sm text-red-800">
             Extra leave: {fmtDays(b.extraDays)} day(s) approved
             {b.pendingExtraDays > 0 && `, ${fmtDays(b.pendingExtraDays)} day(s) waiting for approval`}.
             {b.advanceUsed > 0 && ` ${fmtDays(b.advanceUsed)} day(s) will be deducted from next year.`}
@@ -250,7 +250,7 @@ export function MyLeaveTab() {
             ))}
           </SelectContent>
         </Select>
-        <Button className="ml-auto bg-indigo-600 text-white hover:bg-indigo-500" onClick={() => setFormOpen(true)}>
+        <Button className="ml-auto bg-primary text-white hover:bg-primary" onClick={() => setFormOpen(true)}>
           <Plus /> New request
         </Button>
       </div>
@@ -282,7 +282,7 @@ export function MyLeaveTab() {
             <div className="overflow-x-auto">
               <table className="w-full min-w-170 text-sm">
                 <thead>
-                  <tr className="border-b bg-indigo-600 text-left text-xs text-white">
+                  <tr className="border-b bg-primary text-left text-xs text-white">
                     <th className="p-3 font-medium">Type</th>
                     <th className="p-3 font-medium">Dates</th>
                     <th className="p-3 font-medium">Days</th>
@@ -321,7 +321,7 @@ export function MyLeaveTab() {
                               aria-label="Cancel request"
                               onClick={() => setCancelTarget(r)}
                             >
-                              <XCircle className="text-red-600" />
+                              <XCircle className="text-destructive" />
                             </Button>
                           )}
                         </div>

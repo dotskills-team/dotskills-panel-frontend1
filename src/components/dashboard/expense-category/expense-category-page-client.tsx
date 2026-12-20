@@ -53,7 +53,7 @@ import { ExpenseCategoryFormDialog } from "./expense-category-form-dialog";
 //   tone: string;
 // }) {
 //   return (
-//     <Card className="rounded-xl border-0 bg-gray-100 dark:bg-slate-900 ease-in-out duration-500 transform hover:bg-slate-950 hover:scale-105 shadow-sm overflow-hidden transition-shadow hover:-translate-y-0.5 hover:shadow-md">
+//     <Card className="rounded-xl border-0 bg-muted ease-in-out duration-500 transform hover:bg-slate-950 hover:scale-105 shadow-sm overflow-hidden transition-shadow hover:-translate-y-0.5 hover:shadow-md">
 //       <CardContent className="flex items-center gap-3 p-4">
 //         <div className={cn("flex size-11 shrink-0 items-center justify-center rounded-xl", tone)}>
 //           <Icon />
@@ -141,7 +141,7 @@ export function ExpenseCategoryPageClient() {
           </p>
         </div>
         <Button
-          className="cursor-pointer text-white bg-indigo-600 transition hover:scale-[1.02] hover:bg-indigo-500"
+          className="cursor-pointer text-white bg-primary transition hover:scale-[1.02] hover:bg-primary"
           onClick={openCreate}
         >
           <Plus />
@@ -156,7 +156,7 @@ export function ExpenseCategoryPageClient() {
           caption="All expense categories"
           icon={FolderKanban}
           tone="text-white"
-          gradient="from-indigo-600 via-blue-600 to-cyan-500"
+          gradient="from-primary via-blue-600 to-cyan-500"
         />
 
         <FinanceStatCard
@@ -169,7 +169,7 @@ export function ExpenseCategoryPageClient() {
         />
       </div>
 
-      <Card className="bg-slate-100 dark:bg-slate-950 p-0">
+      <Card className="bg-muted p-0">
         <CardContent className="flex flex-col gap-4 p-0">
           <div className="pt-5 pb-2 px-4 flex flex-col gap-3 lg:flex-row lg:items-center">
             <div className="relative min-w-0 flex-1">
@@ -250,7 +250,7 @@ export function ExpenseCategoryPageClient() {
             <div className="overflow-x-auto">
               <table className="w-full min-w-150 text-sm">
                 <thead>
-                  <tr className="hover:bg-cyan-800 *:text-white bg-indigo-600 rounded-xl border-b text-left text-xs">
+                  <tr className="bg-muted/50 hover:bg-muted/50 rounded-xl border-b text-left text-xs">
                     <th className="p-3 font-medium">Name</th>
                     <th className="p-3 font-medium">Description</th>
                     <th className="p-3 font-medium">Status</th>
@@ -269,8 +269,8 @@ export function ExpenseCategoryPageClient() {
                           variant="outline"
                           className={
                             category.status === "ACTIVE"
-                              ? "border-emerald-200 bg-emerald-50 text-emerald-700"
-                              : "border-slate-200 bg-slate-50 text-slate-600"
+                              ? "border-success/30 bg-success-soft text-success"
+                              : "border-border bg-muted text-muted-foreground"
                           }
                         >
                           {category.status}

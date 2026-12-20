@@ -81,7 +81,7 @@ export function AuditLogTab() {
             <div className="overflow-x-auto">
               <table className="w-full min-w-170 text-sm">
                 <thead>
-                  <tr className="border-b bg-indigo-600 text-left text-xs text-white">
+                  <tr className="border-b bg-primary text-left text-xs text-white">
                     <th className="p-3 font-medium">When</th>
                     <th className="p-3 font-medium">Action</th>
                     <th className="p-3 font-medium">By</th>

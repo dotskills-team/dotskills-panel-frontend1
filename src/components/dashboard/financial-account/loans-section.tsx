@@ -178,7 +178,7 @@ function RepayDialog({
             <Button
               type="submit"
               disabled={mutation.isPending}
-              className="cursor-pointer bg-indigo-600 text-white transition hover:scale-[1.02] hover:bg-indigo-500"
+              className="cursor-pointer bg-primary text-white transition hover:scale-[1.02] hover:bg-primary"
             >
               {mutation.isPending ? "Saving..." : "Repay"}
             </Button>
@@ -342,7 +342,7 @@ function EditLoanDialog({
           </div>
 
           {(accountChanged || amountChanged) && loan && (
-            <p className="rounded-md border border-amber-200 bg-amber-50 p-3 text-xs text-amber-800">
+            <p className="rounded-md border border-warning/30 bg-warning-soft p-3 text-xs text-warning">
               {accountChanged
                 ? `Purono account theke ${money(loan.principalAmount)} kate jabe, notun account-e ${money(Number(form.amount) || 0)} jog hobe.`
                 : `Account balance ${money(Math.abs(Number(form.amount) - loan.principalAmount))} ${Number(form.amount) > loan.principalAmount ? "barbe" : "kombe"
@@ -386,7 +386,7 @@ function EditLoanDialog({
             <Button
               type="submit"
               disabled={mutation.isPending}
-              className="cursor-pointer bg-indigo-600 text-white transition hover:scale-[1.02] hover:bg-indigo-500"
+              className="cursor-pointer bg-primary text-white transition hover:scale-[1.02] hover:bg-primary"
             >
               {mutation.isPending ? "Saving..." : "Save changes"}
             </Button>
@@ -483,9 +483,9 @@ export function LoansSection() {
       </div>
 
       <div className="grid grid-cols-3 gap-2 sm:gap-3">
-        <FinanceStatCard title="Total Borrowed" value={money(s?.totalBorrowed)} caption="Money taken" icon={HandCoins} tone="text-blue-100" gradient="from-blue-600 via-indigo-600 to-violet-600" />
+        <FinanceStatCard title="Total Borrowed" value={money(s?.totalBorrowed)} caption="Money taken" icon={HandCoins} tone="text-blue-100" gradient="from-primary via-primary/90 to-primary/70" />
         <FinanceStatCard title="Total Repaid" value={money(s?.totalRepaid)} caption="Paid back so far" icon={CheckCircle2} tone="text-emerald-100" gradient="from-emerald-500 via-teal-600 to-cyan-700" />
-        <FinanceStatCard title="Still Owed" value={money(s?.totalDue)} caption="Remaining to repay" icon={Clock} tone="text-amber-100" gradient="from-amber-500 via-orange-500 to-orange-600" />
+        <FinanceStatCard title="Still Owed" value={money(s?.totalDue)} caption="Remaining to repay" icon={Clock} tone="text-amber-100" gradient="from-gold-deep via-gold-deep to-gold-deep/80" />
       </div>
 
       <Card className="overflow-hidden p-0">
@@ -503,7 +503,7 @@ export function LoansSection() {
             <div className="max-h-96 overflow-auto">
               <table className="w-full min-w-180 text-sm">
                 <thead>
-                  <tr className="sticky top-0 z-10 border-b bg-indigo-600 text-left text-xs text-white">
+                  <tr className="sticky top-0 z-10 border-b bg-primary text-left text-xs text-white">
                     <th className="p-3 font-medium">Lender</th>
                     <th className="p-3 font-medium">Borrowed</th>
                     <th className="p-3 font-medium">Repaid</th>
@@ -524,8 +524,8 @@ export function LoansSection() {
                         )}
                       </td>
                       <td className="p-3">{money(loan.principalAmount)}</td>
-                      <td className="p-3 text-emerald-600">{money(loan.repaidAmount)}</td>
-                      <td className="p-3 font-semibold text-amber-600">
+                      <td className="p-3 text-success">{money(loan.repaidAmount)}</td>
+                      <td className="p-3 font-semibold text-warning">
                         {money(loan.dueAmount)}
                       </td>
                       <td className="p-3 text-muted-foreground">{fmtDate(loan.receivedDate)}</td>
@@ -535,8 +535,8 @@ export function LoansSection() {
                           variant="outline"
                           className={
                             loan.status === "PAID"
-                              ? "border-emerald-200 bg-emerald-50 text-emerald-700"
-                              : "border-amber-200 bg-amber-50 text-amber-700"
+                              ? "border-success/30 bg-success-soft text-success"
+                              : "border-warning/30 bg-warning-soft text-warning"
                           }
                         >
                           {loan.status === "PAID" ? "Paid" : "Active"}
@@ -581,7 +581,7 @@ export function LoansSection() {
                           <Button
                             size="icon"
                             variant="outline"
-                            className="h-8 w-8 cursor-pointer text-red-600 hover:text-red-700"
+                            className="h-8 w-8 cursor-pointer text-destructive hover:text-destructive"
                             title="Delete"
                             onClick={() => setDeleting(loan)}
                           >

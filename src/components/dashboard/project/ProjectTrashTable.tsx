@@ -80,7 +80,7 @@ export function ProjectsTrashTable({
   });
 
   return (
-    <div className="rounded-lg border-2 border-slate-100 dark:border-slate-900">
+    <div className="rounded-lg border-2 border-border">
       {isLoading ? (
         <ProjectsTableSkeleton />
       ) : isError ? (
@@ -88,13 +88,13 @@ export function ProjectsTrashTable({
       ) : projects.length === 0 ? (
         <ProjectsTrashEmptyState hasActiveFilters={hasActiveFilters} />
       ) : (
-        <div className="overflow-x-auto bg-gray-100 dark:bg-slate-950">
+        <div className="overflow-x-auto bg-card">
           <Table>
             <TableHeader>
               {table.getHeaderGroups().map((headerGroup) => (
                 <TableRow
                   key={headerGroup.id}
-                  className="bg-slate-700 *:text-white hover:bg-slate-800"
+                  className="bg-muted/50 hover:bg-muted/50"
                 >
                   {headerGroup.headers.map((header) => (
                     <TableHead key={header.id} style={{ width: header.getSize() }}>

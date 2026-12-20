@@ -94,11 +94,11 @@ export function LeadContactStatusDialog({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-md bg-gray-100 dark:bg-slate-950">
+      <DialogContent className="sm:max-w-md bg-card">
         <DialogHeader>
           <DialogTitle>Update contact status</DialogTitle>
           <DialogDescription>
-            Track the latest outreach outcome for {lead?.firstName ?? "this lead"}.
+            Track the latest outreach outcome for {lead?.name ?? "this lead"}.
           </DialogDescription>
         </DialogHeader>
         <div className="flex flex-col gap-5 py-2">
@@ -127,7 +127,7 @@ export function LeadContactStatusDialog({
         </div>
         <DialogFooter>
           <Button type="button" variant="outline" onClick={() => onOpenChange(false)} disabled={isSubmitting}>Cancel</Button>
-          <Button type="button" variant={"default"} onClick={handleSubmit} disabled={isSubmitting} className="gap-2 duration-500 hover:cursor-pointer hover:scale-105 transition-transform transform ease-in-out hover:bg-cyan-800 text-white bg-indigo-600">
+          <Button type="button" variant={"default"} onClick={handleSubmit} disabled={isSubmitting} className="gap-2 duration-500 hover:cursor-pointer hover:scale-105 transition-transform transform ease-in-out hover:bg-primary/90 text-white bg-primary">
             {isSubmitting && <Loader2 className="animate-spin" data-icon="inline-start" />}
             Save status
           </Button>

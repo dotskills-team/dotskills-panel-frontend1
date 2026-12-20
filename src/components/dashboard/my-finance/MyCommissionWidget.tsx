@@ -20,7 +20,7 @@ export function MyCommissionWidget() {
                 <h2 className="flex items-center gap-2 text-lg font-semibold tracking-tight">
                     <HandCoins className="size-5 text-violet-600" /> My Commission
                 </h2>
-                <Link href="/dashboard/my-commissions" className="text-sm text-indigo-600 hover:underline">
+                <Link href="/dashboard/my-commissions" className="text-sm text-primary hover:underline">
                     View details
                 </Link>
             </div>

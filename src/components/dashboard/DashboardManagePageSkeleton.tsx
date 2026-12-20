@@ -19,7 +19,7 @@ export default function DashboardManagementPageSkeleton() {
       </div>
 
       <div className="border rounded-md overflow-hidden">
-        <div className="grid grid-cols-4 bg-gray-50 p-4 text-sm font-medium text-gray-500">
+        <div className="grid grid-cols-4 bg-muted/50 p-4 text-sm font-medium text-muted-foreground">
           <div className="flex items-center">
             <Skeleton className="h-4 w-4 mr-2" />
             <Skeleton className="h-4 w-20" />
@@ -43,8 +43,8 @@ export default function DashboardManagementPageSkeleton() {
       </div>
 
       <div className="flex justify-end mt-4 space-x-2">
-        <div className="h-10 w-24 bg-gray-200 rounded" />
-        <div className="h-10 w-20 bg-gray-200 rounded" />
+        <div className="h-10 w-24 bg-muted rounded" />
+        <div className="h-10 w-20 bg-muted rounded" />
       </div>
     </div>
   );

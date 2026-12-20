@@ -30,11 +30,11 @@ export const STATUS_LABEL: Record<RenewalStatus, string> = {
 
 // Full class names so Tailwind can detect them
 export const STATUS_BADGE_CLASS: Record<RenewalStatus, string> = {
-  active: "border-emerald-500/40 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300",
+  active: "border-emerald-500/40 bg-success/10 text-success",
   expiring_soon: "border-yellow-500/50 bg-yellow-500/10 text-yellow-700 dark:text-yellow-300",
-  expired: "border-red-500/50 bg-red-500/10 text-red-700 dark:text-red-300",
+  expired: "border-red-500/50 bg-destructive/10 text-destructive",
   renewed: "border-sky-500/40 bg-sky-500/10 text-sky-700 dark:text-sky-300",
-  cancelled: "border-slate-400/50 bg-slate-500/10 text-slate-600 dark:text-slate-300",
+  cancelled: "border-slate-400/50 bg-slate-500/10 text-muted-foreground",
 };
 
 /* -------------------------------------------------------------------------- */
@@ -51,10 +51,10 @@ export const getExpiryTone = (daysLeft: number): ExpiryTone => {
 };
 
 export const EXPIRY_TONE_CLASS: Record<ExpiryTone, string> = {
-  expired: "border-red-500/50 bg-red-500/15 text-red-700 dark:text-red-300",
+  expired: "border-red-500/50 bg-destructive/15 text-destructive",
   critical: "border-orange-500/50 bg-orange-500/15 text-orange-700 dark:text-orange-300",
   warning: "border-yellow-500/50 bg-yellow-500/15 text-yellow-700 dark:text-yellow-300",
-  ok: "border-emerald-500/50 bg-emerald-500/15 text-emerald-700 dark:text-emerald-300",
+  ok: "border-emerald-500/50 bg-success/15 text-success",
 };
 
 /** "Expired 3 days ago", "Expires today", "12 days left". */

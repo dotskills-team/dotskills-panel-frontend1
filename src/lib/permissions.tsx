@@ -62,7 +62,8 @@ export type PageAccess =
   | "my-expenses"
   | "domain-hosting"
   | "leave"
-  | "attendance";
+  | "attendance"
+  | "social-posts";
 
 export interface Page {
   id: PageAccess;

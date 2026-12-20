@@ -205,7 +205,7 @@ export function FundTransferFormDialog({
             <Button
               type="submit"
               disabled={mutation.isPending}
-              className="cursor-pointer text-white bg-indigo-600 transition hover:scale-[1.02] hover:bg-indigo-500"
+              className="cursor-pointer text-white bg-primary transition hover:scale-[1.02] hover:bg-primary"
             >
               {mutation.isPending ? "Transferring..." : "Transfer"}
             </Button>

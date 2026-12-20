@@ -27,16 +27,16 @@
 // > = {
 //   CONFIRMED_MEETING: {
 //     label: "Confirmed Meeting",
-//     dot: "bg-emerald-500",
+//     dot: "bg-success",
 //     badge:
-//       "border-emerald-200 bg-emerald-50 text-emerald-700 dark:border-emerald-900 dark:bg-emerald-950 dark:text-emerald-400",
+//       "border-success/30 bg-success-soft text-success",
 //   },
 
 //   NEXT_CONTACT: {
 //     label: "Next Contact",
-//     dot: "bg-amber-500",
+//     dot: "bg-warning",
 //     badge:
-//       "border-amber-200 bg-amber-50 text-amber-700 dark:border-amber-900 dark:bg-amber-950 dark:text-amber-400",
+//       "border-warning/30 bg-warning-soft text-warning",
 //   },
 // };
 
@@ -44,7 +44,7 @@
 //   return statusConfig[status] ?? {
 //     label: status,
 //     dot: "bg-slate-400",
-//     badge: "border-slate-200 bg-slate-50 text-slate-600",
+//     badge: "border-border bg-muted text-muted-foreground",
 //   };
 // }
 
@@ -90,7 +90,7 @@
 //         >
 //           <CalendarDays className="h-5 w-5" />
 //           {totalUpcoming > 0 && (
-//             <Badge className="absolute -top-1 -right-1 h-5 w-5 flex items-center justify-center rounded-full p-0 text-[10px] bg-indigo-600 text-white border-0">
+//             <Badge className="absolute -top-1 -right-1 h-5 w-5 flex items-center justify-center rounded-full p-0 text-[10px] bg-primary text-white border-0">
 //               {totalUpcoming > 9 ? "9+" : totalUpcoming}
 //             </Badge>
 //           )}
@@ -99,7 +99,7 @@
 
 //       <DropdownMenuContent align="end" className="w-96 overflow-hidden p-0">
 //         {/* Header */}
-//         <div className="flex items-center justify-between border-b bg-gradient-to-r from-indigo-600 to-indigo-500 px-4 py-3 text-white">
+//         <div className="flex items-center justify-between border-b bg-gradient-to-r from-primary to-primary/70 px-4 py-3 text-white">
 //           <button
 //             className="flex h-6 w-6 items-center justify-center rounded-md text-white/80 transition hover:bg-white/10 hover:text-white"
 //             onClick={(e) => {
@@ -131,21 +131,21 @@
 //         {/* Legend */}
 //         <div className="flex items-center gap-4 border-b bg-muted/30 px-4 py-2 text-[11px] text-muted-foreground">
 //           <span className="flex items-center gap-1.5">
-//             <span className="h-2 w-2 rounded-full bg-emerald-500" />
+//             <span className="h-2 w-2 rounded-full bg-success" />
 //             Confirmed Meeting
 //           </span>
 //           <span className="flex items-center gap-1.5">
-//             <span className="h-2 w-2 rounded-full bg-amber-500" />
+//             <span className="h-2 w-2 rounded-full bg-warning" />
 //             Next Contact
 //           </span>
 //         </div>
 //         {/* <div className="flex items-center gap-4 border-b bg-muted/30 px-4 py-2 text-[11px] text-muted-foreground">
 //           <span className="flex items-center gap-1.5">
-//             <span className="h-2 w-2 rounded-full bg-emerald-500" />
+//             <span className="h-2 w-2 rounded-full bg-success" />
 //             Confirmed Meeting
 //           </span>
 //           <span className="flex items-center gap-1.5">
-//             <span className="h-2 w-2 rounded-full bg-amber-500" />
+//             <span className="h-2 w-2 rounded-full bg-warning" />
 //             Next Contact
 //           </span>
 //         </div> */}
@@ -178,9 +178,9 @@
 //                   className={cn(
 //                     "relative flex h-9 w-9 flex-col items-center justify-center rounded-lg text-xs font-medium transition-colors",
 //                     entry
-//                       ? "bg-indigo-50 text-indigo-700 hover:bg-indigo-100 dark:bg-indigo-950 dark:text-indigo-300"
+//                       ? "bg-accent text-accent-foreground hover:bg-indigo-100"
 //                       : "text-foreground hover:bg-accent/60",
-//                     isToday && "ring-2 ring-indigo-500 ring-offset-1",
+//                     isToday && "ring-2 ring-ring ring-offset-1",
 //                   )}
 //                 >
 //                   {day}
@@ -262,7 +262,7 @@
 //                                     key={i}
 //                                     className="flex items-start gap-1.5 text-[11px] text-foreground/80"
 //                                   >
-//                                     <StickyNote className="mt-0.5 h-3 w-3 shrink-0 text-indigo-500" />
+//                                     <StickyNote className="mt-0.5 h-3 w-3 shrink-0 text-primary" />
 //                                     <span className="leading-snug">{note.message}</span>
 //                                   </div>
 //                                 ))}
@@ -323,16 +323,16 @@ const statusConfig: Record<
 > = {
   CONFIRMED_MEETING: {
     label: "Confirmed Meeting",
-    dot: "bg-emerald-500",
+    dot: "bg-success",
     badge:
-      "border-emerald-200 bg-emerald-50 text-emerald-700 dark:border-emerald-900 dark:bg-emerald-950 dark:text-emerald-400",
+      "border-success/30 bg-success-soft text-success",
   },
 
   NEXT_CONTACT: {
     label: "Next Contact",
-    dot: "bg-amber-500",
+    dot: "bg-warning",
     badge:
-      "border-amber-200 bg-amber-50 text-amber-700 dark:border-amber-900 dark:bg-amber-950 dark:text-amber-400",
+      "border-warning/30 bg-warning-soft text-warning",
   },
 };
 
@@ -341,7 +341,7 @@ function getStatusConfig(status: string) {
     statusConfig[status] ?? {
       label: status,
       dot: "bg-slate-400",
-      badge: "border-slate-200 bg-slate-50 text-slate-600",
+      badge: "border-border bg-muted text-muted-foreground",
     }
   );
 }
@@ -407,7 +407,7 @@ export function HeaderFollowUpCalendar() {
         >
           <CalendarDays className="h-5 w-5" />
           {totalUpcoming > 0 && (
-            <Badge className="absolute -top-1 -right-1 flex h-5 w-5 items-center justify-center rounded-full border-0 bg-indigo-600 p-0 text-[10px] text-white">
+            <Badge className="absolute -top-1 -right-1 flex h-5 w-5 items-center justify-center rounded-full border-0 bg-primary p-0 text-[10px] text-white">
               {totalUpcoming > 9 ? "9+" : totalUpcoming}
             </Badge>
           )}
@@ -419,7 +419,7 @@ export function HeaderFollowUpCalendar() {
         className="w-[calc(100vw-1.5rem)] max-w-96 overflow-hidden p-0 sm:w-96"
       >
         {/* Header */}
-        <div className="flex items-center justify-between border-b bg-gradient-to-r from-indigo-600 to-indigo-500 px-4 py-3 text-white">
+        <div className="flex items-center justify-between border-b bg-gradient-to-r from-primary to-primary/70 px-4 py-3 text-white">
           <button
             type="button"
             className="flex h-8 w-8 items-center justify-center rounded-md text-white/80 transition hover:bg-white/10 hover:text-white"
@@ -459,11 +459,11 @@ export function HeaderFollowUpCalendar() {
         {/* Legend */}
         <div className="flex items-center gap-4 border-b bg-muted/30 px-4 py-2 text-[11px] text-muted-foreground">
           <span className="flex items-center gap-1.5">
-            <span className="h-2 w-2 rounded-full bg-emerald-500" />
+            <span className="h-2 w-2 rounded-full bg-success" />
             Confirmed Meeting
           </span>
           <span className="flex items-center gap-1.5">
-            <span className="h-2 w-2 rounded-full bg-amber-500" />
+            <span className="h-2 w-2 rounded-full bg-warning" />
             Next Contact
           </span>
         </div>
@@ -504,11 +504,11 @@ export function HeaderFollowUpCalendar() {
                   className={cn(
                     "relative flex h-9 w-9 flex-col items-center justify-center rounded-lg text-xs font-medium transition-colors",
                     isSelected
-                      ? "bg-indigo-600 text-white hover:bg-indigo-600"
+                      ? "bg-primary text-white hover:bg-primary/90"
                       : entry
-                        ? "bg-indigo-50 text-indigo-700 hover:bg-indigo-100 dark:bg-indigo-950 dark:text-indigo-300"
+                        ? "bg-accent text-accent-foreground hover:bg-indigo-100"
                         : "text-foreground hover:bg-accent/60",
-                    isToday && "ring-2 ring-indigo-500 ring-offset-1",
+                    isToday && "ring-2 ring-ring ring-offset-1",
                   )}
                 >
                   {day}
@@ -596,7 +596,7 @@ export function HeaderFollowUpCalendar() {
                             key={i}
                             className="flex items-start gap-1.5 text-[11px] text-foreground/80"
                           >
-                            <StickyNote className="mt-0.5 h-3 w-3 shrink-0 text-indigo-500" />
+                            <StickyNote className="mt-0.5 h-3 w-3 shrink-0 text-primary" />
                             <span className="leading-snug">{note.message}</span>
                           </div>
                         ))}

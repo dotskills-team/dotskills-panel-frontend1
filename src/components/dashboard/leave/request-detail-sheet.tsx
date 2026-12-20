@@ -101,7 +101,7 @@ export function RequestDetailSheet({
                 </div>
               )}
               {r.rejectReason && (
-                <div className="rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-700">
+                <div className="rounded-lg border border-destructive/30 bg-destructive-soft p-3 text-sm text-destructive">
                   <p className="font-medium">Rejected</p>
                   <p>{r.rejectReason}</p>
                 </div>
@@ -122,7 +122,7 @@ export function RequestDetailSheet({
                       href={a.url}
                       target="_blank"
                       rel="noreferrer"
-                      className="flex items-center gap-2 text-sm text-indigo-600 hover:underline"
+                      className="flex items-center gap-2 text-sm text-primary hover:underline"
                     >
                       <Paperclip className="size-3.5" />
                       {a.name}
@@ -148,7 +148,7 @@ export function RequestDetailSheet({
                 <ol className="relative ml-2 space-y-4 border-l pl-5">
                   {r.timeline.map((t, i) => (
                     <li key={i} className="relative">
-                      <span className="absolute -left-[25px] top-1 size-2.5 rounded-full bg-indigo-500" />
+                      <span className="absolute -left-[25px] top-1 size-2.5 rounded-full bg-primary" />
                       <p className="text-sm font-medium">
                         {ACTION_LABEL[t.action] ?? t.action}
                         <span className="font-normal text-muted-foreground"> · {userName(t.by)}</span>

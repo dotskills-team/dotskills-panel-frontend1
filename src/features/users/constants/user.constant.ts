@@ -127,24 +127,24 @@ export const ROLES_WITH_PERMISSIONS = [
 
 function getRoleColor(role: string): string {
   const colors: Record<string, string> = {
-    [Role.SUPER_ADMIN]: "bg-red-100 text-red-800 dark:bg-red-900 dark:text-red-200",
-    [Role.ADMIN]: "bg-purple-100 text-purple-800 dark:bg-purple-900 dark:text-purple-200",
-    [Role.MANAGER]: "bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-200",
-    [Role.DEVELOPER]: "bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-200",
+    [Role.SUPER_ADMIN]: "bg-destructive-soft text-destructive",
+    [Role.ADMIN]: "bg-accent text-accent-foreground",
+    [Role.MANAGER]: "bg-info-soft text-info",
+    [Role.DEVELOPER]: "bg-success-soft text-success",
     [Role.DESIGNER]: "bg-pink-100 text-pink-800 dark:bg-pink-900 dark:text-pink-200",
-    [Role.VIDEO_EDITOR]: "bg-purple-100 text-purple-800 dark:bg-purple-900 dark:text-purple-200",
-    [Role.SALES_MARKETING]: "bg-yellow-100 text-yellow-800 dark:bg-yellow-900 dark:text-yellow-200",
-    [Role.MARKETING_SALES_LEAD]: "bg-orange-100 text-orange-800 dark:bg-orange-900 dark:text-orange-200",
-    [Role.STAFF]: "bg-muted text-gray-800 dark:bg-gray-700 dark:text-gray-200",
+    [Role.VIDEO_EDITOR]: "bg-accent text-accent-foreground",
+    [Role.SALES_MARKETING]: "bg-warning-soft text-warning",
+    [Role.MARKETING_SALES_LEAD]: "bg-warning-soft text-warning",
+    [Role.STAFF]: "bg-muted text-foreground",
   };
-  return colors[role] || "bg-muted text-gray-800";
+  return colors[role] || "bg-muted text-foreground";
 }
 
 function getStatusColor(status: string): string {
   const colors: Record<string, string> = {
-    [UserStatus.ACTIVE]: "bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-200",
-    [UserStatus.INACTIVE]: "bg-yellow-100 text-yellow-800 dark:bg-yellow-900 dark:text-yellow-200",
-    [UserStatus.SUSPENDED]: "bg-red-100 text-red-800 dark:bg-red-900 dark:text-red-200",
+    [UserStatus.ACTIVE]: "bg-success-soft text-success",
+    [UserStatus.INACTIVE]: "bg-warning-soft text-warning",
+    [UserStatus.SUSPENDED]: "bg-destructive-soft text-destructive",
   };
-  return colors[status] || "bg-muted text-gray-800";
+  return colors[status] || "bg-muted text-foreground";
 }

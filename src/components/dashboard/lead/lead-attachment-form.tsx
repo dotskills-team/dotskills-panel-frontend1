@@ -40,23 +40,23 @@ const TYPE_STYLES: Record<
 > = {
   [AttachmentType.IMAGE]: {
     icon: FileImage,
-    classes: "bg-blue-500/10 text-blue-600",
+    classes: "bg-info/10 text-info",
   },
   [AttachmentType.PDF]: {
     icon: FileText,
-    classes: "bg-red-500/10 text-red-600",
+    classes: "bg-destructive/10 text-destructive",
   },
   [AttachmentType.SPREADSHEET]: {
     icon: FileSpreadsheet,
-    classes: "bg-emerald-500/10 text-emerald-600",
+    classes: "bg-success/10 text-success",
   },
   [AttachmentType.DOCUMENT]: {
     icon: FileType,
-    classes: "bg-indigo-500/10 text-indigo-600",
+    classes: "bg-primary/10 text-primary",
   },
   [AttachmentType.OTHER]: {
     icon: FileIcon,
-    classes: "bg-slate-500/10 text-slate-600",
+    classes: "bg-slate-500/10 text-muted-foreground",
   },
 };
 

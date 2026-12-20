@@ -51,7 +51,7 @@ export function KpiProjectBreakdownDialog({ open, onOpenChange, month, userId, u
             ))}
           </div>
         ) : query.isError ? (
-          <p className="py-8 text-center text-sm text-red-500">Could not load the project breakdown.</p>
+          <p className="py-8 text-center text-sm text-destructive">Could not load the project breakdown.</p>
         ) : !data || data.projects.length === 0 ? (
           <p className="py-8 text-center text-sm text-muted-foreground">
             No projects credited to this member in {formatMonthLabel(month)}.

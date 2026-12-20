@@ -33,9 +33,9 @@ const ALL = "all";
 const PAYABLE = "PAYABLE";
 
 const STATE_CONFIG: Record<CommissionPayState, { label: string; className: string }> = {
-    UNPAID: { label: "Unpaid", className: "border-red-200 text-red-600 dark:border-red-900 dark:text-red-400" },
-    PARTIAL: { label: "Partially paid", className: "border-amber-200 text-amber-600 dark:border-amber-900 dark:text-amber-400" },
-    PAID: { label: "Paid", className: "border-emerald-200 text-emerald-600 dark:border-emerald-900 dark:text-emerald-400" },
+    UNPAID: { label: "Unpaid", className: "border-destructive/30 text-destructive" },
+    PARTIAL: { label: "Partially paid", className: "border-warning/30 text-warning" },
+    PAID: { label: "Paid", className: "border-success/30 text-success" },
 };
 
 const HEADINGS = ["Staff", "Project", "Rate", "Commission", "Earned", "Paid", "Payable Now", "Status", "Actions"];
@@ -109,7 +109,7 @@ export function CommissionManagePageClient() {
                             caption={`${filtered.length} project(s)`}
                             icon={HandCoins}
                             tone="text-violet-100"
-                            gradient="from-violet-600 via-purple-600 to-fuchsia-600"
+                            gradient="from-primary via-primary/85 to-fuchsia-600"
                             loading={isPending}
                         />
                         <FinanceStatCard
@@ -118,7 +118,7 @@ export function CommissionManagePageClient() {
                             caption="From client payments received"
                             icon={Wallet}
                             tone="text-blue-100"
-                            gradient="from-blue-600 via-indigo-600 to-violet-600"
+                            gradient="from-primary via-primary/90 to-primary/70"
                             loading={isPending}
                         />
                         <FinanceStatCard
@@ -136,7 +136,7 @@ export function CommissionManagePageClient() {
                             caption="Earned, not paid yet"
                             icon={Clock}
                             tone="text-amber-100"
-                            gradient="from-amber-500 via-orange-500 to-rose-500"
+                            gradient="from-gold-deep via-gold-deep to-rose-500"
                             loading={isPending}
                         />
                     </div>
@@ -218,10 +218,10 @@ export function CommissionManagePageClient() {
                                                     </td>
                                                     <td className="px-4 py-3 font-medium">{money(row.commissionAmount)}</td>
                                                     <td className="px-4 py-3">{money(row.earnedAmount)}</td>
-                                                    <td className="px-4 py-3 text-emerald-600 dark:text-emerald-400">
+                                                    <td className="px-4 py-3 text-success">
                                                         {money(row.paidAmount)}
                                                     </td>
-                                                    <td className="px-4 py-3 font-semibold text-amber-600 dark:text-amber-400">
+                                                    <td className="px-4 py-3 font-semibold text-warning">
                                                         {money(row.dueAmount)}
                                                     </td>
                                                     <td className="px-4 py-3">

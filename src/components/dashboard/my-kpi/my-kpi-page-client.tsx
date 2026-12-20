@@ -21,7 +21,7 @@ function ErrorBlock({ message, onRetry }: { message: string; onRetry: () => void
   return (
     <Card>
       <CardContent className="flex flex-col items-center gap-3 py-10">
-        <p className="text-sm text-red-500">{message}</p>
+        <p className="text-sm text-destructive">{message}</p>
         <Button variant="outline" size="sm" onClick={onRetry}>
           Try again
         </Button>

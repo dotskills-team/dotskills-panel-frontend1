@@ -111,6 +111,7 @@ const NAV_ICON = {
   leads: { icon: "Target", iconColor: COLOR.pink },
   orders: { icon: "ShoppingCart", iconColor: COLOR.orange },
   myOrders: { icon: "ClipboardList", iconColor: COLOR.amber },
+  socialPosts: { icon: "Megaphone", iconColor: COLOR.rose },
 
   // System
   settings: { icon: "Settings", iconColor: COLOR.slate },
@@ -209,6 +210,23 @@ const ATTENDANCE_LEAVE_GROUP: NavGroup = {
       href: "/dashboard/leave",
       description: "Leave requests, balance and approvals",
       ...NAV_ICON.leave,
+    },
+  ],
+};
+
+/** Daily social post calendar — visible to super admin, admin, manager, video editor and marketing lead. */
+const SOCIAL_POST_GROUP: NavGroup = {
+  label: "Social Media",
+  icon: "Megaphone",
+  iconColor: COLOR.rose,
+  collapsible: true,
+  items: [
+    {
+      id: "social-posts",
+      label: "Social Posts",
+      href: "/dashboard/social-posts",
+      description: "Daily post calendar, assets and reports",
+      ...NAV_ICON.socialPosts,
     },
   ],
 };
@@ -725,5 +743,11 @@ const baseNavigationConfig: Record<UserRole, NavGroup[]> = {
   ],
 };
 export const navigationConfig: Record<UserRole, NavGroup[]> = Object.fromEntries(
-  Object.entries(baseNavigationConfig).map(([role, groups]) => [role, [...groups, ATTENDANCE_LEAVE_GROUP]]),
+  Object.entries(baseNavigationConfig).map(([role, groups]) => [
+    role,
+    // The social post calendar is managed by these five roles.
+    ["SUPER_ADMIN", "ADMIN", "MANAGER", "VIDEO_EDITOR", "MARKETING_SALES_LEAD"].includes(role)
+      ? [...groups, ATTENDANCE_LEAVE_GROUP, SOCIAL_POST_GROUP]
+      : [...groups, ATTENDANCE_LEAVE_GROUP],
+  ]),
 ) as Record<UserRole, NavGroup[]>;

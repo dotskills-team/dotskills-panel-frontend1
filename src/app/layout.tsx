@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono, Open_Sans } from "next/font/google";
+import { Geist, Geist_Mono, Inter } from "next/font/google";
 
 import "./globals.css";
 
@@ -7,7 +7,7 @@ import { AppProvider } from "@/providers";
 import AppBootstrap from "@/components/shared/AppBootstrap";
 import { Toaster } from "sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
-import { ThemeProvider } from "@/providers/ThemeProvider";
+import { ThemeProvider, ThemeScript } from "@/providers/ThemeProvider";
 import { UserProvider } from "@/context/UserContext";
 
 const geistSans = Geist({
@@ -20,9 +20,10 @@ const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
 });
 
-const openSans = Open_Sans({
+const inter = Inter({
   subsets: ["latin"],
-  variable: "--font-open-sans",
+  variable: "--font-inter",
+  display: "swap",
 });
 
 export const metadata: Metadata = {
@@ -100,9 +101,12 @@ export default function RootLayout({ children }: RootLayoutProps) {
       className={`
         ${geistSans.variable}
         ${geistMono.variable}
-        ${openSans.variable}
+        ${inter.variable}
       `}
     >
+      <head>
+        <ThemeScript />
+      </head>
       <body className="min-h-screen bg-background font-sans antialiased">
         <AppProvider>
           <UserProvider >

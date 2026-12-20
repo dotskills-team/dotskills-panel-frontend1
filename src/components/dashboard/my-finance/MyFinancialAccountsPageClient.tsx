@@ -47,7 +47,7 @@ export function MyFinancialAccountsPageClient() {
           caption="Total at the start"
           icon={Landmark}
           tone="text-blue-100"
-          gradient="from-blue-600 via-indigo-600 to-violet-600"
+          gradient="from-primary via-primary/90 to-primary/70"
         />
         <FinanceStatCard
           title="Total Spent"
@@ -63,7 +63,7 @@ export function MyFinancialAccountsPageClient() {
           caption={`${activeCount} active`}
           icon={WalletCards}
           tone="text-violet-100"
-          gradient="from-violet-600 via-purple-600 to-fuchsia-700"
+          gradient="from-primary via-primary/85 to-fuchsia-700"
         />
       </div>
 
@@ -74,7 +74,7 @@ export function MyFinancialAccountsPageClient() {
           ))}
         </div>
       ) : isError ? (
-        <p className="text-sm text-red-600 dark:text-red-400">Could not load your accounts.</p>
+        <p className="text-sm text-destructive">Could not load your accounts.</p>
       ) : accounts.length === 0 ? (
         <Card>
           <CardContent className="flex flex-col items-center gap-2 py-12 text-center text-sm text-muted-foreground">

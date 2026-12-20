@@ -118,7 +118,7 @@ export function PayCommissionDialog({ row, onClose }: { row: ICommissionRow; onC
                         />
                         {amountError && <span className="text-xs text-destructive">{amountError}</span>}
                         {isAdvance && (
-                            <span className="text-xs text-amber-600 dark:text-amber-400">
+                            <span className="text-xs text-warning">
                                 This is more than the earned amount, so part of it is an advance: the client has
                                 not paid for it yet.
                             </span>

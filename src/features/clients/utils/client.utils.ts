@@ -5,10 +5,9 @@ export const getClientFullName = (
 ): string => {
   if (!client) return "Unknown Client";
 
-  return [client?.firstName || client.leadId?.firstName, client?.lastName || client.leadId?.lastName]
-    .filter(Boolean)
-    .join(" ")
-    .trim();
+  const own = [client.firstName, client.lastName].filter(Boolean).join(" ").trim();
+
+  return own || client.fullName || client.leadId?.name || "";
 };
 
 export const getClientDisplayName = (

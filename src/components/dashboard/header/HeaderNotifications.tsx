@@ -100,7 +100,7 @@ export function HeaderNotifications() {
                     {notification.title}
                   </span>
                   {!notification.read && (
-                    <div className="h-2 w-2 rounded-full bg-blue-500" />
+                    <div className="h-2 w-2 rounded-full bg-info" />
                   )}
                 </div>
                 {notification.description && (

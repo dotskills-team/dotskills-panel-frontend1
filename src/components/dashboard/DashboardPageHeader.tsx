@@ -18,21 +18,23 @@ const DashboardPageHeader: React.FC<PageHeaderProps> = ({
   onAction,
 }) => {
   return (
-    <div className="my-8 animate-fadeIn">
+    <div className="animate-fadeIn my-6">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
         {/* Title and Subtitle */}
-        <div className="space-y-2 flex-1">
-          {/* Title with gradient accent */}
-          <div className="flex items-end gap-3">
-            <div className="h-1 w-1.5 rounded-full bg-linear-to-r from-amber-500 to-orange-500" />
-            <h1 className="text-3xl font-bold tracking-tight text-gray-900 dark:text-white">
+        <div className="flex-1 space-y-1.5">
+          <div className="flex items-center gap-3">
+            {/* Brand accent bar: indigo into gold */}
+            <span
+              aria-hidden="true"
+              className="h-7 w-1.5 rounded-full bg-linear-to-b from-primary to-gold-deep"
+            />
+            <h1 className="text-gradient-brand text-2xl font-bold tracking-tight sm:text-3xl">
               {title}
             </h1>
           </div>
 
-          {/* Subtitle */}
           {subTitle && (
-            <p className="text-base text-gray-600 dark:text-gray-400 leading-relaxed pl-4">
+            <p className="pl-[18px] text-sm leading-relaxed text-muted-foreground sm:text-base">
               {subTitle}
             </p>
           )}
@@ -42,7 +44,9 @@ const DashboardPageHeader: React.FC<PageHeaderProps> = ({
         {actionLabel && onAction && (
           <Button
             onClick={onAction}
-            className="hover:cursor-pointer shrink-0 gap-2 bg-linear-to-r from-amber-600 to-orange-600 hover:from-amber-700 hover:to-orange-700 text-white shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-[1.02] active:scale-[0.98]"
+            variant="brand"
+            size="lg"
+            className="shrink-0 gap-2 px-4 hover:cursor-pointer"
           >
             <Plus className="h-4 w-4" />
             {actionLabel}

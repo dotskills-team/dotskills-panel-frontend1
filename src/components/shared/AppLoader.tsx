@@ -23,7 +23,7 @@ export default function AppLoader({
       aria-busy="true"
       className={cn(
         "z-9999 flex flex-col items-center justify-center",
-        "bg-white dark:bg-slate-950",
+        "bg-white",
         "transition-opacity duration-500 ease-out",
         visible ? "opacity-100" : "opacity-0 pointer-events-none",
         fullscreen ? "fixed inset-0 h-dvh w-dvw" : "relative h-full w-full",
@@ -38,7 +38,7 @@ export default function AppLoader({
         <div
           className={cn(
             "absolute left-1/2 top-1/2 h-105 w-105 -translate-x-1/2 -translate-y-1/2",
-            "rounded-full bg-slate-400/10 dark:bg-slate-500/10 blur-3xl",
+            "rounded-full bg-slate-400/10 blur-3xl",
             "animate-loader-glow",
           )}
         />
@@ -51,7 +51,7 @@ export default function AppLoader({
           {/* Soft glow ring behind logo */}
           <div
             aria-hidden="true"
-            className="absolute inset-0 rounded-full bg-slate-500/80 blur-xl animate-loader-pulse-glow"
+            className="absolute inset-0 rounded-full bg-primary/40 blur-xl animate-loader-pulse-glow"
           />
           <Image
             // src="/assets/dotskills-logo-loading-black.jpg"
@@ -66,21 +66,21 @@ export default function AppLoader({
 
         {/* Brand name */}
         <div className="flex flex-col items-center gap-1.5">
-          <h1 className="text-lg font-semibold tracking-tight text-slate-900 dark:text-white sm:text-xl">
-            DotSkills <span className="text-slate-500">Panel</span>
+          <h1 className="text-lg font-semibold tracking-tight text-foreground dark:text-white sm:text-xl">
+            DotSkills <span className="text-muted-foreground">Panel</span>
           </h1>
 
           {/* Status text */}
-          <p className="text-xs font-medium tracking-wide text-slate-500 dark:text-slate-400 sm:text-sm">
+          <p className="text-xs font-medium tracking-wide text-muted-foreground sm:text-sm">
             {label}
           </p>
         </div>
 
         {/* Loading dots indicator */}
         <div className="flex items-center gap-1.5" aria-hidden="true">
-          <span className="h-2 w-2 rounded-full bg-slate-500 animate-loader-dot [animation-delay:-0.32s]" />
-          <span className="h-2 w-2 rounded-full bg-slate-500 animate-loader-dot [animation-delay:-0.16s]" />
-          <span className="h-2 w-2 rounded-full bg-slate-500 animate-loader-dot" />
+          <span className="h-2 w-2 rounded-full bg-primary animate-loader-dot [animation-delay:-0.32s]" />
+          <span className="h-2 w-2 rounded-full bg-primary animate-loader-dot [animation-delay:-0.16s]" />
+          <span className="h-2 w-2 rounded-full bg-primary animate-loader-dot" />
         </div>
       </div>
 

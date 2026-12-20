@@ -65,7 +65,7 @@ export function LeadAssignDialog({ lead, open, onOpenChange }: LeadAssignDialogP
         <DialogHeader>
           <DialogTitle>Assign Lead</DialogTitle>
           <DialogDescription>
-            Choose a team member to own {lead.firstName} {lead.lastName}.
+            Choose a team member to own {lead.name}.
           </DialogDescription>
         </DialogHeader>
 

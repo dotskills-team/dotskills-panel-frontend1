@@ -30,10 +30,10 @@ const activityIcons: Record<string, any> = {
 };
 
 const activityColors: Record<string, string> = {
-  user_registered: "bg-blue-100 text-blue-600 dark:bg-blue-900 dark:text-blue-200",
-  course_published: "bg-green-100 text-green-600 dark:bg-green-900 dark:text-green-200",
-  order_received: "bg-orange-100 text-orange-600 dark:bg-orange-900 dark:text-orange-200",
-  subscription_renewed: "bg-purple-100 text-purple-600 dark:bg-purple-900 dark:text-purple-200",
+  user_registered: "bg-info-soft text-info",
+  course_published: "bg-success-soft text-success",
+  order_received: "bg-warning-soft text-warning",
+  subscription_renewed: "bg-accent text-accent-foreground",
 };
 
 export function RecentActivities({ activities = [], isLoading = false }: RecentActivitiesProps) {
@@ -96,7 +96,7 @@ export function RecentActivities({ activities = [], isLoading = false }: RecentA
   const displayActivities = activities.length > 0 ? activities.slice(0, 4) : defaultActivities;
 
   return (
-    <Card className="bg-gray-100 dark:bg-slate-950">
+    <Card className="bg-card">
       <CardHeader className="flex flex-row items-center justify-between space-y-0">
         <div>
           <CardTitle>Recent Activities</CardTitle>

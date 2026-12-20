@@ -64,7 +64,7 @@ export function UserMenu() {
           </Link>
         </DropdownMenuItem>
         <DropdownMenuItem asChild>
-          <Link href="/dashboard/settings" className="gap-2">
+          <Link href="/dashboard/profile" className="gap-2">
             <Settings className="h-4 w-4" aria-hidden="true" />
             Settings
           </Link>

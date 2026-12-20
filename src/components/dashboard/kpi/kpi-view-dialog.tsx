@@ -56,7 +56,7 @@ export function KpiViewDialog({ open, onOpenChange, month, kpi }: KpiViewDialogP
             <Loader2 className="h-5 w-5 animate-spin text-muted-foreground" />
           </div>
         ) : query.isError || !full ? (
-          <p className="py-6 text-center text-sm text-red-500">Could not load this KPI.</p>
+          <p className="py-6 text-center text-sm text-destructive">Could not load this KPI.</p>
         ) : (
           <div className="space-y-4">
             <div className="flex items-center justify-between text-sm">

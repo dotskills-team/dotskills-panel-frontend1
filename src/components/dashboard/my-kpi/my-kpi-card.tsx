@@ -74,7 +74,7 @@ export function MyKpiCard({ month, kpi, achievement, percentages }: MyKpiCardPro
         ) : (
           <div className="space-y-5">
             {isDraft && (
-              <p className="rounded-md border border-amber-200 bg-amber-50 p-3 text-xs text-amber-800 dark:border-amber-900 dark:bg-amber-950 dark:text-amber-200">
+              <p className="rounded-md border border-warning/30 bg-warning-soft p-3 text-xs text-warning dark:text-amber-200">
                 This KPI is still a draft. It is not active yet, so no report can be filed for it.
               </p>
             )}

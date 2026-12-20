@@ -27,13 +27,13 @@ export function ProjectsTrashBulkActionsBar({
   const isBusy = isRestoring || isDeleting;
 
   return (
-    <div className="flex flex-col gap-2 rounded-lg border-2 border-indigo-100 bg-indigo-50 px-4 py-2.5 sm:flex-row sm:items-center sm:justify-between dark:border-indigo-900 dark:bg-indigo-950">
+    <div className="flex flex-col gap-2 rounded-lg border-2 border-primary/25 bg-accent px-4 py-2.5 sm:flex-row sm:items-center sm:justify-between">
       <p className="text-sm font-medium">{selectedCount} project(s) selected</p>
       <div className="flex flex-wrap items-center gap-2">
         <Button
           variant="default"
           size="sm"
-          className="gap-2 bg-indigo-600 text-white hover:bg-cyan-800"
+          className="gap-2 bg-primary text-white hover:bg-primary/90"
           disabled={isBusy}
           onClick={onBulkRestore}
         >

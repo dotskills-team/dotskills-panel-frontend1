@@ -201,7 +201,7 @@ function SalaryDetails({
                     <span className="text-muted-foreground">
                       Extra{salary.extraName ? ` (${salary.extraName})` : ""}
                     </span>
-                    <span className="font-medium text-indigo-600">
+                    <span className="font-medium text-primary">
                       + {money(extraAmount)}
                     </span>
                   </div>
@@ -214,13 +214,13 @@ function SalaryDetails({
                 </div>
                 <div className="flex justify-between">
                   <span className="text-muted-foreground">Paid amount</span>
-                  <span className="font-medium text-emerald-600">
+                  <span className="font-medium text-success">
                     {money(salary.paidAmount)}
                   </span>
                 </div>
                 <div className="flex justify-between">
                   <span className="text-muted-foreground">Due amount</span>
-                  <span className="font-medium text-amber-600">
+                  <span className="font-medium text-warning">
                     {money(salary.dueAmount)}
                   </span>
                 </div>
@@ -273,7 +273,7 @@ function SalaryDetails({
                   size="sm"
                   onClick={onAddPayment}
                   disabled={!canRecordSalaryPayment(salary)}
-                  className="cursor-pointer text-white bg-indigo-600 transition hover:scale-[1.02] hover:bg-indigo-500"
+                  className="cursor-pointer text-white bg-primary transition hover:scale-[1.02] hover:bg-primary"
                 >
                   + Add Payment
                 </Button>
@@ -299,7 +299,7 @@ function SalaryDetails({
                         <p className="text-sm text-muted-foreground">
                           {getSalaryPaymentMethodLabel(payment.paymentMethod)}
                         </p>
-                        <p className="text-xs text-indigo-500">
+                        <p className="text-xs text-primary">
                           {payment.paymentFor === "EXTRA"
                             ? (salary.extraName || "Extra")
                             : "Base salary"}
@@ -532,7 +532,7 @@ function PaymentDialog({
                   Extra{extraName.trim() ? ` (${extraName.trim()})` : ""} (paid{" "}
                   {money(extraPaid)})
                 </span>
-                <span className="text-indigo-500">
+                <span className="text-primary">
                   {money(newExtra)} · Due {money(extraDue)}
                 </span>
               </div>
@@ -543,11 +543,11 @@ function PaymentDialog({
             </div>
             <div className="flex justify-between">
               <span className="text-muted-foreground">Paid</span>
-              <span className="text-emerald-600">{money(paidAmount)}</span>
+              <span className="text-success">{money(paidAmount)}</span>
             </div>
             <div className="flex justify-between">
               <span className="text-muted-foreground">Due</span>
-              <span className="text-amber-600">{money(newDue)}</span>
+              <span className="text-warning">{money(newDue)}</span>
             </div>
           </div>
 
@@ -637,7 +637,7 @@ function PaymentDialog({
                 {componentDue > 0 && (
                   <button
                     type="button"
-                    className="text-xs text-indigo-500 hover:underline"
+                    className="text-xs text-primary hover:underline"
                     onClick={() =>
                       setForm({ ...form, amount: String(componentDue) })
                     }
@@ -722,7 +722,7 @@ function PaymentDialog({
             <Button
               type="submit"
               disabled={isPending || nothingToDo}
-              className="cursor-pointer text-white bg-indigo-600 transition hover:scale-[1.02] hover:bg-indigo-500"
+              className="cursor-pointer text-white bg-primary transition hover:scale-[1.02] hover:bg-primary"
             >
               {isPending
                 ? "Saving..."
@@ -805,7 +805,7 @@ function GenerateDialog({
             <Button
               type="submit"
               disabled={mutation.isPending}
-              className="cursor-pointer text-white bg-indigo-600 transition hover:scale-[1.02] hover:bg-indigo-500"
+              className="cursor-pointer text-white bg-primary transition hover:scale-[1.02] hover:bg-primary"
             >
               {mutation.isPending ? "Generating..." : "Generate Payroll"}
             </Button>
@@ -945,13 +945,13 @@ export function TeamSalaryPageClient() {
             <ArrowRight />
           </Button>
           <Button
-            className="cursor-pointer text-white bg-indigo-600 transition hover:scale-[1.02] hover:bg-indigo-500"
+            className="cursor-pointer text-white bg-primary transition hover:scale-[1.02] hover:bg-primary"
             onClick={() => setCreateSalaryOpen(true)}
           >
             Create Salary
           </Button>
           <Button
-            className="cursor-pointer text-white bg-indigo-600 transition hover:scale-[1.02] hover:bg-indigo-500 ml-1"
+            className="cursor-pointer text-white bg-primary transition hover:scale-[1.02] hover:bg-primary ml-1"
             onClick={() => setGenerateOpen(true)}
           >
             <FileText />
@@ -970,7 +970,7 @@ export function TeamSalaryPageClient() {
           }
           icon={WalletCards}
           tone="text-blue-100"
-          gradient="from-blue-600 via-indigo-600 to-violet-600"
+          gradient="from-primary via-primary/90 to-primary/70"
         />
         <FinanceStatCard
           title="Total Paid"
@@ -986,7 +986,7 @@ export function TeamSalaryPageClient() {
           caption="Remaining to pay"
           icon={FileText}
           tone="text-amber-100"
-          gradient="from-amber-500 via-orange-500 to-orange-600"
+          gradient="from-gold-deep via-gold-deep to-gold-deep/80"
         />
         <FinanceStatCard
           title="Employees"
@@ -994,7 +994,7 @@ export function TeamSalaryPageClient() {
           caption="Total employees"
           icon={Users}
           tone="text-violet-100"
-          gradient="from-violet-600 via-purple-600 to-fuchsia-700"
+          gradient="from-primary via-primary/85 to-fuchsia-700"
         />
         <FinanceStatCard
           title="Overdue"
@@ -1005,7 +1005,7 @@ export function TeamSalaryPageClient() {
           gradient="from-rose-500 via-pink-600 to-fuchsia-600"
         />
       </div>
-      <Card className="bg-slate-100 dark:bg-slate-950 p-0">
+      <Card className="bg-muted p-0">
         <CardContent className="flex flex-col gap-4 p-0">
           <div className="pt-5 pb-2 px-4 flex flex-col gap-3 lg:flex-row lg:items-center">
             <div className="relative min-w-0 flex-1">
@@ -1107,7 +1107,7 @@ export function TeamSalaryPageClient() {
             <div className="overflow-x-auto">
               <table className="w-full min-w-190 text-sm">
                 <thead>
-                  <tr className="hover:bg-cyan-800 *:text-white bg-indigo-600 rounded-xl border-b text-left text-xs">
+                  <tr className="bg-muted/50 hover:bg-muted/50 rounded-xl border-b text-left text-xs">
                     <th className="p-3 font-medium">Employee</th>
                     <th className="p-3 font-medium">Salary</th>
                     <th className="p-3 font-medium">Paid</th>
@@ -1156,17 +1156,17 @@ export function TeamSalaryPageClient() {
                           {extraAmount > 0 && (
                             <p className="mt-0.5 text-xs text-muted-foreground">
                               {money(salary.salaryAmount)} +{" "}
-                              <span className="text-indigo-600">
+                              <span className="text-primary">
                                 {salary.extraName || "Extra"}{" "}
                                 {money(extraAmount)}
                               </span>
                             </p>
                           )}
                         </td>
-                        <td className="p-3 text-emerald-600">
+                        <td className="p-3 text-success">
                           {money(salary.paidAmount)}
                         </td>
-                        <td className="p-3 text-amber-600">
+                        <td className="p-3 text-warning">
                           {money(salary.dueAmount)}
                         </td>
                         <td className="p-3">

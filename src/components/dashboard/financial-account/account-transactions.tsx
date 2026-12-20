@@ -59,8 +59,8 @@ export function AccountTransactions({ accountId }: { accountId: string }) {
                   className={cn(
                     "mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-lg",
                     isIn
-                      ? "bg-emerald-50 text-emerald-600 dark:bg-emerald-950"
-                      : "bg-red-50 text-red-600 dark:bg-red-950",
+                      ? "bg-success-soft text-success"
+                      : "bg-destructive-soft text-destructive",
                   )}
                 >
                   {isIn ? <ArrowDownLeft className="size-4" /> : <ArrowUpRight className="size-4" />}
@@ -88,7 +88,7 @@ export function AccountTransactions({ accountId }: { accountId: string }) {
                 </div>
 
                 <div className="text-right">
-                  <p className={cn("font-semibold", isIn ? "text-emerald-600" : "text-red-600")}>
+                  <p className={cn("font-semibold", isIn ? "text-success" : "text-destructive")}>
                     {isIn ? "+" : "-"}
                     {money(t.amount)}
                   </p>

@@ -29,10 +29,10 @@ import { cn } from "@/lib/utils";
 import type { AttendanceState } from "@/types/attendance.types";
 
 const STATE_BADGE: Record<AttendanceState, { label: string; className: string }> = {
-  "not-started": { label: "Not started", className: "border-slate-200 bg-slate-50 text-slate-600" },
-  working: { label: "Working", className: "border-emerald-200 bg-emerald-50 text-emerald-700" },
-  "on-break": { label: "On break", className: "border-amber-200 bg-amber-50 text-amber-700" },
-  "checked-out": { label: "Checked out", className: "border-indigo-200 bg-indigo-50 text-indigo-700" },
+  "not-started": { label: "Not started", className: "border-border bg-muted text-muted-foreground" },
+  working: { label: "Working", className: "border-success/30 bg-success-soft text-success" },
+  "on-break": { label: "On break", className: "border-warning/30 bg-warning-soft text-warning" },
+  "checked-out": { label: "Checked out", className: "border-primary/25 bg-accent text-accent-foreground" },
 };
 
 /** Re-renders every second while `active`, so the timer keeps running. */
@@ -98,7 +98,7 @@ export function AttendanceCard() {
 
   return (
     <Card className="relative overflow-hidden">
-      <div className="absolute inset-x-0 top-0 h-1 bg-linear-to-r from-indigo-500 to-violet-500" />
+      <div className="absolute inset-x-0 top-0 h-1 bg-linear-to-r from-primary to-primary/70" />
       <ConfirmDialog
         open={confirmOut}
         onOpenChange={setConfirmOut}
@@ -115,7 +115,7 @@ export function AttendanceCard() {
       <CardContent className="flex flex-col gap-5 p-5 sm:p-6">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <p className="flex items-center gap-2 text-sm font-medium">
-            <Clock className="size-4 text-indigo-600" aria-hidden="true" /> Attendance
+            <Clock className="size-4 text-primary" aria-hidden="true" /> Attendance
             <span className="font-normal text-muted-foreground">
               · {formatDay(toDhakaDay(today.serverTime))}
             </span>

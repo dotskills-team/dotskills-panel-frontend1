@@ -17,7 +17,7 @@ export const exportLeadsToCsv = (leads: ILead[]) => {
   ];
 
   const rows = leads.map((lead) => [
-    getLeadFullName(lead),
+    lead.name,
     lead.email ?? "",
     lead.phone,
     lead.company ?? "",

@@ -150,9 +150,9 @@ export function ReportsTab() {
       ) : (
         <>
           <div className="grid grid-cols-3 gap-2 sm:gap-3">
-            <FinanceStatCard title="Leave days" value={fmt(report.totals.totalDays)} caption="Leave days taken" icon={CalendarDays} tone="text-blue-100" gradient="from-blue-600 via-indigo-600 to-violet-600" />
+            <FinanceStatCard title="Leave days" value={fmt(report.totals.totalDays)} caption="Leave days taken" icon={CalendarDays} tone="text-blue-100" gradient="from-primary via-primary/90 to-primary/70" />
             <FinanceStatCard title="Extra days" value={fmt(report.totals.extraDays)} caption="Over-balance days" icon={AlertTriangle} tone="text-rose-100" gradient="from-rose-500 via-pink-600 to-fuchsia-600" />
-            <FinanceStatCard title="Staff" value={String(report.rows.length)} caption="Staff with leave" icon={Users} tone="text-violet-100" gradient="from-violet-600 via-purple-600 to-fuchsia-700" />
+            <FinanceStatCard title="Staff" value={String(report.rows.length)} caption="Staff with leave" icon={Users} tone="text-violet-100" gradient="from-primary via-primary/85 to-fuchsia-700" />
           </div>
 
           {extraByType.length > 0 && (
@@ -163,7 +163,7 @@ export function ReportsTab() {
                   {extraByType.map((t) => (
                     <span
                       key={t.value}
-                      className="rounded-full border border-red-200 bg-red-50 px-3 py-1 text-xs text-red-700"
+                      className="rounded-full border border-destructive/30 bg-destructive-soft px-3 py-1 text-xs text-destructive"
                     >
                       {t.label}: {fmt(t.extra)}d
                     </span>
@@ -178,7 +178,7 @@ export function ReportsTab() {
               <div className="overflow-x-auto">
                 <table className="w-full min-w-225 text-sm">
                   <thead>
-                    <tr className="border-b bg-indigo-600 text-left text-xs text-white">
+                    <tr className="border-b bg-primary text-left text-xs text-white">
                       <th className="p-3 font-medium">Staff</th>
                       {LEAVE_TYPE_OPTIONS.map((o) => (
                         <th key={o.value} className="p-3 text-right font-medium">
@@ -202,13 +202,13 @@ export function ReportsTab() {
                             <td key={o.value} className="p-3 text-right tabular-nums">
                               {fmt(f?.days ?? 0)}
                               {(f?.extraDays ?? 0) > 0 && (
-                                <span className="ml-1 text-[11px] text-red-600">(+{fmt(f.extraDays)})</span>
+                                <span className="ml-1 text-[11px] text-destructive">(+{fmt(f.extraDays)})</span>
                               )}
                             </td>
                           );
                         })}
                         <td className="p-3 text-right font-semibold tabular-nums">{fmt(r.totalDays)}</td>
-                        <td className="p-3 text-right font-semibold tabular-nums text-red-600">
+                        <td className="p-3 text-right font-semibold tabular-nums text-destructive">
                           {fmt(r.extraDays)}
                         </td>
                       </tr>
@@ -221,7 +221,7 @@ export function ReportsTab() {
                         </td>
                       ))}
                       <td className="p-3 text-right tabular-nums">{fmt(report.totals.totalDays)}</td>
-                      <td className="p-3 text-right tabular-nums text-red-600">{fmt(report.totals.extraDays)}</td>
+                      <td className="p-3 text-right tabular-nums text-destructive">{fmt(report.totals.extraDays)}</td>
                     </tr>
                   </tbody>
                 </table>

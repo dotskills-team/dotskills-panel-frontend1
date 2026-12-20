@@ -1,8 +1,9 @@
 "use client";
 
+import { useId } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { LineChart, Line, ResponsiveContainer } from "recharts";
-import { LucideIcon } from "lucide-react";
+import { Area, AreaChart, ResponsiveContainer } from "recharts";
+import { ArrowDownRight, ArrowUpRight, LucideIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 interface StatCardWithChartProps {
@@ -34,56 +35,78 @@ export function StatCardWithChart({
   prefix = "",
   suffix = "",
 }: StatCardWithChartProps) {
-  const isTrendPositive = trend && trend >= 0;
-  
+  const gradientId = useId();
+  const isTrendPositive = trend !== undefined && trend >= 0;
+
   return (
-    <Card className="hover:shadow-lg bg-gray-100 dark:bg-slate-950 transition-all duration-200 overflow-hidden">
-      <CardHeader className="flex flex-row items-start justify-between space-y-0 pb-2">
-        <div className="space-y-1">
+    <Card className="hover-lift relative overflow-hidden">
+      {/* Soft brand wash behind the content */}
+      <div
+        aria-hidden="true"
+        className="gradient-brand-soft pointer-events-none absolute inset-0"
+      />
+
+      <CardHeader className="relative flex flex-row items-start justify-between space-y-0 pb-2">
+        <div className="space-y-1.5">
           <CardTitle className="text-sm font-medium text-muted-foreground">
             {title}
           </CardTitle>
           {isLoading ? (
-            <div className="h-8 w-24 bg-muted rounded animate-pulse" />
+            <div className="shimmer h-8 w-24 rounded bg-muted" />
           ) : (
-            <div className="text-2xl font-bold">
+            <div className="num text-2xl font-bold tracking-tight">
               {prefix}
               {typeof value === "number" ? value.toLocaleString() : value}
               {suffix}
             </div>
           )}
         </div>
-        <div className={cn("p-2 rounded-lg", iconBgColor)}>
+        <div className={cn("rounded-xl p-2.5 shadow-card", iconBgColor)}>
           <Icon className={cn("h-5 w-5", iconColor)} />
         </div>
       </CardHeader>
-      <CardContent className="space-y-2">
+
+      <CardContent className="relative space-y-2">
         {trend !== undefined && (
-          <div className="flex items-center gap-1">
+          <div className="flex items-center gap-2">
             <span
               className={cn(
-                "text-sm font-medium",
-                isTrendPositive ? "text-green-600 dark:text-green-400" : "text-red-600 dark:text-red-400"
+                "num inline-flex items-center gap-0.5 rounded-full px-2 py-0.5 text-xs font-semibold",
+                isTrendPositive
+                  ? "bg-success-soft text-success"
+                  : "bg-destructive-soft text-destructive",
               )}
             >
-              {isTrendPositive ? "↑" : "↓"} {Math.abs(trend)}%
+              {isTrendPositive ? (
+                <ArrowUpRight className="size-3" />
+              ) : (
+                <ArrowDownRight className="size-3" />
+              )}
+              {Math.abs(trend)}%
             </span>
             <span className="text-xs text-muted-foreground">{trendLabel}</span>
           </div>
         )}
         {chartData && chartData.length > 0 && !isLoading && (
-          <div className="h-12 w-full mt-4">
+          <div className="mt-3 h-14 w-full">
             <ResponsiveContainer width="100%" height="100%">
-              <LineChart data={chartData}>
-                <Line
+              <AreaChart data={chartData} margin={{ top: 4, right: 0, bottom: 0, left: 0 }}>
+                <defs>
+                  <linearGradient id={gradientId} x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stopColor={chartColor} stopOpacity={0.35} />
+                    <stop offset="100%" stopColor={chartColor} stopOpacity={0} />
+                  </linearGradient>
+                </defs>
+                <Area
                   type="monotone"
                   dataKey="value"
                   stroke={chartColor}
                   strokeWidth={2}
+                  fill={`url(#${gradientId})`}
                   dot={false}
                   isAnimationActive={false}
                 />
-              </LineChart>
+              </AreaChart>
             </ResponsiveContainer>
           </div>
         )}

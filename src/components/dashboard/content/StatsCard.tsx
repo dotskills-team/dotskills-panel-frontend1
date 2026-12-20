@@ -29,22 +29,22 @@ export function StatsCard({
   const variantStyles = {
     default: "bg-gradient-to-br from-blue-50 to-blue-50/50 dark:from-blue-950/20 dark:to-blue-950/10",
     success: "bg-gradient-to-br from-green-50 to-green-50/50 dark:from-green-950/20 dark:to-green-950/10",
-    warning: "bg-gradient-to-br from-amber-50 to-amber-50/50 dark:from-amber-950/20 dark:to-amber-950/10",
+    warning: "bg-gradient-to-br from-gold-deep to-gold-deep-deep/60 dark:from-gold-deep/20 dark:to-gold-deep-deep/30",
     destructive: "bg-gradient-to-br from-red-50 to-red-50/50 dark:from-red-950/20 dark:to-red-950/10",
-    info: "bg-gradient-to-br from-purple-50 to-purple-50/50 dark:from-purple-950/20 dark:to-purple-950/10",
+    info: "bg-gradient-to-br from-primary to-primary/70/50 dark:from-primary/20 dark:to-primary/70/10",
   };
 
   const iconColors = {
-    default: "text-blue-600 dark:text-blue-400",
-    success: "text-green-600 dark:text-green-400",
-    warning: "text-amber-600 dark:text-amber-400",
-    destructive: "text-red-600 dark:text-red-400",
+    default: "text-info",
+    success: "text-success",
+    warning: "text-warning",
+    destructive: "text-destructive",
     info: "text-purple-600 dark:text-purple-400",
   };
 
   const trendColors = {
-    up: "text-green-600 dark:text-green-400",
-    down: "text-red-600 dark:text-red-400",
+    up: "text-success",
+    down: "text-destructive",
   };
 
   return (

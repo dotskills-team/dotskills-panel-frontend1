@@ -91,7 +91,7 @@ export function DashboardOverviewClient() {
 
   if (isError || !data) {
     return (
-      <div className="flex flex-col items-center gap-3 rounded-2xl border p-10 text-center">
+      <div className="surface flex flex-col items-center gap-3 p-10 text-center">
         <p className="font-medium">We couldn&apos;t load your dashboard.</p>
         <Button variant="outline" onClick={() => refetch()}>
           Try again
@@ -137,15 +137,15 @@ function OverviewContent({
   const rest = statusChart ? data.breakdowns.filter((b) => b.key !== "projectStatus") : data.breakdowns;
 
   return (
-    <div className="space-y-8">
+    <div className="animate-fade-up space-y-8">
       {/* Header */}
-      <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+      <div className="surface gradient-brand-soft relative flex flex-col gap-4 overflow-hidden p-5 md:flex-row md:items-center md:justify-between">
         <div>
           <div className="flex flex-wrap items-center gap-2">
-            <h1 className="text-3xl font-bold tracking-tight">
+            <h1 className="text-gradient-brand text-2xl font-bold tracking-tight sm:text-3xl">
               {greeting()}, {data.name}
             </h1>
-            <Badge variant="secondary">{ROLE_LABEL[data.role] ?? data.role}</Badge>
+            <Badge variant="gold">{ROLE_LABEL[data.role] ?? data.role}</Badge>
           </div>
           <p className="mt-1 text-muted-foreground">{ROLE_SUBTITLE[data.role] ?? "Your overview."}</p>
         </div>

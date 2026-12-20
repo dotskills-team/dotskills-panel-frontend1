@@ -20,12 +20,12 @@ export function AttendanceFlags({ record }: { record: IAttendance }) {
     <div className="flex max-w-64 flex-col items-start gap-1.5">
       <div className="flex flex-wrap gap-1.5">
         {record.isMissingCheckOut && (
-          <Badge variant="outline" className="border-red-200 bg-red-50 text-red-700">
+          <Badge variant="outline" className="border-destructive/30 bg-destructive-soft text-destructive">
             Missing check-out
           </Badge>
         )}
         {record.isEdited && (
-          <Badge variant="outline" className="border-indigo-200 bg-indigo-50 text-indigo-700">
+          <Badge variant="outline" className="border-primary/25 bg-accent text-accent-foreground">
             Edited
           </Badge>
         )}

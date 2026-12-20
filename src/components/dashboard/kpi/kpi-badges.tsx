@@ -7,9 +7,9 @@ import { formatPercent, KPI_STATUS_LABEL, progressValue } from "@/features/kpi/u
 import type { KpiReportStatus, KpiStatus } from "@/types/kpi.types";
 
 const STATUS_STYLE: Record<KpiStatus, string> = {
-  draft: "border-amber-200 bg-amber-50 text-amber-700 dark:border-amber-900 dark:bg-amber-950 dark:text-amber-300",
-  active: "border-emerald-200 bg-emerald-50 text-emerald-700 dark:border-emerald-900 dark:bg-emerald-950 dark:text-emerald-300",
-  closed: "border-slate-200 bg-slate-100 text-slate-600 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300",
+  draft: "border-warning/30 bg-warning-soft text-warning",
+  active: "border-success/30 bg-success-soft text-success",
+  closed: "border-border bg-muted text-muted-foreground",
 };
 
 export function KpiStatusBadge({ status }: { status: KpiStatus }) {
@@ -39,7 +39,7 @@ export function KpiReportBadge({
 
   if (status === "draft") {
     return (
-      <Badge variant="outline" className="font-medium text-amber-700 dark:text-amber-300">
+      <Badge variant="outline" className="font-medium text-warning">
         Draft
       </Badge>
     );
@@ -49,12 +49,12 @@ export function KpiReportBadge({
     <div className="flex flex-wrap items-center gap-1">
       <Badge
         variant="outline"
-        className="border-emerald-200 bg-emerald-50 font-medium text-emerald-700 dark:border-emerald-900 dark:bg-emerald-950 dark:text-emerald-300"
+        className="border-success/30 bg-success-soft font-medium text-success"
       >
         {status === "reviewed" ? "Reviewed" : "Submitted"}
       </Badge>
       {isLate && (
-        <Badge variant="outline" className="border-red-200 text-red-600 dark:border-red-900 dark:text-red-400">
+        <Badge variant="outline" className="border-destructive/30 text-destructive">
           Late
         </Badge>
       )}

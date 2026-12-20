@@ -14,7 +14,6 @@ import {
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
 import { useLeadMutations } from "@/features/leads/hooks";
-import { getLeadFullName } from "@/features/leads/utils/lead.utils";
 import type { ILead } from "@/types/lead";
 
 interface LeadConvertDialogProps {
@@ -33,7 +32,7 @@ export function LeadConvertDialog({ lead, open, onOpenChange }: LeadConvertDialo
       { id: lead._id },
       {
         onSuccess: () => {
-          toast.success(`${getLeadFullName(lead)} has been converted to a client.`);
+          toast.success(`${lead.name} has been converted to a client.`);
           onOpenChange(false);
         },
         onError: () => toast.error("Failed to convert lead."),
@@ -47,7 +46,7 @@ export function LeadConvertDialog({ lead, open, onOpenChange }: LeadConvertDialo
         <AlertDialogHeader>
           <AlertDialogTitle>Convert Lead to Client?</AlertDialogTitle>
           <AlertDialogDescription>
-            This will mark <strong>{getLeadFullName(lead)}</strong> as won and
+            This will mark <strong>{lead.name}</strong> as won and
             converted. This action cannot be undone from here.
           </AlertDialogDescription>
         </AlertDialogHeader>

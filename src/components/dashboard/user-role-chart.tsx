@@ -14,7 +14,7 @@ interface UserRoleChartProps {
   isLoading?: boolean;
 }
 
-const COLORS = ["#6366f1", "#10b981", "#f59e0b", "#ef4444"];
+const COLORS = ["var(--chart-1)", "var(--chart-3)", "var(--chart-2)", "var(--chart-5)"];
 
 export function UserRoleChart({ data, isLoading = false }: UserRoleChartProps) {
   if (isLoading) {
@@ -32,16 +32,16 @@ export function UserRoleChart({ data, isLoading = false }: UserRoleChartProps) {
   }
 
   const chartData = data || [
-    { name: "Super Admin", value: 12, color: "#6366f1" },
-    { name: "Admin", value: 45, color: "#8b5cf6" },
-    { name: "Instructor", value: 320, color: "#10b981" },
-    { name: "Student", value: 2150, color: "#f59e0b" },
+    { name: "Super Admin", value: 12, color: "var(--chart-1)" },
+    { name: "Admin", value: 45, color: "var(--chart-4)" },
+    { name: "Instructor", value: 320, color: "var(--chart-3)" },
+    { name: "Student", value: 2150, color: "var(--chart-2)" },
   ];
 
   const total = chartData.reduce((sum, item) => sum + item.value, 0);
 
   return (
-    <Card className="bg-gray-100 dark:bg-slate-950">
+    <Card className="bg-card">
       <CardHeader>
         <CardTitle>Users by Role</CardTitle>
         <CardDescription>Distribution of user roles</CardDescription>
@@ -65,8 +65,8 @@ export function UserRoleChart({ data, isLoading = false }: UserRoleChartProps) {
               </Pie>
               <Tooltip
                 contentStyle={{
-                  backgroundColor: "hsl(var(--card))",
-                  border: "1px solid hsl(var(--border))",
+                  backgroundColor: "var(--card)",
+                  border: "1px solid var(--border)",
                   borderRadius: "0.5rem",
                 }}
               />

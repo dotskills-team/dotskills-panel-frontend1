@@ -14,12 +14,12 @@ import HeaderFollowUpCalendar from "../header/HeaderFollowUpCalendar";
 export function DashboardHeader() {
   return (
     <header
-      className="bg-gray-100 dark:bg-slate-950 sticky top-0 z-40 w-full border-b border-border/60 backdrop-blur-xl supports-backdrop-filter:bg-background/60"
+      className="glass sticky top-0 z-40 w-full border-x-0 border-t-0 border-b border-border/60"
       role="banner"
     >
       <div className="flex h-16 items-center justify-between gap-4 px-4 sm:px-6">
         <div className="flex min-w-0 flex-1 items-center gap-3">
-          <SidebarTrigger className="-ml-1 h-9 w-9 rounded-lg text-muted-foreground hover:bg-primary/10 hover:text-primary" />
+          <SidebarTrigger className="-ml-1 h-9 w-9 rounded-lg text-muted-foreground hover:bg-accent hover:text-accent-foreground" />
           <Separator orientation="vertical" className="h-5" />
           <div className="hidden min-w-0 flex-1 md:block">
             <HeaderBreadcrumbs />

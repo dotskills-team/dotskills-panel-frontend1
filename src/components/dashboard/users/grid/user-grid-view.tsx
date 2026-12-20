@@ -66,13 +66,13 @@ export function UserGridView({
   }
 
   return (
-    <div className="bg-gray-100 dark:bg-slate-950 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+    <div className="bg-card grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
       {users.map((user) => {
         const style = getRoleStyle(user.role);
         return (
           <Card
             key={user._id}
-            className="bg-gray-100 dark:bg-slate-950 p-0 group cursor-pointer overflow-hidden border-[var(--border)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_8px_30px_-12px_rgba(0,0,0,0.25)]"
+            className="bg-card p-0 group cursor-pointer overflow-hidden border-[var(--border)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_8px_30px_-12px_rgba(0,0,0,0.25)]"
             onClick={() => onViewDetails(user)}
           >
             <CardHeader

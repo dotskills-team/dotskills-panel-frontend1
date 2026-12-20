@@ -71,7 +71,7 @@ function CommentForm({ mode, reportId, onDone, onCancel }: CommentFormProps) {
           placeholder={isReturn ? "Tell the member what to fix." : "Anything the member should know."}
           {...register("comment")}
         />
-        {errors.comment && <p className="text-xs text-red-500">{errors.comment.message}</p>}
+        {errors.comment && <p className="text-xs text-destructive">{errors.comment.message}</p>}
       </div>
 
       <div className="flex justify-end gap-2">

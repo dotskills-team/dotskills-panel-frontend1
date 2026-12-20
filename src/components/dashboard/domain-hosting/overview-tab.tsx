@@ -84,7 +84,7 @@ function ReminderRow({
   return (
     <li className="flex items-start gap-3 py-3">
       <span
-        className={cn("mt-1.5 h-2 w-2 shrink-0 rounded-full", reminder.isRead ? "bg-transparent" : "bg-indigo-500")}
+        className={cn("mt-1.5 h-2 w-2 shrink-0 rounded-full", reminder.isRead ? "bg-transparent" : "bg-primary")}
         aria-hidden="true"
       />
       <div className="min-w-0 flex-1 space-y-1">
@@ -170,21 +170,21 @@ export function OverviewTab({ canWrite, onView, onRenew, onLogContact, onOpenRem
         <SummaryCard
           title="Expiring in 7 days"
           value={summary?.expiringWithin7Days ?? 0}
-          accent={["text-orange-100", "from-orange-500 via-orange-600 to-red-600", Clock]}
+          accent={["text-orange-100", "from-gold-deep via-gold-deep to-red-600", Clock]}
           hint="Within the next 7 days"
           loading={summaryLoading}
         />
         <SummaryCard
           title="Expiring in 15 days"
           value={summary?.expiringWithin15Days ?? 0}
-          accent={["text-yellow-100", "from-yellow-500 via-amber-500 to-orange-500", Clock]}
+          accent={["text-yellow-100", "from-yellow-500 via-gold-deep to-gold-deep/80", Clock]}
           hint="Within the next 15 days"
           loading={summaryLoading}
         />
         <SummaryCard
           title="Expiring in 30 days"
           value={summary?.expiringWithin30Days ?? 0}
-          accent={["text-amber-100", "from-amber-500 via-yellow-600 to-orange-600", Clock]}
+          accent={["text-amber-100", "from-gold-deep via-yellow-600 to-gold-deep/80", Clock]}
           hint="Within the next 30 days"
           loading={summaryLoading}
         />
@@ -303,7 +303,7 @@ export function OverviewTab({ canWrite, onView, onRenew, onLogContact, onOpenRem
                 Reminders
               </span>
               {(remindersQuery.data?.unreadCount ?? 0) > 0 && (
-                <Badge className="bg-indigo-600 text-white">{remindersQuery.data?.unreadCount} new</Badge>
+                <Badge className="bg-primary text-white">{remindersQuery.data?.unreadCount} new</Badge>
               )}
             </CardTitle>
           </CardHeader>

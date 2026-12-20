@@ -12,7 +12,7 @@ interface FinanceStatCardProps {
   icon: LucideIcon;
   /** Icon colour classes, e.g. "text-blue-100". */
   tone: string;
-  /** Background gradient classes, e.g. "from-blue-600 via-indigo-600 to-violet-600". */
+  /** Background gradient classes, e.g. "from-primary via-primary/90 to-primary/70". */
   gradient: string;
   /** Shows a skeleton in place of the value. */
   loading?: boolean;
@@ -23,10 +23,10 @@ export function FinanceStatCard({ title, value, caption, icon: Icon, tone, gradi
   return (
     <Card
       className={cn(
-        "group relative overflow-hidden rounded-2xl border-0",
-        "bg-linear-to-br text-white shadow-lg",
+        "group relative overflow-hidden rounded-2xl border-0 shadow-card",
+        "bg-linear-to-br text-white",
         "transition-all duration-300",
-        "hover:-translate-y-1 hover:shadow-xl",
+        "hover:-translate-y-1 hover:shadow-pop",
         gradient,
       )}
     >
@@ -46,7 +46,7 @@ export function FinanceStatCard({ title, value, caption, icon: Icon, tone, gradi
 
         <div className="min-w-0 w-full flex-1">
           <p className="truncate text-[10px] font-medium leading-tight text-white/75 sm:text-xs">{title}</p>
-          <p className="mt-0.5 truncate text-sm font-bold tracking-tight sm:mt-1 sm:text-2xl">{loading ? <span className="inline-block h-4 w-12 animate-pulse rounded bg-white/30 sm:h-7 sm:w-20" /> : value}</p>
+          <p className="num mt-0.5 truncate text-sm font-bold tracking-tight sm:mt-1 sm:text-2xl">{loading ? <span className="inline-block h-4 w-12 shimmer rounded bg-white/30 sm:h-7 sm:w-20" /> : value}</p>
           <p className="mt-0.5 hidden truncate text-[11px] text-white/65 sm:mt-1 sm:block">{caption}</p>
         </div>
       </CardContent>

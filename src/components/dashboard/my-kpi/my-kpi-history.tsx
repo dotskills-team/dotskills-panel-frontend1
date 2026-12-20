@@ -63,7 +63,7 @@ function HistoryRow({
         {progressQuery.isLoading ? (
           <Skeleton className="h-5 w-full sm:col-span-3" />
         ) : progressQuery.isError ? (
-          <span className="text-xs text-red-500 sm:col-span-3">Could not load this month.</span>
+          <span className="text-xs text-destructive sm:col-span-3">Could not load this month.</span>
         ) : !kpi ? (
           <span className="text-xs text-muted-foreground sm:col-span-3">No KPI was set</span>
         ) : (

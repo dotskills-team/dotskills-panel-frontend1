@@ -42,7 +42,7 @@ export function AttendanceSummaryTab() {
             <div className="overflow-x-auto">
               <table className="w-full min-w-150 text-sm">
                 <thead>
-                  <tr className="border-b bg-indigo-600 text-left text-xs text-white">
+                  <tr className="border-b bg-primary text-left text-xs text-white">
                     <th className="p-3 font-medium">Staff</th>
                     <th className="p-3 font-medium">Days present</th>
                     <th className="p-3 font-medium">Total hours</th>
@@ -57,7 +57,7 @@ export function AttendanceSummaryTab() {
                       <td className="p-3 whitespace-nowrap">{formatDuration(r.totalMinutes)}</td>
                       <td className="p-3">
                         {r.missingCheckOutDays > 0 ? (
-                          <span className="font-medium text-red-600 dark:text-red-400">{r.missingCheckOutDays}</span>
+                          <span className="font-medium text-destructive">{r.missingCheckOutDays}</span>
                         ) : (
                           <span className="text-muted-foreground">—</span>
                         )}

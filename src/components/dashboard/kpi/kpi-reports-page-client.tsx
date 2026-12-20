@@ -105,7 +105,7 @@ export default function KpiReportsPageClient() {
               </div>
             ) : query.isError ? (
               <div className="flex flex-col items-center gap-3 py-12">
-                <p className="text-sm text-red-500">Could not load the reports.</p>
+                <p className="text-sm text-destructive">Could not load the reports.</p>
                 <Button variant="outline" size="sm" onClick={() => query.refetch()}>
                   Try again
                 </Button>
@@ -185,7 +185,7 @@ function ReportRow({ report, onView }: { report: KpiReportRecord; onView: () => 
         <div className="flex flex-wrap items-center gap-1">
           <KpiReportBadge status={report.status} isLate={report.isLate} />
           {isReturned && (
-            <Badge variant="outline" className="border-amber-300 text-amber-700 dark:text-amber-300">
+            <Badge variant="outline" className="border-warning/30 text-warning">
               Returned
             </Badge>
           )}

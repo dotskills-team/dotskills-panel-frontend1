@@ -68,7 +68,7 @@ function SumLine({ label, sum, team, format }: { label: string; sum: number; tea
         <span className="font-medium">{format(sum)}</span>
         <span className="text-muted-foreground"> / team {format(team)}</span>
         {cmp.state !== "match" && (
-          <span className={cmp.state === "over" ? "ml-2 text-amber-600" : "ml-2 text-muted-foreground"}>
+          <span className={cmp.state === "over" ? "ml-2 text-warning" : "ml-2 text-muted-foreground"}>
             ({cmp.state === "over" ? "+" : "-"}
             {format(cmp.diff)})
           </span>
@@ -136,7 +136,7 @@ export function TeamKpiCard({
             <Skeleton className="h-24 w-full" />
           </div>
         ) : failed ? (
-          <p className="py-4 text-center text-sm text-red-500">Could not load the team KPI.</p>
+          <p className="py-4 text-center text-sm text-destructive">Could not load the team KPI.</p>
         ) : (
           <div className="grid gap-6 md:grid-cols-2">
             <div className="space-y-4">

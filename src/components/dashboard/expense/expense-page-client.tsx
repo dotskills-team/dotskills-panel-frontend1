@@ -160,7 +160,7 @@ export function ExpensePageClient() {
           </p>
         </div>
         <Button
-          className="cursor-pointer text-white bg-indigo-600 transition hover:scale-[1.02] hover:bg-indigo-500"
+          className="cursor-pointer text-white bg-primary transition hover:scale-[1.02] hover:bg-primary"
           onClick={openCreate}
         >
           <Plus />
@@ -175,7 +175,7 @@ export function ExpensePageClient() {
           caption="All expense records"
           icon={Receipt}
           tone="text-blue-100"
-          gradient="from-blue-600 via-indigo-600 to-violet-600"
+          gradient="from-primary via-primary/90 to-primary/70"
         />
 
         <FinanceStatCard
@@ -184,7 +184,7 @@ export function ExpensePageClient() {
           caption={`Across ${summary.data?.data.totalCount ?? 0} expenses · follows filters`}
           icon={TakaIcon}
           tone="text-amber-100"
-          gradient="from-amber-500 via-orange-500 to-red-500"
+          gradient="from-gold-deep via-gold-deep to-red-500"
         />
 
         <FinanceStatCard
@@ -197,7 +197,7 @@ export function ExpensePageClient() {
         />
       </div>
 
-      <Card className="bg-slate-100 dark:bg-slate-950 p-0">
+      <Card className="bg-muted p-0">
         <CardContent className="flex flex-col gap-4 p-0">
           <div className="pt-5 pb-2 px-4 flex flex-col gap-3">
             {/* Date filter sits above the other filters: same presets as the dashboard overview */}
@@ -319,7 +319,7 @@ export function ExpensePageClient() {
             <div className="overflow-x-auto">
               <table className="w-full min-w-190 text-sm">
                 <thead>
-                  <tr className="hover:bg-cyan-800 *:text-white bg-indigo-600 rounded-xl border-b text-left text-xs">
+                  <tr className="bg-muted/50 hover:bg-muted/50 rounded-xl border-b text-left text-xs">
                     <th className="p-3 font-medium">Date</th>
                     <th className="p-3 font-medium">Description</th>
                     <th className="p-3 font-medium">Category</th>

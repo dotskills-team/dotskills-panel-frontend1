@@ -40,7 +40,7 @@ export function LeaveDashboardWidget() {
         <h2 className="flex items-center gap-2 text-lg font-semibold tracking-tight">
           <CalendarDays className="size-5 text-teal-600" /> Leave
         </h2>
-        <Link href="/dashboard/leave" className="text-sm text-indigo-600 hover:underline">
+        <Link href="/dashboard/leave" className="text-sm text-primary hover:underline">
           Open leave
         </Link>
       </div>
@@ -56,12 +56,12 @@ export function LeaveDashboardWidget() {
                 <Stat
                   label="Remaining"
                   value={fmt(Math.max(personal.balance.remaining, 0))}
-                  tone={personal.balance.remaining <= 0 ? "text-red-600" : "text-emerald-600"}
+                  tone={personal.balance.remaining <= 0 ? "text-destructive" : "text-success"}
                 />
                 <Stat label="Pending" value={String(personal.pendingCount)} />
               </div>
               {personal.balance.extraDays > 0 && (
-                <p className="rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700">
+                <p className="rounded-lg border border-destructive/30 bg-destructive-soft px-3 py-2 text-sm text-destructive">
                   Extra leave: {fmt(personal.balance.extraDays)} day(s)
                 </p>
               )}
@@ -85,7 +85,7 @@ export function LeaveDashboardWidget() {
                 {team.pendingApprovals > 0 && (
                   <Link
                     href="/dashboard/leave"
-                    className="rounded-full bg-amber-100 px-2.5 py-0.5 text-xs font-medium text-amber-800"
+                    className="rounded-full bg-amber-100 px-2.5 py-0.5 text-xs font-medium text-warning"
                   >
                     {team.pendingApprovals} waiting for approval
                   </Link>
@@ -106,7 +106,7 @@ export function LeaveDashboardWidget() {
                             <span className="text-muted-foreground"> ({p.halfDaySession})</span>
                           )}
                         </span>
-                        <span className={p.isExtra ? "text-red-600" : "text-muted-foreground"}>
+                        <span className={p.isExtra ? "text-destructive" : "text-muted-foreground"}>
                           {LEAVE_TYPE_LABEL[p.leaveType]}
                         </span>
                       </li>

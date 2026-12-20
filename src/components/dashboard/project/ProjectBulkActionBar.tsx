@@ -21,7 +21,7 @@ export function ProjectsBulkActionsBar({
   if (selectedCount === 0) return null;
 
   return (
-    <div className="flex items-center justify-between rounded-lg border-2 border-indigo-100 bg-indigo-50 px-4 py-2.5 dark:border-indigo-900 dark:bg-indigo-950">
+    <div className="flex items-center justify-between rounded-lg border-2 border-primary/25 bg-accent px-4 py-2.5">
       <p className="text-sm font-medium">{selectedCount} project(s) selected</p>
       <div className="flex items-center gap-2">
         <Button

@@ -12,7 +12,7 @@ import {
   LEAD_STATUS_CONFIG,
   LEAD_TYPE_CONFIG,
 } from "@/features/leads/constants/lead.constant";
-import { formatDate, formatRelativeTime, getInitials, getLeadFullName } from "@/features/leads/utils/lead.utils";
+import { formatDate, formatRelativeTime, getInitials, getNameInitials } from "@/features/leads/utils/lead.utils";
 import { LeadRowActions } from "./lead-row-actions";
 import { ILead, LeadSource } from "@/types/lead";
 
@@ -81,6 +81,7 @@ export function getLeadsTableColumns({
       header: "Lead",
       cell: ({ row }) => {
         const lead = row.original;
+        console.log("lead", lead);
         return (
           <button
             type="button"
@@ -89,11 +90,11 @@ export function getLeadsTableColumns({
           >
             <Avatar className="h-9 w-9">
               <AvatarFallback>
-                {getInitials(lead.firstName, lead.lastName)}
+                {getNameInitials(lead.name)}
               </AvatarFallback>
             </Avatar>
             <div className="flex flex-col">
-              <span className="font-medium">{getLeadFullName(lead)}</span>
+              <span className="font-medium">{lead?.name}</span>
               <span className="text-xs text-muted-foreground">
                 {/* {lead.email || lead.phone} */}
               </span>
@@ -143,7 +144,7 @@ export function getLeadsTableColumns({
       cell: ({ row }) => {
         const config = LEAD_TYPE_CONFIG[row?.original?.leadType || "WEBSITE"];
         return (
-          <Badge variant="outline" className={config.label === "Website" ? "bg-blue-100 text-blue-700 dark:bg-blue-900/30 dark:text-blue-300" : config.label === "Software" ? "bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-300" : ""}>
+          <Badge variant="outline" className={config.label === "Website" ? "bg-info-soft text-info" : config.label === "Software" ? "bg-success-soft text-success" : ""}>
             {config.label}
           </Badge>
         );

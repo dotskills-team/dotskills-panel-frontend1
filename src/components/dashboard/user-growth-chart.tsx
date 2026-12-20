@@ -64,7 +64,7 @@ export function UserGrowthChart({
   ];
 
   return (
-    <Card className="bg-gray-100 dark:bg-slate-950">
+    <Card className="bg-card">
       <CardHeader>
         <div className="flex items-center justify-between">
           <div>
@@ -73,7 +73,7 @@ export function UserGrowthChart({
           </div>
           <div className="text-right">
             <p className="text-2xl font-bold">12,540</p>
-            <p className="text-sm text-green-600 dark:text-green-400">
+            <p className="text-sm text-success">
               ↑ {growth}% {growthLabel}
             </p>
           </div>
@@ -85,26 +85,26 @@ export function UserGrowthChart({
             data={chartData}
             margin={{ top: 5, right: 30, left: 0, bottom: 5 }}
           >
-            <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--muted))" />
+            <CartesianGrid strokeDasharray="3 3" stroke="var(--border)" />
             <XAxis
               dataKey="month"
-              stroke="hsl(var(--muted-foreground))"
+              stroke="var(--muted-foreground)"
               style={{ fontSize: "0.875rem" }}
             />
             <YAxis
-              stroke="hsl(var(--muted-foreground))"
+              stroke="var(--muted-foreground)"
               style={{ fontSize: "0.875rem" }}
             />
             <Tooltip
               contentStyle={{
-                backgroundColor: "hsl(var(--card))",
-                border: "1px solid hsl(var(--border))",
+                backgroundColor: "var(--card)",
+                border: "1px solid var(--border)",
                 borderRadius: "0.5rem",
               }}
             />
             <Bar
               dataKey="users"
-              fill="#6366f1"
+              fill="var(--chart-1)"
               radius={[8, 8, 0, 0]}
               isAnimationActive={false}
             />

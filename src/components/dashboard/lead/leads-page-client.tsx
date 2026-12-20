@@ -276,7 +276,7 @@ export function LeadsPageClient() {
         onOpenChange={setDeleteOpen}
         title="Move lead to trash?"
         description={`This will soft-delete ${
-          deleteLeadTarget ? `${deleteLeadTarget.firstName} ${deleteLeadTarget.lastName}` : "this lead"
+          deleteLeadTarget ? deleteLeadTarget.name : "this lead"
         }. You can restore it later from the trash.`}
         confirmText="Move to Trash"
         variant="destructive"
