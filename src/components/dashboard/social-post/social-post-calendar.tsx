@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { CalendarHeart, Check, ChevronLeft, ChevronRight, Star } from "lucide-react";
+import { CalendarHeart, Check, ChevronLeft, ChevronRight, Plus, Star } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -28,27 +28,31 @@ const SHORT_STATUS: Record<PostStatus, string> = {
   PUBLISHED: "Published",
 };
 
-/** Left border + text + progress-bar colour per status. */
-const STATUS_STYLE: Record<PostStatus, { border: string; text: string; bar: string }> = {
+/** Left border + text + progress-bar + dot colour per status. */
+const STATUS_STYLE: Record<PostStatus, { border: string; text: string; bar: string; dot: string }> = {
   DRAFT: {
     border: "border-l-muted-foreground/40",
     text: "text-muted-foreground",
     bar: "bg-muted-foreground/50",
+    dot: "bg-muted-foreground/50",
   },
   IN_PROGRESS: {
     border: "border-l-sky-500",
     text: "text-sky-600 dark:text-sky-400",
     bar: "bg-sky-500",
+    dot: "bg-sky-500",
   },
   READY_FOR_PUBLISH: {
     border: "border-l-emerald-500",
     text: "text-emerald-600 dark:text-emerald-400",
     bar: "bg-emerald-500",
+    dot: "bg-emerald-500",
   },
   PUBLISHED: {
     border: "border-l-amber-500",
     text: "text-amber-600 dark:text-amber-400",
     bar: "bg-amber-500",
+    dot: "bg-amber-500",
   },
 };
 
@@ -92,7 +96,7 @@ function PostMiniCard({ post }: { post: ISocialPost }) {
   return (
     <span
       className={cn(
-        "block w-full shrink-0 rounded-lg border-l-[3px] bg-background/95 px-2 py-1.5 text-left shadow-sm ring-1 ring-border/60",
+        "block w-full shrink-0 rounded-lg border-l-[3px] bg-card px-2 py-1.5 text-left shadow-xs ring-1 ring-border/50 transition-shadow hover:shadow-md",
         style.border,
       )}
       title={`${heading} — ${STATUS_CONFIG[post.status]?.label ?? ""} · ${ready}/3 assets ready · ${posted ? `posted to ${platformNames}` : "not posted yet"}`}
@@ -106,10 +110,11 @@ function PostMiniCard({ post }: { post: ISocialPost }) {
       </span>
 
       {/* Status */}
-      <span
-        className={cn("mt-0.5 block truncate text-[10px] font-bold uppercase tracking-wide", style.text)}
-      >
-        {SHORT_STATUS[status]}
+      <span className="mt-1 flex items-center gap-1">
+        <span className={cn("size-1.5 shrink-0 rounded-full", style.dot)} aria-hidden="true" />
+        <span className={cn("truncate text-[10px] font-bold uppercase tracking-wide", style.text)}>
+          {SHORT_STATUS[status]}
+        </span>
       </span>
 
       {/* Asset readiness progress: image + video + content */}
@@ -181,6 +186,9 @@ export function SocialPostCalendar() {
     timeZone: "UTC",
   });
 
+  // "Today" follows the business day (Asia/Dhaka, UTC+6), not UTC.
+  const todayKey = toDayKey(new Date(now.getTime() + 6 * 60 * 60 * 1000));
+
   const shift = (delta: number) =>
     setCursor(({ year, month }) => {
       const d = new Date(Date.UTC(year, month + delta, 1));
@@ -239,7 +247,7 @@ export function SocialPostCalendar() {
       ) : (
         <Card className="overflow-hidden p-0">
           <CardContent className="p-0">
-            <div className="grid grid-cols-7 border-b bg-muted/40 text-center text-xs font-medium text-muted-foreground">
+            <div className="grid grid-cols-7 border-b border-border/60 bg-muted/30 text-center text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
               {WEEKDAYS.map((w) => (
                 <div key={w} className="py-2">
                   {w}
@@ -254,39 +262,62 @@ export function SocialPostCalendar() {
                 const special = specialByDay.get(key);
                 // Exactly one background: out-of-month > special day (gold) > status tint.
                 const tint = !inMonth ? "" : special ? "bg-gold-soft/60" : statusTint(posts);
+                const isToday = key === todayKey;
                 return (
                   <button
                     key={key}
                     type="button"
                     onClick={() => setOpenDate(key)}
                     className={cn(
-                      "flex h-32 flex-col items-stretch gap-1 overflow-hidden border-b border-r p-1.5 text-left align-top transition-colors last:border-r-0 hover:bg-muted/40 sm:h-36",
+                      "group flex h-32 flex-col items-stretch gap-1 overflow-hidden border-b border-r border-border/60 p-1.5 text-left align-top transition-colors last:border-r-0 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring sm:h-36",
                       !inMonth && "bg-muted/20 text-muted-foreground/60",
                       tint,
-                      openDate === key && "ring-2 ring-inset ring-ring",
+                      // Tinted cells keep their colour on hover; plain ones get a wash.
+                      !tint && "hover:bg-muted/50",
+                      openDate === key
+                        ? "ring-2 ring-inset ring-ring"
+                        : "hover:ring-1 hover:ring-inset hover:ring-ring/40",
                     )}
                     aria-label={`${key}, ${posts.length} post plans${special ? `, ${special}` : ""}`}
                   >
-                    <span className="flex items-center justify-between gap-1 text-xs font-medium">
-                      <span>{d.getUTCDate()}</span>
+                    <span className="flex items-center justify-between gap-1">
+                      <span
+                        className={cn(
+                          "flex size-6 items-center justify-center rounded-full text-[11px] font-semibold",
+                          isToday
+                            ? "bg-primary text-primary-foreground shadow-sm"
+                            : inMonth
+                              ? "text-sm font-medium"
+                              : "text-muted-foreground/60",
+                        )}
+                      >
+                        {d.getUTCDate()}
+                      </span>
                       {posts.length > 0 && (
-                        <span className="rounded-full bg-primary/10 px-1.5 text-[10px] font-semibold text-primary">
+                        <span className="flex size-4 items-center justify-center rounded-full bg-primary/15 text-[10px] font-semibold text-primary">
                           {posts.length}
                         </span>
                       )}
                     </span>
                     {special && (
-                      <span className="flex items-center gap-0.5 truncate text-[10px] font-medium text-warning">
+                      <span className="flex items-center gap-1 truncate rounded-md bg-background/70 px-1.5 py-0.5 text-[10px] font-semibold text-warning">
                         <CalendarHeart className="size-2.5 shrink-0" aria-hidden="true" />
-                        {special}
+                        <span className="truncate">{special}</span>
                       </span>
                     )}
-                    {/* One card fits comfortably; extra posts scroll inside the cell. */}
-                    <span className="flex min-h-0 flex-1 flex-col gap-1.5 overflow-y-auto [scrollbar-width:thin]">
-                      {posts.map((p) => (
-                        <PostMiniCard key={p._id} post={p} />
-                      ))}
-                    </span>
+                    {posts.length > 0 ? (
+                      /* One card fits comfortably; extra posts scroll inside the cell. */
+                      <span className="flex min-h-0 flex-1 flex-col gap-1.5 overflow-y-auto [scrollbar-width:thin]">
+                        {posts.map((p) => (
+                          <PostMiniCard key={p._id} post={p} />
+                        ))}
+                      </span>
+                    ) : canEdit ? (
+                      /* Quiet "+ add" affordance for editors on empty days. */
+                      <span className="flex min-h-0 flex-1 items-center justify-center text-transparent transition-colors group-hover:text-muted-foreground/70">
+                        <Plus className="size-4" aria-hidden="true" />
+                      </span>
+                    ) : null}
                   </button>
                 );
               })}

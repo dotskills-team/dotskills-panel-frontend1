@@ -214,21 +214,39 @@ const ATTENDANCE_LEAVE_GROUP: NavGroup = {
   ],
 };
 
-/** Daily social post calendar — visible to super admin, admin, manager, video editor and marketing lead. */
-const SOCIAL_POST_GROUP: NavGroup = {
-  label: "Social Media",
-  icon: "Megaphone",
-  iconColor: COLOR.rose,
-  collapsible: true,
-  items: [
+/** The social post calendar link — the five roles that manage it see it under "Operations". */
+const SOCIAL_POST_ITEM: NavItem = {
+  id: "social-posts",
+  label: "Social Posts",
+  href: "/dashboard/social-posts",
+  description: "Daily post calendar, assets and reports",
+  ...NAV_ICON.socialPosts,
+};
+
+const SOCIAL_POST_ROLES = ["SUPER_ADMIN", "ADMIN", "MANAGER", "VIDEO_EDITOR", "MARKETING_SALES_LEAD"];
+
+/**
+ * Put Social Posts inside an existing "Operations" group; roles without one
+ * (admin, video editor, marketing lead) get a small Operations group holding it.
+ */
+const withSocialPostItem = (groups: NavGroup[]): NavGroup[] => {
+  if (groups.some((g) => g.label === "Operations")) {
+    return groups.map((g) =>
+      g.label === "Operations" && !g.items.some((i) => i.id === "social-posts")
+        ? { ...g, items: [...g.items, SOCIAL_POST_ITEM] }
+        : g,
+    );
+  }
+  return [
+    ...groups,
     {
-      id: "social-posts",
-      label: "Social Posts",
-      href: "/dashboard/social-posts",
-      description: "Daily post calendar, assets and reports",
-      ...NAV_ICON.socialPosts,
+      label: "Operations",
+      icon: "Briefcase",
+      iconColor: COLOR.orange,
+      collapsible: true,
+      items: [SOCIAL_POST_ITEM],
     },
-  ],
+  ];
 };
 
 const baseNavigationConfig: Record<UserRole, NavGroup[]> = {
@@ -745,9 +763,9 @@ const baseNavigationConfig: Record<UserRole, NavGroup[]> = {
 export const navigationConfig: Record<UserRole, NavGroup[]> = Object.fromEntries(
   Object.entries(baseNavigationConfig).map(([role, groups]) => [
     role,
-    // The social post calendar is managed by these five roles.
-    ["SUPER_ADMIN", "ADMIN", "MANAGER", "VIDEO_EDITOR", "MARKETING_SALES_LEAD"].includes(role)
-      ? [...groups, ATTENDANCE_LEAVE_GROUP, SOCIAL_POST_GROUP]
+    // The social post calendar is managed by these five roles and lives under "Operations".
+    SOCIAL_POST_ROLES.includes(role)
+      ? withSocialPostItem([...groups, ATTENDANCE_LEAVE_GROUP])
       : [...groups, ATTENDANCE_LEAVE_GROUP],
   ]),
 ) as Record<UserRole, NavGroup[]>;
