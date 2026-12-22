@@ -278,26 +278,14 @@ interface ColumnsConfig {
   onAddNote?: (client: IClient) => void;
   onUploadDocument?: (client: IClient) => void;
   onDelete?: (client: IClient) => void;
-  userRole?:
-    | "SUPER_ADMIN"
-    | "ADMIN"
-    | "MANAGER"
-    | "DEVELOPER"
-    | "DESIGNER"
-    | "SALES_MARKETING"
-    | "MARKETING_SALES_LEAD"
-    | "VIDEO_EDITOR"
-    | "STAFF";
+  /** Money columns — the caller's `project:value:view` permission check. */
+  canViewFinancials?: boolean;
 }
-
-// Only these roles may see budget / money data
-const FINANCIAL_ROLES = ["SUPER_ADMIN", "ADMIN"];
 
 export function getClientsTableColumns(
   config: ColumnsConfig,
 ): ColumnDef<IClient>[] {
-  const canViewFinancials =
-    !!config.userRole && FINANCIAL_ROLES.includes(config.userRole);
+  const canViewFinancials = Boolean(config.canViewFinancials);
 
   const columns: ColumnDef<IClient>[] = [
     {
@@ -489,6 +477,6 @@ export function getClientsTableColumns(
     },
   ];
 
-  // Hide the budget column for every role except SUPER_ADMIN and ADMIN
+  // Hide the budget column without the project:value:view permission
   return columns.filter((column) => canViewFinancials || column.id !== "budget");
 }

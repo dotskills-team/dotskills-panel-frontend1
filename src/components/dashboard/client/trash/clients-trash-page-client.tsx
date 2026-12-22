@@ -7,8 +7,7 @@ import { ConfirmDialog } from "@/components/shared/confirm-dialog";
 import { useDeletedClients, useClientMutations } from "@/features/clients/hooks";
 import { getClientFullName } from "@/features/clients/utils/client.utils";
 import { exportClients } from "@/features/clients/utils/export.utils";
-import { useAuthStore } from "@/stores";
-import { Role } from "@/types";
+import { useCan } from "@/hooks/auth/useCan";
 import type { ClientFilters, IClient } from "@/types/clients";
 
 import { ClientsTrashEmptyState } from "./clients-trash-empty-state";
@@ -59,8 +58,8 @@ export function ClientsTrashPageClient() {
 
   const { restoreClient, permanentlyDeleteClient } = useClientMutations();
 
-  const currentRole = useAuthStore((state) => state.user?.role);
-  const canPermanentlyDelete = currentRole === Role.SUPER_ADMIN;
+  // client:delete:permanent is SUPER_ADMIN-only on the backend too.
+  const canPermanentlyDelete = useCan("client:delete:permanent");
 
   const [restoreTarget, setRestoreTarget] = useState<IClient | null>(null);
   const [restoreOpen, setRestoreOpen] = useState(false);

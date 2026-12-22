@@ -749,7 +749,6 @@ const MyAssignedProjects = () => {
                 onOpenChange={(isOpen) => {
                     if (!isOpen) setSelectedProject(null);
                 }}
-                role="DEVELOPER"
             />
         </div>
     );

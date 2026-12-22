@@ -21,7 +21,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import type { IClient } from "@/types/clients";
 import { useState } from "react";
 import { getClientsTableColumns } from "./clients-table-columns";
-import { useUser } from "../../../context/UserContext";
+import { useCan } from "@/hooks/auth/useCan";
 
 interface ClientsTableProps {
   clients: IClient[];
@@ -48,9 +48,7 @@ export function ClientsTable({
   const [columnVisibility, setColumnVisibility] =
     useState<any>({});
 
-  const {user: userData} = useUser();
-  const userRole = userData?.role;
-
+  const canViewFinancials = useCan("project:value:view");
 
   const columns = getClientsTableColumns({
     onView,
@@ -59,7 +57,7 @@ export function ClientsTable({
     onAddNote,
     onUploadDocument,
     onDelete,
-    userRole,
+    canViewFinancials,
   });
 
   const table = useReactTable({

@@ -5,6 +5,7 @@ import { RefreshCw } from "lucide-react";
 
 import { useDashboardOverview } from "@/features/dashboard/hooks/useDashboardOverview";
 import { useCurrentUser } from "@/stores/auth.selectors";
+import { useCan } from "@/hooks/auth/useCan";
 import { AttendanceCard } from "@/components/dashboard/attendance/attendance-card";
 import { LeaveDashboardWidget } from "@/components/dashboard/leave/leave-dashboard-widget";
 import { MyCommissionWidget } from "@/components/dashboard/my-finance/MyCommissionWidget";
@@ -132,6 +133,14 @@ function OverviewContent({
 }) {
   const lists = data.lists;
 
+  // Self-service widgets follow the self-service permissions (Roles page).
+  const canSeeMyCommissions = useCan("commission:my:view");
+  const canSeeMyAttendance = useCan("attendance:my:manage");
+  const canMyLeave = useCan("leave:my:manage");
+  const canApproveLeave = useCan("leave:approve");
+  const canSeeAllLeave = useCan("leave:view:all");
+  const canSeeLeave = canMyLeave || canApproveLeave || canSeeAllLeave;
+
   // Project status is paired with the trend when a trend exists; the rest of the breakdowns follow.
   const statusChart = data.trend ? data.breakdowns.find((b) => b.key === "projectStatus") : undefined;
   const rest = statusChart ? data.breakdowns.filter((b) => b.key !== "projectStatus") : data.breakdowns;
@@ -139,21 +148,28 @@ function OverviewContent({
   return (
     <div className="animate-fade-up space-y-8">
       {/* Header */}
-      <div className="surface gradient-brand-soft relative flex flex-col gap-4 overflow-hidden p-5 md:flex-row md:items-center md:justify-between">
+      <div className="gradient-brand-hero relative flex flex-col gap-4 overflow-hidden rounded-2xl p-5 shadow-glow md:flex-row md:items-center md:justify-between md:p-6">
+        <div className="pointer-events-none absolute -bottom-16 -left-10 size-44 rounded-full bg-white/10" aria-hidden="true" />
         <div>
           <div className="flex flex-wrap items-center gap-2">
-            <h1 className="text-gradient-brand text-2xl font-bold tracking-tight sm:text-3xl">
+            <h1 className="text-2xl font-bold tracking-tight text-white sm:text-3xl">
               {greeting()}, {data.name}
             </h1>
             <Badge variant="gold">{ROLE_LABEL[data.role] ?? data.role}</Badge>
           </div>
-          <p className="mt-1 text-muted-foreground">{ROLE_SUBTITLE[data.role] ?? "Your overview."}</p>
+          <p className="mt-1 text-white/80">{ROLE_SUBTITLE[data.role] ?? "Your overview."}</p>
         </div>
         <div className="flex items-center gap-3">
-          <span className="text-xs text-muted-foreground">
+          <span className="text-xs text-white/75">
             Updated {new Date(data.generatedAt).toLocaleTimeString("en-US", { hour: "2-digit", minute: "2-digit" })}
           </span>
-          <Button variant="outline" size="sm" onClick={onRefresh} disabled={refreshing}>
+          <Button
+            variant="outline"
+            size="sm"
+            onClick={onRefresh}
+            disabled={refreshing}
+            className="border-white/30 bg-white/15 text-white hover:bg-white/25 hover:text-white"
+          >
             <RefreshCw className={refreshing ? "animate-spin" : ""} />
             Refresh
           </Button>
@@ -169,7 +185,7 @@ function OverviewContent({
         <KpiGrid kpis={data.kpis} />
       </section>
 
-      <MyCommissionWidget />
+      {canSeeMyCommissions && <MyCommissionWidget />}
 
       {/* Money in vs out sits beside projects by status on desktop (admin).
           Without a trend (manager) the status chart joins the breakdown row. */}
@@ -204,9 +220,9 @@ function OverviewContent({
         </section>
       )}
 
-      <AttendanceCard />
+      {canSeeMyAttendance && <AttendanceCard />}
 
-      <LeaveDashboardWidget />
+      {canSeeLeave && <LeaveDashboardWidget />}
 
       {data.kpis.length === 0 && <EmptyState text="No dashboard data for your role yet." />}
     </div>

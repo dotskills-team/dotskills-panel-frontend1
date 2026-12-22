@@ -16,18 +16,6 @@ export type BadgeVariant =
   | "soft"
   | "danger";
 
-/** Roles allowed to create, edit, publish and manage special days. */
-export const EDIT_ROLES = [
-  "SUPER_ADMIN",
-  "ADMIN",
-  "VIDEO_EDITOR",
-  "MARKETING_SALES_LEAD",
-  "MANAGER",
-];
-
-export const isEditorRole = (role?: string | null): boolean =>
-  Boolean(role && EDIT_ROLES.includes(role));
-
 export interface PlatformOption {
   value: SocialPlatform;
   label: string;
@@ -43,7 +31,7 @@ export const PLATFORM_OPTIONS: PlatformOption[] = [
   { value: "YOUTUBE", label: "YouTube", className: "text-[#FF0000]" },
   { value: "REDDIT", label: "Reddit", className: "text-[#FF4500]" },
   { value: "QUORA", label: "Quora", className: "text-[#B92B27]" },
-  { value: "GOOGLE_BUSINESS", label: "Google Business Profile", className: "text-[#4285F4]" },
+  { value: "MEDIUM", label: "Medium", className: "text-[#010101] dark:text-white" },
   { value: "X", label: "X (Twitter)", className: "text-[#010101] dark:text-white" },
 ];
 
@@ -100,3 +88,10 @@ export const ASSET_OPTIONS: AssetConfig[] = [
   { kind: "video", label: "Video", linkKey: "videoLink", readyKey: "videoReady" },
   { kind: "content", label: "Content", linkKey: "contentLink", readyKey: "contentReady" },
 ];
+
+/**
+ * How many of image / video / content must be ready before a post can be
+ * marked Ready for publish and ticked in "Posted to". Mirrors the backend's
+ * `MIN_READY_ASSETS`; a post often has no video or no image, so any two do.
+ */
+export const MIN_READY_ASSETS = 2;

@@ -6,8 +6,7 @@ import { toast } from "sonner";
 import { ConfirmDialog } from "@/components/shared/confirm-dialog";
 import { useDeletedLeads, useLeadFilters, useLeadMutations } from "@/features/leads/hooks";
 import { exportLeadsToCsv } from "@/features/leads/utils/export-leads";
-import { useAuthStore } from "@/stores";
-import { Role } from "@/types";
+import { useCan } from "@/hooks/auth/useCan";
 import type { ILead, LeadStatus } from "@/types/lead";
 
 import { LeadsPagination } from "./leads-pagination";
@@ -30,8 +29,8 @@ export function LeadsTrashPageClient() {
     useDeletedLeads(queryFilters);
   const { restoreLead, permanentlyDeleteLead } = useLeadMutations();
 
-  const currentRole = useAuthStore((state) => state.user?.role);
-  const canPermanentlyDelete = currentRole === Role.SUPER_ADMIN;
+  // lead:delete:permanent is SUPER_ADMIN-only on the backend too.
+  const canPermanentlyDelete = useCan("lead:delete:permanent");
 
   const leads = data?.data ?? [];
   const meta = data?.meta;

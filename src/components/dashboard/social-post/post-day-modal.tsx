@@ -25,9 +25,14 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
-import { ASSET_OPTIONS, PLATFORM_LABEL, PLATFORM_OPTIONS } from "@/features/social-post/constants/social-post.constant";
+import {
+  ASSET_OPTIONS,
+  MIN_READY_ASSETS,
+  PLATFORM_LABEL,
+  PLATFORM_OPTIONS,
+} from "@/features/social-post/constants/social-post.constant";
 import { useDeletePost, useSetPostedTo, useToggleAsset } from "@/features/social-post/hooks/use-social-post";
-import { formatDayTitle } from "@/features/social-post/utils/social-post.utils";
+import { formatDayTitle, isPublishable } from "@/features/social-post/utils/social-post.utils";
 import { cn } from "@/lib/utils";
 import type { AssetKind, ISocialPost, SocialPlatform } from "@/types/social-post.types";
 
@@ -58,7 +63,7 @@ function LinkRow({
   const toggleable = canEdit && Boolean(link) && !toggling;
 
   return (
-    <div className="flex items-start gap-3 rounded-lg border p-3">
+    <div className="flex min-w-0 items-start gap-3 rounded-lg border p-3">
       <span
         className={cn(
           "mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-md",
@@ -85,7 +90,8 @@ function LinkRow({
             href={link}
             target="_blank"
             rel="noreferrer noopener"
-            className="mt-1 flex items-center gap-1 truncate text-xs text-primary hover:underline"
+            title={link}
+            className="mt-1 flex min-w-0 max-w-full items-center gap-1 text-xs text-primary hover:underline"
           >
             <span className="truncate">{link}</span>
             <ExternalLink className="size-3 shrink-0" aria-hidden="true" />
@@ -101,13 +107,13 @@ function LinkRow({
 }
 
 /**
- * "Posted to" — only meaningful once the three assets are ready. Ticking a
+ * "Posted to" — only meaningful once any two of the three assets are ready. Ticking a
  * platform is the publish act itself: one tick turns the post PUBLISHED,
  * unticking everything puts it back to READY_FOR_PUBLISH.
  */
 function PostedToSection({ post, canEdit }: { post: ISocialPost; canEdit: boolean }) {
   const setPostedTo = useSetPostedTo();
-  const allReady = post.imageReady && post.videoReady && post.contentReady;
+  const canPost = isPublishable(post);
 
   const handleToggle = (platform: SocialPlatform, checked: boolean) => {
     const next = checked
@@ -137,7 +143,7 @@ function PostedToSection({ post, canEdit }: { post: ISocialPost; canEdit: boolea
         </span>
       </div>
 
-      {allReady ? (
+      {canPost ? (
         <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
           {PLATFORM_OPTIONS.map((opt) => {
             const checked = post.platforms.includes(opt.value);
@@ -182,8 +188,8 @@ function PostedToSection({ post, canEdit }: { post: ISocialPost; canEdit: boolea
         </div>
       ) : (
         <p className="text-xs text-muted-foreground">
-          Mark image, video and content ready first — then tick the platforms this post has been
-          published on. One tick is enough to mark it Published.
+          Mark any {MIN_READY_ASSETS} of image, video and content ready first (a post does not need
+          all three), then tick the platforms it has been published on. One tick marks it Published.
         </p>
       )}
     </div>
@@ -257,7 +263,7 @@ function PostDetailView({
         {post.note && (
           <div className="rounded-lg border bg-muted/40 p-3">
             <p className="mb-1 text-xs font-medium text-muted-foreground">Note</p>
-            <p className="whitespace-pre-wrap text-sm">{post.note}</p>
+            <p className="whitespace-pre-wrap break-words text-sm">{post.note}</p>
           </div>
         )}
       </div>
@@ -339,7 +345,7 @@ export function PostDayModal({
 }) {
   return (
     <Dialog open={Boolean(date)} onOpenChange={(open) => !open && onClose()}>
-      <DialogContent className="max-h-[85vh] overflow-y-auto sm:max-w-lg">
+      <DialogContent className="max-h-[85vh] overflow-y-auto overflow-x-hidden sm:max-w-lg [&>*]:min-w-0">
         {date ? (
           <DayContent
             key={date}

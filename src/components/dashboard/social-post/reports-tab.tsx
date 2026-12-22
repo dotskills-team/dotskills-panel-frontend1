@@ -188,7 +188,7 @@ export function ReportsTab() {
             <FinanceStatCard
               title="Ready for publish"
               value={String(totals?.ready ?? 0)}
-              caption="All 3 assets ready"
+              caption="Any 2 of 3 assets ready"
               icon={CircleCheck}
               tone="text-teal-100"
               gradient="from-teal-500 via-teal-600 to-teal-700"

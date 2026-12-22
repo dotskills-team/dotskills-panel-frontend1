@@ -286,7 +286,7 @@ import type {
 } from "@/features/users/schemas/user.schema";
 import { UsersToolbar } from "./usertoolbar";
 // TODO: replace with your real hook that returns the logged-in user
-import { useCurrentUser } from "@/hooks/auth/useCurrentUser";
+import { useCan } from "@/hooks/auth/useCan";
 import { useAdminChangePassword } from "@/features/users/hooks/se-admin-change-password";
 
 export function UsersPageClient() {
@@ -308,10 +308,8 @@ export function UsersPageClient() {
   const users = response?.data || [];
   const stats = response?.stats as UserStatsData | undefined;
 
-const { data: currentUser } = useCurrentUser();
-
-const canChangePassword =
-  currentUser?.role === "ADMIN" || currentUser?.role === "SUPER_ADMIN";
+// user:password:update = {SUPER_ADMIN, ADMIN} (the old ADMIN || SUPER_ADMIN check).
+const canChangePassword = useCan("user:password:update");
   const createUserMutation = useCreateUser();
   const updateUserMutation = useUpdateUser(selectedUser?._id || "");
   const deleteUserMutation = useDeleteUser();

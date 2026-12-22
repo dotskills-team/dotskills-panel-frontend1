@@ -105,11 +105,4 @@ export const isMarketingSalesLead = (role?: string | null): boolean =>
 export const isMarketingSalesTeam = (role?: string | null): boolean =>
   role === Role.SALES_MARKETING || role === Role.MARKETING_SALES_LEAD;
 
-/** Only admin-level roles may see project value (budget, payments, dues). */
-export const canViewProjectValue = (role?: string | null): boolean =>
-  role === Role.SUPER_ADMIN || role === Role.ADMIN;
-
-/** Roles that may change who a client is credited to. */
-export const canEditCreditedTo = (role?: string | null): boolean =>
-  role === Role.SUPER_ADMIN || role === Role.ADMIN || role === Role.MARKETING_SALES_LEAD;
 

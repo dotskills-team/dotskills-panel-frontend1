@@ -452,7 +452,6 @@ export function ProjectsPageClient() {
         project={detailsProject}
         open={detailsOpen}
         onOpenChange={setDetailsOpen}
-        role="ADMIN"
         onEdit={handleEdit}
       />
 

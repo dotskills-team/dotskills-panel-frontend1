@@ -7,11 +7,7 @@ import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { ConfirmDialog } from "@/components/shared/confirm-dialog";
-import { useAuthStore } from "@/stores/auth.store";
-import {
-  CREDENTIAL_ROLES,
-  WRITE_ROLES,
-} from "@/features/domain-hosting/constants/domain-hosting.constant";
+import { useCan } from "@/hooks/auth/useCan";
 import {
   useDeleteTarget,
   useDomainHostingList,
@@ -52,9 +48,12 @@ const recordName = (type: TargetType, record: TargetRecord) =>
     : (record as HostingRecord).provider || "Hosting";
 
 export function DomainHostingPageClient() {
-  const role = useAuthStore((state) => state.user?.role);
-  const canWrite = WRITE_ROLES.includes(role ?? "");
-  const canSeeCredentials = CREDENTIAL_ROLES.includes(role ?? "");
+  // Backend equivalents: domain-hosting:create (SA/A/M/DEV) and
+  // domain-hosting:reveal (SA/A) — same sets as the old WRITE_ROLES /
+  // CREDENTIAL_ROLES lists.
+  const canWrite = useCan("domain-hosting:create");
+  const canSeeCredentials = useCan("domain-hosting:reveal");
+  const canViewAllProjects = useCan("project:view");
 
   const [activeTab, setActiveTab] = useState<TabValue>("overview");
 
@@ -65,8 +64,8 @@ export function DomainHostingPageClient() {
   const [viewTarget, setViewTarget] = useState<{ type: TargetType; id: string } | null>(null);
 
   // Only users who can write need the project and domain lists (for the forms).
-  // Developers get only their assigned projects.
-  const projectsQuery = useProjectOptions(canWrite, role);
+  // Without project:view (e.g. developers) the dropdown reads /projects/my-projects.
+  const projectsQuery = useProjectOptions(canWrite, canViewAllProjects);
   const domainOptionsQuery = useDomainHostingList(
     "domain",
     { page: 1, limit: 200 },

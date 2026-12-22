@@ -21,7 +21,7 @@ import {
   TooltipTrigger,
 } from "@/components/ui/tooltip";
 import { useCurrentUser } from "@/hooks/auth/useCurrentUser";
-import { navigationConfig } from "@/lib/dashboard-config";
+import { getNavGroups } from "@/lib/dashboard-config";
 import type { UserRole } from "@/lib/permissions";
 import { cn } from "@/lib/utils";
 import { useLogout } from "@/hooks/auth/useLogout";
@@ -109,7 +109,9 @@ export function PremiumSidebar({
   }
 
   const userRole = (user.role as UserRole) || "STAFF";
-  const navGroups = navigationConfig[userRole] || navigationConfig.STAFF;
+  // One permission-derived menu for every role (system and custom): granting a
+  // permission on the Roles page adds the page here, revoking it removes it.
+  const navGroups = getNavGroups(userRole, user.permissions ?? []);
   const fullName =
     [user.firstName, user.lastName].filter(Boolean).join(" ") || "User";
   const initials =
@@ -138,7 +140,7 @@ export function PremiumSidebar({
               width={180}
               height={45}
               priority
-              className="h-12 w-auto select-none object-contain dark:invert"
+              className="h-12 w-auto select-none object-contain brightness-0 invert"
             />
           </div>
         </Link>
@@ -156,7 +158,7 @@ export function PremiumSidebar({
       {/* Footer: user chip + logout */}
       <SidebarFooter className="z-100 gap-2 border-t border-sidebar-border bg-sidebar px-3 py-3">
         {!isCollapsed && (
-          <div className="flex items-center gap-2.5 rounded-lg border border-sidebar-border bg-muted/50 px-2.5 py-2">
+          <div className="flex items-center gap-2.5 rounded-lg border border-sidebar-border bg-white/10 px-2.5 py-2">
             <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full gradient-brand text-[11px] font-semibold shadow-glow">
               {initials || "U"}
             </span>
@@ -164,7 +166,7 @@ export function PremiumSidebar({
               <p className="truncate text-sm font-medium text-sidebar-foreground">
                 {fullName}
               </p>
-              <p className="mt-1 truncate text-xs text-muted-foreground">
+              <p className="mt-1 truncate text-xs text-sidebar-foreground/65">
                 {user.designation || userRole}
               </p>
             </div>
@@ -179,7 +181,7 @@ export function PremiumSidebar({
                 size="icon"
                 onClick={handleLogout}
                 disabled={isLoggingOut}
-                className="h-9 w-9 text-destructive hover:bg-destructive-soft hover:text-destructive"
+                className="h-9 w-9 text-sidebar-foreground/85 hover:bg-white/15 hover:text-white"
               >
                 <LogOut className="h-4 w-4" aria-hidden="true" />
               </Button>
@@ -192,7 +194,7 @@ export function PremiumSidebar({
             size="sm"
             onClick={handleLogout}
             disabled={isLoggingOut}
-            className="w-full justify-start gap-2 text-destructive hover:bg-destructive-soft hover:text-destructive"
+            className="w-full justify-start gap-2 text-sidebar-foreground/85 hover:bg-white/15 hover:text-white"
           >
             <LogOut className="h-4 w-4" aria-hidden="true" />
             {isLoggingOut ? "Logging out..." : "Log out"}

@@ -146,11 +146,14 @@ export async function markNotificationRead(id: string): Promise<void> {
 
 /**
  * Project list for the form dropdown.
- * Developers only get their own assigned projects (the all-projects endpoint is
- * forbidden for them), so they read /projects/my-projects instead.
+ * The all-projects endpoint requires `project:view`, so callers without it
+ * (e.g. developers) read /projects/my-projects — their assigned projects —
+ * instead.
  */
-export async function getProjectOptions(role?: string): Promise<ProjectOption[]> {
-  if (role === "DEVELOPER") {
+export async function getProjectOptions(
+  canViewAllProjects: boolean,
+): Promise<ProjectOption[]> {
+  if (!canViewAllProjects) {
     const { data } = await api.get<ApiEnvelope<ProjectOption[]>>("/projects/my-projects", {
       params: { limit: 500 },
     });

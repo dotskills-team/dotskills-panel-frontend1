@@ -7,10 +7,15 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { cn } from "@/lib/utils";
-import { PLATFORM_CLASS, PLATFORM_LABEL, STATUS_CONFIG, isEditorRole } from "@/features/social-post/constants/social-post.constant";
+import {
+  MIN_READY_ASSETS,
+  PLATFORM_CLASS,
+  PLATFORM_LABEL,
+  STATUS_CONFIG,
+} from "@/features/social-post/constants/social-post.constant";
 import { useSocialPostCalendar } from "@/features/social-post/hooks/use-social-post";
 import { buildGrid, readyCount, toDayKey } from "@/features/social-post/utils/social-post.utils";
-import { useAuthStore } from "@/stores/auth.store";
+import { useCan } from "@/hooks/auth/useCan";
 import type { ISocialPost, ISpecialDay, PostStatus } from "@/types/social-post.types";
 
 import { PlatformIcon } from "./social-post-badges";
@@ -89,7 +94,8 @@ function PostMiniCard({ post }: { post: ISocialPost }) {
   const style = STATUS_STYLE[status];
   const ready = readyCount(post);
   const posted = post.platforms.length > 0;
-  const percent = Math.round((ready / 3) * 100);
+  // The bar is full once enough assets are ready to publish (any two of three).
+  const percent = Math.min(100, Math.round((ready / MIN_READY_ASSETS) * 100));
   const platformNames = post.platforms.map((p) => PLATFORM_LABEL[p] ?? p).join(", ");
   const heading = post.title || "Post plan";
 
@@ -99,7 +105,7 @@ function PostMiniCard({ post }: { post: ISocialPost }) {
         "block w-full shrink-0 rounded-lg border-l-[3px] bg-card px-2 py-1.5 text-left shadow-xs ring-1 ring-border/50 transition-shadow hover:shadow-md",
         style.border,
       )}
-      title={`${heading} — ${STATUS_CONFIG[post.status]?.label ?? ""} · ${ready}/3 assets ready · ${posted ? `posted to ${platformNames}` : "not posted yet"}`}
+      title={`${heading} — ${STATUS_CONFIG[post.status]?.label ?? ""} · ${ready}/3 assets ready (${MIN_READY_ASSETS} needed) · ${posted ? `posted to ${platformNames}` : "not posted yet"}`}
     >
       {/* Title + how many of the 3 assets are ready */}
       <span className="flex items-baseline justify-between gap-1.5">
@@ -151,8 +157,8 @@ type FormState = { post: ISocialPost | null; date: string };
 
 export function SocialPostCalendar() {
   const now = new Date();
-  const role = useAuthStore((s) => s.user?.role) as string | undefined;
-  const canEdit = isEditorRole(role);
+  // social-post:create = {SA, ADMIN, VIDEO_EDITOR, MARKETING_SALES_LEAD, MANAGER} (old EDIT_ROLES).
+  const canEdit = useCan("social-post:create");
 
   const [cursor, setCursor] = useState({ year: now.getFullYear(), month: now.getMonth() });
   const [openDate, setOpenDate] = useState<string | null>(null);

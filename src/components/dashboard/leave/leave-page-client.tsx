@@ -11,9 +11,8 @@ import {
 } from "lucide-react";
 
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { ADMIN_ROLES, APPROVER_ROLES } from "@/features/leave/constants/leave.constant";
 import { useLeaveDashboardSummary } from "@/features/leave/hooks/use-leave";
-import { useAuthStore } from "@/stores/auth.store";
+import { useCan } from "@/hooks/auth/useCan";
 import { cn } from "@/lib/utils";
 
 import { ApprovalsTab } from "./approvals-tab";
@@ -55,10 +54,14 @@ function Tab({
 }
 
 export function LeavePageClient() {
-  const role = useAuthStore((s) => s.user?.role) as string | undefined;
-  const isApprover = Boolean(role && APPROVER_ROLES.includes(role));
+  // leave:approve = {SUPER_ADMIN, ADMIN, MANAGER} (old APPROVER_ROLES);
+  // leave:create:staff = {SUPER_ADMIN, ADMIN} (old ADMIN_ROLES).
+  const isApprover = useCan("leave:approve");
   // Admins and super admins do not request leave, so they only get the management tabs.
-  const isAdmin = Boolean(role && ADMIN_ROLES.includes(role));
+  const isAdmin = useCan("leave:create:staff");
+  // leave:my:manage = request and manage your own leave (self-service grant).
+  const canMine = useCan("leave:my:manage");
+  const showMyLeave = !isAdmin && canMine;
 
   // Shares its cache entry with the dashboard widget, so this costs no extra request there.
   const summary = useLeaveDashboardSummary();
@@ -82,14 +85,14 @@ export function LeavePageClient() {
 
       {/* key forces the default tab to be recomputed once the user has loaded */}
       <Tabs
-        key={isAdmin ? "admin" : "member"}
-        defaultValue={isAdmin ? "approvals" : "my-leave"}
+        key={`${isAdmin ? "admin" : "member"}-${canMine ? "mine" : "nomine"}`}
+        defaultValue={isAdmin ? "approvals" : canMine ? "my-leave" : "calendar"}
         className="w-full gap-5"
       >
         {/* Full-width bar; scrolls sideways on small screens instead of wrapping */}
         <div className="w-full overflow-x-auto rounded-xl border bg-card p-1 shadow-sm">
           <TabsList className="flex h-auto w-full min-w-max justify-start gap-1 bg-transparent p-0 group-data-horizontal/tabs:h-auto sm:justify-stretch">
-            {!isAdmin && <Tab value="my-leave" icon={CalendarDays} label="My Leave" />}
+            {showMyLeave && <Tab value="my-leave" icon={CalendarDays} label="My Leave" />}
             <Tab value="calendar" icon={CalendarHeart} label="Team Calendar" />
             {isApprover && <Tab value="approvals" icon={ClipboardCheck} label="Approvals" count={pending} />}
             {isApprover && <Tab value="reports" icon={BarChart3} label="Reports" />}
@@ -98,7 +101,7 @@ export function LeavePageClient() {
           </TabsList>
         </div>
 
-        {!isAdmin && (
+        {showMyLeave && (
           <TabsContent value="my-leave">
             <MyLeaveTab />
           </TabsContent>

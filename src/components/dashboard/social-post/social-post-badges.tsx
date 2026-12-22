@@ -6,13 +6,17 @@ import {
   Facebook,
   Instagram,
   Linkedin,
-  MapPin,
   Music2,
   Youtube,
 } from "lucide-react";
 
 import { Badge } from "@/components/ui/badge";
-import { PLATFORM_OPTIONS, STATUS_CONFIG } from "@/features/social-post/constants/social-post.constant";
+import {
+  MIN_READY_ASSETS,
+  PLATFORM_OPTIONS,
+  STATUS_CONFIG,
+} from "@/features/social-post/constants/social-post.constant";
+import { readyCount } from "@/features/social-post/utils/social-post.utils";
 import { cn } from "@/lib/utils";
 import type { ISocialPost, PostStatus, SocialPlatform } from "@/types/social-post.types";
 
@@ -34,7 +38,7 @@ function LetterMark({ letter, className }: { letter: string; className?: string 
 }
 
 /**
- * lucide has no TikTok / Reddit / Quora / Google Business marks — the music
+ * lucide has no TikTok / Reddit / Quora / Medium marks — the music
  * note stands in for TikTok, letters for the rest.
  */
 const PLATFORM_ICON: Record<SocialPlatform, ComponentType<MarkProps>> = {
@@ -45,7 +49,7 @@ const PLATFORM_ICON: Record<SocialPlatform, ComponentType<MarkProps>> = {
   YOUTUBE: Youtube,
   REDDIT: ({ className }) => <LetterMark letter="R" className={className} />,
   QUORA: ({ className }) => <LetterMark letter="Q" className={className} />,
-  GOOGLE_BUSINESS: MapPin,
+  MEDIUM: ({ className }) => <LetterMark letter="M" className={className} />,
   X: ({ className }) => <LetterMark letter="X" className={className} />,
 };
 
@@ -91,14 +95,16 @@ export function PlatformBadges({ platforms }: { platforms: SocialPlatform[] }) {
 
 /** Small "2/3" hint for how many assets are ready. */
 export function ReadyCount({ post }: { post: ISocialPost }) {
-  const done = [post.imageReady, post.videoReady, post.contentReady].filter(Boolean).length;
+  const done = readyCount(post);
   return (
     <span
       className={cn(
         "rounded-full px-2 py-0.5 text-[11px] font-semibold",
-        done === 3 ? "bg-success-soft text-success" : "bg-muted text-muted-foreground",
+        done >= MIN_READY_ASSETS
+          ? "bg-success-soft text-success"
+          : "bg-muted text-muted-foreground",
       )}
-      title={`${done} of 3 assets ready`}
+      title={`${done} of 3 assets ready (${MIN_READY_ASSETS} needed to publish)`}
     >
       {done}/3
     </span>

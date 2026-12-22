@@ -13,8 +13,7 @@ import {
   Banknote,
 } from "lucide-react";
 import type { IClientStats } from "@/types/clients";
-import { canViewProjectValue } from "@/features/users/utils/user.utils";
-import { useUser } from "../../../context/UserContext";
+import { useCan } from "@/hooks/auth/useCan";
 
 const stats: {
   icon: typeof Users;
@@ -65,8 +64,7 @@ const stats: {
 
 export function ClientsStats() {
   const { stats: clientStats, isLoading } = useClientStats();
-  const { user } = useUser();
-  const showValue = canViewProjectValue(user?.role);
+  const showValue = useCan("project:value:view");
 
   const activePercent =
     clientStats?.total > 0

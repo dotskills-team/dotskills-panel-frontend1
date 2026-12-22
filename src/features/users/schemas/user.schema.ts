@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { Gender, PaymentMethod, Role, UserStatus } from "@/types/user.types";
+import { Gender, PaymentMethod, UserStatus } from "@/types/user.types";
 
 const genderSchema = z.enum([
   Gender.MALE,
@@ -8,17 +8,12 @@ const genderSchema = z.enum([
   Gender.PREFER_NOT_TO_SAY,
 ]);
 
-const roleSchema = z.enum([
-  Role.SUPER_ADMIN,
-  Role.ADMIN,
-  Role.MANAGER,
-  Role.DEVELOPER,
-  Role.DESIGNER,
-  Role.SALES_MARKETING,
-  Role.MARKETING_SALES_LEAD,
-  Role.VIDEO_EDITOR,
-  Role.STAFF,
-]);
+// Roles are dynamic (created on the Roles page); the server checks the role exists.
+const roleSchema = z
+  .string({ required_error: "Role is required" })
+  .trim()
+  .min(2, "Role is required")
+  .max(50, "Role must be at most 50 characters");
 
 const paymentMethodSchema = z.enum([
   PaymentMethod.CASH,

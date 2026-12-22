@@ -6,7 +6,7 @@ export type SocialPlatform =
   | "YOUTUBE"
   | "REDDIT"
   | "QUORA"
-  | "GOOGLE_BUSINESS"
+  | "MEDIUM"
   | "X";
 
 export type PostStatus = "DRAFT" | "IN_PROGRESS" | "READY_FOR_PUBLISH" | "PUBLISHED";

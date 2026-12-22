@@ -34,4 +34,3 @@ export const SINGLE_DAY_TYPES: LeaveType[] = ["half_day", "early_leave", "late_a
 export const RECORD_ONLY_TYPES: LeaveType[] = ["early_leave", "late_arrival"];
 
 export const ADMIN_ROLES = ["SUPER_ADMIN", "ADMIN"];
-export const APPROVER_ROLES = ["SUPER_ADMIN", "ADMIN", "MANAGER"];

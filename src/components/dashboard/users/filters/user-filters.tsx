@@ -10,8 +10,8 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { X, Search } from "lucide-react";
+import { useRoleChoices } from "@/features/roles/hooks";
 import {
-  USER_ROLES,
   USER_DEPARTMENTS,
   USER_DESIGNATIONS,
   USER_STATUSES,
@@ -44,6 +44,7 @@ export function UserFilters({
   onDesignationChange,
   onClear,
 }: UserFiltersProps) {
+  const roleChoices = useRoleChoices();
   const hasActiveFilters =
     filters.search ||
     filters.role ||
@@ -83,7 +84,7 @@ export function UserFilters({
           </SelectTrigger>
           <SelectContent>
             <SelectItem value="">All Roles</SelectItem>
-            {USER_ROLES.map((role) => (
+            {roleChoices.map((role) => (
               <SelectItem key={role.value} value={role.value}>
                 {role.label}
               </SelectItem>

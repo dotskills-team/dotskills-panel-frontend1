@@ -47,8 +47,7 @@ import { ClientTypeBadge } from "./client-type-badge";
 import { DocumentItem } from "./document-item";
 import { RevenueCard } from "./revenue-card";
 import { CreditedToControl } from "./credited-to-control";
-import { canViewProjectValue } from "@/features/users/utils/user.utils";
-import { useUser } from "../../../context/UserContext";
+import { useCan } from "@/hooks/auth/useCan";
 import { ScrollArea, ScrollBar } from "@/components/ui/scroll-area";
 
 interface ClientDetailsSheetProps {
@@ -428,9 +427,8 @@ export function ClientDetailsSheet({
   onEdit,
   onAddNote,
 }: ClientDetailsSheetProps) {
-  const { user } = useUser();
-  // Second layer only: the server already strips money for other roles
-  const showValue = canViewProjectValue(user?.role);
+  // Second layer only: the server already strips money without this permission
+  const showValue = useCan("project:value:view");
 
   const activity = useMemo(() => buildActivityFeed(client), [client]);
 

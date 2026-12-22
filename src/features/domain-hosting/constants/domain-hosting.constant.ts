@@ -114,11 +114,9 @@ export const CURRENCY_OPTIONS = ["BDT", "USD", "EUR", "GBP", "INR"] as const;
 
 export const DEFAULT_CURRENCY = "BDT";
 
-/** Roles that may create, edit, renew and delete. Everyone else is read-only. */
-export const WRITE_ROLES = ["SUPER_ADMIN", "ADMIN", "MANAGER", "DEVELOPER"];
-
-/** Roles that may see credential fields and reveal passwords. */
-export const CREDENTIAL_ROLES = ["SUPER_ADMIN", "ADMIN"];
+// Write access (domain-hosting:create) and credential access
+// (domain-hosting:reveal) are now permission checks — see useCan in
+// domain-hosting-page-client.
 
 export const TARGET_LABEL: Record<TargetType, string> = {
   domain: "Domain",

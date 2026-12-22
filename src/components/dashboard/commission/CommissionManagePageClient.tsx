@@ -19,6 +19,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { useCommissions } from "@/features/commission/hooks/useCommissions";
 import { PROJECT_STATUS_CONFIG } from "@/features/project/constants/project.constants";
 import { getUserFullName } from "@/features/users/utils/user.utils";
+import { useCan } from "@/hooks/auth/useCan";
 import { useCurrentUser } from "@/stores/auth.selectors";
 import type { ICommissionRow } from "@/types/commission.types";
 import type { CommissionPayState } from "@/types/project.types";
@@ -27,7 +28,6 @@ import { CommissionHistoryDialog } from "./CommissionHistoryDialog";
 import { money } from "./commission-format";
 import { PayCommissionDialog } from "./PayCommissionDialog";
 
-const ADMIN_ROLES = ["SUPER_ADMIN", "ADMIN"];
 const ALL = "all";
 // "Payable now" is not a stored state: it means earned money is waiting to be paid
 const PAYABLE = "PAYABLE";
@@ -45,7 +45,8 @@ const staffName = (row: ICommissionRow) =>
 
 export function CommissionManagePageClient() {
     const currentUser = useCurrentUser();
-    const isAdmin = ADMIN_ROLES.includes(currentUser?.role ?? "");
+    // commission:manage = {SUPER_ADMIN, ADMIN} (the old local ADMIN_ROLES).
+    const isAdmin = useCan("commission:manage");
 
     const { data, isPending, isError, refetch } = useCommissions(isAdmin);
     const rows = data?.data ?? [];

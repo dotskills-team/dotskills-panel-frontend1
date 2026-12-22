@@ -61,10 +61,10 @@ export function useRenewalLogs(type: TargetType, id?: string | null) {
   });
 }
 
-export function useProjectOptions(enabled = true, role?: string) {
+export function useProjectOptions(enabled = true, canViewAllProjects = false) {
   return useQuery({
     queryKey: domainHostingKeys.projectOptions(),
-    queryFn: () => getProjectOptions(role),
+    queryFn: () => getProjectOptions(canViewAllProjects),
     enabled,
     staleTime: 1000 * 60 * 5,
   });

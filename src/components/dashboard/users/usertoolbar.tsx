@@ -13,8 +13,8 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import { useRoleChoices } from "@/features/roles/hooks";
 import {
-  USER_ROLES,
   USER_DEPARTMENTS,
   USER_DESIGNATIONS,
   USER_STATUSES,
@@ -51,6 +51,7 @@ export function UsersToolbar({
   onDesignationChange,
   onClear,
 }: UsersToolbarProps) {
+  const roleChoices = useRoleChoices();
   const [search, setSearch] = useState(filters.searchTerm ?? "");
 
   const hasActiveFilters =
@@ -87,7 +88,7 @@ export function UsersToolbar({
           </SelectTrigger>
           <SelectContent>
             <SelectItem value="">All Roles</SelectItem>
-            {USER_ROLES.map((role) => (
+            {roleChoices.map((role) => (
               <SelectItem key={role.value} value={role.value}>
                 {role.label}
               </SelectItem>

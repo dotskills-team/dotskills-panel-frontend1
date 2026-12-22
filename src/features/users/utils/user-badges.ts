@@ -139,8 +139,22 @@ export const statusStyles: Record<string, { label: string; className: string; he
   },
 };
 
+/** CONTENT_EDITOR -> "Content Editor" (label for custom roles without a built-in style). */
+const humanizeRole = (role: string) =>
+  role
+    .toLowerCase()
+    .split("_")
+    .filter(Boolean)
+    .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
+    .join(" ");
+
 export function getRoleStyle(role: string): RoleStyle {
-  return roleStyles[role] || roleStyles.STAFF;
+  const known = roleStyles[role];
+  if (known) return known;
+
+  // Custom roles (created on the Roles page) borrow the neutral STAFF look
+  // but keep their own name instead of showing up as "Staff".
+  return { ...roleStyles.STAFF, label: humanizeRole(role) || roleStyles.STAFF.label };
 }
 
 export function getStatusStyle(status: string) {

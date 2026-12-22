@@ -2,25 +2,21 @@
 
 import type { ReactNode } from "react";
 
-import { isKpiAdmin } from "@/features/kpi/utils/kpi.utils";
-import { isMarketingSalesLead } from "@/features/users/utils/user.utils";
-import { useAuthStore } from "@/stores";
+import { useCan } from "@/hooks/auth/useCan";
 
 interface KpiAccessGuardProps {
   children: ReactNode;
 }
 
 /**
- * Client-side guard for the review pages: admins and the Marketing & Sales Lead only.
- * This only decides what is rendered. The backend enforces the same rules on every endpoint.
+ * Client-side guard for the review pages: everyone holding `kpi-report:view`
+ * (seeded to SUPER_ADMIN, ADMIN, MANAGER and MARKETING_SALES_LEAD — the old
+ * isKpiAdmin ∪ isMarketingSalesLead set).
+ * This only decides what is rendered. The backend enforces the same rules on
+ * every endpoint.
  */
 export function KpiAccessGuard({ children }: KpiAccessGuardProps) {
-  const user = useAuthStore((s) => s.user);
-
-  // Auth is still being restored
-  if (!user) return null;
-
-  const allowed = isKpiAdmin(user.role) || isMarketingSalesLead(user.role);
+  const allowed = useCan("kpi-report:view");
 
   if (!allowed) {
     return (

@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { DashboardLayout } from "@/components/dashboard";
+import { SnowFall } from "@/components/dashboard/SnowFall";
+import { IconLoadAnimator } from "@/components/dashboard/IconLoadAnimator";
 
 export const metadata: Metadata = {
   title: {
@@ -21,5 +23,11 @@ interface DashboardRootLayoutProps {
 export default function DashboardRootLayout({
   children,
 }: DashboardRootLayoutProps) {
-  return <DashboardLayout>{children}</DashboardLayout>;
+  return (
+    <DashboardLayout>
+      <IconLoadAnimator />
+      <SnowFall />
+      {children}
+    </DashboardLayout>
+  );
 }

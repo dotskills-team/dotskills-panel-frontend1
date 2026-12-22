@@ -22,11 +22,10 @@ import {
   formatCount,
   formatMonthLabel,
   getCurrentMonth,
-  isKpiAdmin,
   getMemberName,
   toPercent,
 } from "@/features/kpi/utils/kpi.utils";
-import { useAuthStore } from "@/stores";
+import { useCan } from "@/hooks/auth/useCan";
 import type { KpiReportSummaryPerson, KpiUserRef } from "@/types/kpi.types";
 import { KpiAccessGuard } from "./kpi-access-guard";
 import { KpiReportBadge, KpiStatusBadge, PercentBar } from "./kpi-badges";
@@ -35,8 +34,8 @@ import { KpiProjectBreakdownDialog } from "./kpi-project-breakdown-dialog";
 import { KpiMeter } from "../my-kpi/my-kpi-card";
 
 export default function KpiSummaryPageClient() {
-  const role = useAuthStore((s) => s.user?.role);
-  const isAdmin = isKpiAdmin(role);
+  // Old isKpiAdmin set {SUPER_ADMIN, ADMIN, MANAGER} = kpi:team:context holders.
+  const isAdmin = useCan("kpi:team:context");
 
   const [month, setMonth] = useState(getCurrentMonth);
   const [breakdownFor, setBreakdownFor] = useState<KpiUserRef | null>(null);

@@ -1,4 +1,4 @@
-import { UserRole, PageAccess } from "./permissions";
+import type { PageAccess } from "./permissions";
 
 export interface NavGroup {
   label: string;
@@ -154,41 +154,6 @@ const MY_FINANCE_GROUP: NavGroup = {
   ],
 };
 
-/** Projects the logged-in staff member is assigned to, for every non-admin role. */
-const MY_PROJECTS_ITEM: NavItem = {
-  id: "my-assigned-projects",
-  label: "My Assigned Projects",
-  href: "/dashboard/my-assigned-projects",
-  ...NAV_ICON.myAssignedProjects,
-};
-
-const ADMIN_ACCOUNTS_GROUP: NavGroup = {
-  label: "Accounts",
-  icon: "Wallet",
-  iconColor: COLOR.emerald,
-  collapsible: true,
-  items: [
-    {
-      id: "expense",
-      label: "All Expenses",
-      href: "/dashboard/expenses",
-      ...NAV_ICON.expense,
-    },
-    {
-      id: "financial",
-      label: "Financial-account",
-      href: "/dashboard/financial-account",
-      ...NAV_ICON.financial,
-    },
-    {
-      id: "commissions",
-      label: "Commissions",
-      href: "/dashboard/commissions",
-      description: "Staff commissions and payments",
-      ...NAV_ICON.myCommissions,
-    },
-  ],
-};
 
 /** Every role can check in/out and request leave; manager and admin tabs are hidden inside the pages. */
 const ATTENDANCE_LEAVE_GROUP: NavGroup = {
@@ -223,7 +188,6 @@ const SOCIAL_POST_ITEM: NavItem = {
   ...NAV_ICON.socialPosts,
 };
 
-const SOCIAL_POST_ROLES = ["SUPER_ADMIN", "ADMIN", "MANAGER", "VIDEO_EDITOR", "MARKETING_SALES_LEAD"];
 
 /**
  * Put Social Posts inside an existing "Operations" group; roles without one
@@ -249,8 +213,8 @@ const withSocialPostItem = (groups: NavGroup[]): NavGroup[] => {
   ];
 };
 
-const baseNavigationConfig: Record<UserRole, NavGroup[]> = {
-  SUPER_ADMIN: [
+/** Base structure: every page the sidebar can ever link to (before the "My" group is added). */
+const MASTER_NAV_BASE: NavGroup[] = [
     {
       label: "Overview",
       items: [
@@ -323,6 +287,13 @@ const baseNavigationConfig: Record<UserRole, NavGroup[]> = {
           ...NAV_ICON.team,
         },
         {
+          id: "roles-permissions",
+          label: "Roles & Permissions",
+          href: "/dashboard/admin/roles",
+          description: "Role access and permissions",
+          ...NAV_ICON.security,
+        },
+        {
           id: "team-salary",
           label: "Team Salary",
           href: "/dashboard/team-salary",
@@ -386,386 +357,148 @@ const baseNavigationConfig: Record<UserRole, NavGroup[]> = {
       ],
     },
     MY_FINANCE_GROUP,
-  ],
+];
 
-  ADMIN: [
+/** "My" pages: self-service, shown to a role only when it holds the matching permission. */
+const MY_GROUP: NavGroup = {
+  label: "My",
+  items: [
     {
-      label: "Overview",
-      icon: "LayoutDashboard",
-      iconColor: COLOR.indigo,
-      items: [
-        {
-          id: "dashboard",
-          label: "Dashboard",
-          href: "/dashboard",
-          ...NAV_ICON.dashboard,
-        },
-      ],
+      id: "my-assigned-projects",
+      label: "My Assigned Projects",
+      href: "/dashboard/my-assigned-projects",
+      ...NAV_ICON.myAssignedProjects,
     },
     {
-      label: "Management",
-      icon: "Users",
-      iconColor: COLOR.blue,
-      collapsible: true,
-      items: [
-        {
-          id: "team-management",
-          label: "Team",
-          href: "/dashboard/admin/users",
-          description: "Manage team members",
-          ...NAV_ICON.team,
-        },
-        {
-          id: "team-salary",
-          label: "Team Salary",
-          href: "/dashboard/team-salary",
-          description: "Manage salary of team members",
-          ...NAV_ICON.teamSalary,
-        },
-        {
-          id: "kpi",
-          label: "KPI Management",
-          href: "/dashboard/kpi",
-          description: "Monthly targets and achievement",
-          ...NAV_ICON.kpi,
-        },
-        {
-          id: "kpi-reports",
-          label: "KPI Reports",
-          href: "/dashboard/kpi-reports",
-          description: "Review monthly reports",
-          ...NAV_ICON.kpiReports,
-        },
-        {
-          id: "kpi-summary",
-          label: "Team Summary",
-          href: "/dashboard/kpi-summary",
-          description: "Team targets and achievement",
-          ...NAV_ICON.kpiSummary,
-        },
-        {
-          id: "leads",
-          label: "Leads",
-          href: "/dashboard/leads",
-          ...NAV_ICON.leads,
-        },
-        {
-          id: "clients-management",
-          label: "Clients",
-          href: "/dashboard/admin/clients",
-          ...NAV_ICON.clients,
-        },
-        {
-          id: "domain-hosting",
-          label: "Domain & Hosting",
-          href: "/dashboard/domain-hosting",
-          description: "Domain and hosting renewals",
-          ...NAV_ICON.domainHosting,
-        },
-      ],
-    },
-    ADMIN_ACCOUNTS_GROUP,
-    MY_FINANCE_GROUP,
-  ],
-
-  MANAGER: [
-    {
-      label: "Overview",
-      items: [
-        {
-          id: "dashboard",
-          label: "Dashboard",
-          href: "/dashboard",
-          ...NAV_ICON.dashboard,
-        },
-        MY_PROJECTS_ITEM,
-      ],
+      id: "my-salaries",
+      label: "My Salaries",
+      href: "/dashboard/my-salaries",
+      ...NAV_ICON.payments,
     },
     {
-      label: "Operations",
-      items: [
-        {
-          id: "leads",
-          label: "Leads",
-          href: "/dashboard/leads",
-          ...NAV_ICON.leads,
-        },
-         
-        {
-          id: "clients-management",
-          label: "Clients",
-          href: "/dashboard/clients",
-          ...NAV_ICON.clients,
-        },
-        {
-          id: "domain-hosting",
-          label: "Domain & Hosting",
-          href: "/dashboard/domain-hosting",
-          description: "Domain and hosting renewals",
-          ...NAV_ICON.domainHosting,
-        },
-        {
-          id: "manager-project-management",
-          label: "Projects",
-          href: "/dashboard/manager-projects",
-          ...NAV_ICON.managerProjectManagement,
-        },
-        {
-          id: "kpi",
-          label: "KPI Management",
-          href: "/dashboard/kpi",
-          description: "Monthly targets and achievement",
-          ...NAV_ICON.kpi,
-        },
-        {
-          id: "kpi-reports",
-          label: "KPI Reports",
-          href: "/dashboard/kpi-reports",
-          description: "Review monthly reports",
-          ...NAV_ICON.kpiReports,
-        },
-        {
-          id: "kpi-summary",
-          label: "Team Summary",
-          href: "/dashboard/kpi-summary",
-          description: "Team targets and achievement",
-          ...NAV_ICON.kpiSummary,
-        },
-        
-      ],
+      id: "my-kpi",
+      label: "My KPI",
+      href: "/dashboard/my-kpi",
+      description: "My monthly targets and report",
+      ...NAV_ICON.myKpi,
     },
-     {
-      label: "My Account",
-      items: [
-        {
-          id: "my-salaries",
-          label: "My Salaries",
-          href: "/dashboard/my-salaries",
-          ...NAV_ICON.payments,
-        },
-      ],
-    },
-    MY_FINANCE_GROUP,
-  ],
-
-  DEVELOPER: [
-    {
-      label: "Development",
-      items: [
-        {
-          id: "dashboard",
-          label: "Dashboard",
-          href: "/dashboard",
-          ...NAV_ICON.dashboard,
-        },
-        // {
-        //   id: "api-keys",
-        //   label: "API Keys",
-        //   href: "/dashboard/api-keys",
-        //   ...NAV_ICON.apiKeys,
-        // },
-         MY_PROJECTS_ITEM,
-        {
-          id: "domain-hosting",
-          label: "Domain & Hosting",
-          href: "/dashboard/domain-hosting",
-          description: "Domain and hosting renewals",
-          ...NAV_ICON.domainHosting,
-        },
-          {
-          id: "my-salaries",
-          label: "My Salaries",
-          href: "/dashboard/my-salaries",
-          ...NAV_ICON.payments,
-        },
-        // {
-        //   id: "documentation",
-        //   label: "Documentation",
-        //   href: "/dashboard/documentation",
-        //   ...NAV_ICON.documentation,
-        // },
-      ],
-    },
-    MY_FINANCE_GROUP,
-  ],
-
-  DESIGNER: [
-    {
-      label: "Design",
-      items: [
-        {
-          id: "dashboard",
-          label: "Dashboard",
-          href: "/dashboard",
-          ...NAV_ICON.dashboard,
-        },
-        MY_PROJECTS_ITEM,
-      ],
-    },
-    MY_FINANCE_GROUP,
-  ],
-
-  VIDEO_EDITOR: [
-    {
-      label: "Video",
-      items: [
-        {
-          id: "dashboard",
-          label: "Dashboard",
-          href: "/dashboard",
-          ...NAV_ICON.dashboard,
-        },
-        MY_PROJECTS_ITEM,
-      ],
-    },
-    MY_FINANCE_GROUP,
-  ],
-
-  SALES_MARKETING: [
-    {
-      label: "Sales & Marketing",
-      items: [
-         {
-          id: "dashboard",
-          label: "Dashboard",
-          href: "/dashboard",
-          ...NAV_ICON.dashboard,
-        },
-        MY_PROJECTS_ITEM,
-        {
-          id: "leads",
-          label: "Leads",
-          href: "/dashboard/leads",
-          ...NAV_ICON.leads,
-        },
-        {
-          id: "my-salaries",
-          label: "My Salaries",
-          href: "/dashboard/my-salaries",
-          ...NAV_ICON.payments,
-        },
-        {
-          id: "my-kpi",
-          label: "My KPI",
-          href: "/dashboard/my-kpi",
-          description: "My monthly targets and report",
-          ...NAV_ICON.myKpi,
-        },
-        {
-          id: "clients-management",
-          label: "Clients",
-          href: "/dashboard/clients",
-          ...NAV_ICON.clients,
-        },
-       
-      ],
-    },
-    MY_FINANCE_GROUP,
-  ],
-  MARKETING_SALES_LEAD: [
-    {
-      label: "Marketing & Sales Lead",
-      items: [
-        {
-          id: "dashboard",
-          label: "Dashboard",
-          href: "/dashboard",
-          ...NAV_ICON.dashboard,
-        },
-        MY_PROJECTS_ITEM,
-        {
-          id: "leads",
-          label: "Leads",
-          href: "/dashboard/leads",
-          ...NAV_ICON.leads,
-        },
-        {
-          id: "kpi",
-          label: "KPI Management",
-          href: "/dashboard/kpi",
-          description: "Monthly targets and achievement",
-          ...NAV_ICON.kpi,
-        },
-        {
-          id: "kpi-reports",
-          label: "KPI Reports",
-          href: "/dashboard/kpi-reports",
-          description: "Review monthly reports",
-          ...NAV_ICON.kpiReports,
-        },
-        {
-          id: "kpi-summary",
-          label: "Team Summary",
-          href: "/dashboard/kpi-summary",
-          description: "Team targets and achievement",
-          ...NAV_ICON.kpiSummary,
-        },
-        {
-          id: "my-kpi",
-          label: "My KPI",
-          href: "/dashboard/my-kpi",
-          description: "My monthly targets and report",
-          ...NAV_ICON.myKpi,
-        },
-        {
-          id: "my-salaries",
-          label: "My Salaries",
-          href: "/dashboard/my-salaries",
-          ...NAV_ICON.payments,
-        },
-        {
-          id: "clients-management",
-          label: "Clients",
-          href: "/dashboard/clients",
-          ...NAV_ICON.clients,
-        }
-      ],
-    },
-    MY_FINANCE_GROUP,
-  ],
-
-  STAFF: [
-    {
-      label: "Quick Links",
-      items: [
-        {
-          id: "dashboard",
-          label: "Dashboard",
-          href: "/dashboard",
-          ...NAV_ICON.dashboard,
-        },
-        MY_PROJECTS_ITEM,
-        {
-          id: "leads",
-          label: "Leads",
-          href: "/dashboard/leads",
-          ...NAV_ICON.leads,
-        },
-        {
-          id: "team-salary",
-          label: "Team Salary",
-          href: "/dashboard/team-salary",
-          description: "Manage salary of team members",
-          ...NAV_ICON.teamSalary,
-        },
-        {
-          id: "clients-management",
-          label: "Clients",
-          href: "/dashboard/clients",
-          ...NAV_ICON.clients,
-        },
-        
-      ],
-    },
-    MY_FINANCE_GROUP,
   ],
 };
-export const navigationConfig: Record<UserRole, NavGroup[]> = Object.fromEntries(
-  Object.entries(baseNavigationConfig).map(([role, groups]) => [
-    role,
-    // The social post calendar is managed by these five roles and lives under "Operations".
-    SOCIAL_POST_ROLES.includes(role)
-      ? withSocialPostItem([...groups, ATTENDANCE_LEAVE_GROUP])
-      : [...groups, ATTENDANCE_LEAVE_GROUP],
-  ]),
-) as Record<UserRole, NavGroup[]>;
+
+/**
+ * The one master menu. Every role gets it filtered by its permissions, so
+ * granting a permission on the Roles & Permissions page adds the page to the
+ * sidebar and revoking it removes the page — no per-role menu lists.
+ */
+const MASTER_NAV: NavGroup[] = (() => {
+  const [overview, ...rest] = withSocialPostItem([
+    ...MASTER_NAV_BASE,
+    ATTENDANCE_LEAVE_GROUP,
+  ]);
+  return [overview, MY_GROUP, ...rest];
+})();
+
+/* ------------------------------------------------------------------ */
+/* Permission-keyed navigation                                         */
+/* ------------------------------------------------------------------ */
+
+/**
+ * Nav item id → the permission that gates it (backend `permission.catalog.ts`).
+ *
+ * Items WITHOUT an entry (only the dashboard) are open to every signed-in
+ * user. The self-service pages (own projects, accounts, expenses,
+ * commissions, attendance, leave) have their own `*:my:*` permissions.
+ *
+ * The menu is fully derived from these permissions for every role, system
+ * roles included. To show a new page for a role, grant the permission here.
+ */
+export const NAV_PERMISSION: Partial<Record<PageAccess, string | string[]>> = {
+  // Accounts
+  expenseCategory: "expense-category:view",
+  expense: "expense:view:all",
+  financial: "financial-account:view:all",
+  fundTransfer: "fund-transfer:view",
+  payments: "financial-account:view:all",
+  commissions: "commission:view",
+  // Management
+  "team-management": "user:view",
+  "roles-permissions": "role:view",
+  "team-salary": "team-salary:view",
+  // The KPI management page itself is gated by kpi-report:view (not kpi:view,
+  // which sales members also hold for their own KPI).
+  kpi: "kpi-report:view",
+  "kpi-reports": "kpi-report:view",
+  "kpi-summary": "kpi:team:view",
+  "clients-management": "client:view",
+  "domain-hosting": "domain-hosting:view",
+  "project-management": "project:view",
+  "manager-project-management": "project:view",
+  // Operations
+  leads: "lead:view",
+  "social-posts": "social-post:create",
+  // Self-service pages that are still permissioned
+  "my-salaries": "team-salary:my:view",
+  "my-kpi": "kpi:my:progress",
+  // Self-service pages: they used to be open to everyone, now each one is a
+  // permission that can be switched on or off per role.
+  "my-assigned-projects": "project:my:view",
+  "my-accounts": "financial-account:my:view",
+  "my-expenses": "expense:my:manage",
+  "my-commissions": "commission:my:view",
+  // An array means "any of these" (the page serves both the person and their approvers).
+  attendance: ["attendance:my:manage", "attendance:view"],
+  leave: ["leave:my:manage", "leave:view:all", "leave:approve", "leave:create:staff"],
+};
+
+/**
+ * Projects have two pages: the full one (with budget/payments) for roles that
+ * hold `project:value:view`, and the manager one (no money) for the rest.
+ */
+const resolveItem = (item: NavItem, permissions: string[]): NavItem | null => {
+  if (item.id === "project-management") {
+    if (!permissions.includes("project:view")) return null;
+    return permissions.includes("project:value:view")
+      ? item
+      : {
+          ...item,
+          id: "manager-project-management",
+          href: "/dashboard/manager-projects",
+        };
+  }
+
+  const required = NAV_PERMISSION[item.id];
+  if (!required) return item;
+  const anyOf = Array.isArray(required) ? required : [required];
+  return anyOf.some((permission) => permissions.includes(permission)) ? item : null;
+};
+
+const filterGroupsByPermission = (
+  groups: NavGroup[],
+  permissions: string[],
+): NavGroup[] =>
+  groups
+    .map((group) => {
+      const items = group.items
+        .map((item) => resolveItem(item, permissions))
+        .filter((item): item is NavItem => item !== null);
+      return items.length > 0 ? { ...group, items } : null;
+    })
+    .filter((group): group is NavGroup => group !== null);
+
+/**
+ * Sidebar groups for a user: the master menu filtered by the permissions of
+ * their role (`user.permissions` from `GET /user/me`). Works the same for
+ * system and custom roles. The Super Admin is not on payroll and has no
+ * assigned projects or personal KPI, so the "My" group is left out for it
+ * even though the permission bypass would otherwise unlock it.
+ */
+export const getNavGroups = (
+  role: string,
+  permissions: string[],
+): NavGroup[] => {
+  const base =
+    role === "SUPER_ADMIN"
+      ? MASTER_NAV.filter((group) => group.label !== "My")
+      : MASTER_NAV;
+  return filterGroupsByPermission(base, permissions);
+};

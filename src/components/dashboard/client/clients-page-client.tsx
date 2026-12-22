@@ -36,12 +36,7 @@ import { CLIENT_STATUS_OPTIONS } from "@/features/clients/constants/client.const
 import { exportClients } from "@/features/clients/utils/export.utils";
 import { getClientFullName } from "@/features/clients/utils/client.utils";
 import { useUsers } from "@/features/users/hooks";
-import {
-  canEditCreditedTo,
-  canViewProjectValue,
-} from "@/features/users/utils/user.utils";
-import { Role } from "@/types/user.types";
-import { useUser } from "../../../context/UserContext";
+import { useCan } from "@/hooks/auth/useCan";
 import { ProjectsPagination } from "../project/ProjectPagination";
 
 const ALL_STATUS = "ALL" as const;
@@ -85,8 +80,9 @@ export function ClientsPageClient() {
   }, [meta, page]);
 
   const mutations = useClientMutations();
-  const { user: currentUser } = useUser();
-  const currentRole = currentUser?.role;
+  const canViewValue = useCan("project:value:view");
+  const canEditCredit = useCan("client:credit:update");
+  const canUpdateClient = useCan("client:update");
   const { data: usersResponse } = useUsers();
   const managers =
     usersResponse?.data?.filter((user) => user.role === "MANAGER") ?? [];
@@ -133,11 +129,11 @@ export function ClientsPageClient() {
       const { creditedTo, ...rest } = data;
       const creditChanged =
         !!creditedTo &&
-        canEditCreditedTo(currentRole) &&
+        canEditCredit &&
         creditedTo !== selectedClient.creditedTo?._id;
 
-      if (currentRole === Role.MARKETING_SALES_LEAD) {
-        // The lead can only change the credit, not the other client fields
+      if (!canUpdateClient) {
+        // Without client:update (e.g. the marketing & sales lead) only the credit can change
         if (creditChanged) {
           await mutations.updateCreditedTo.mutateAsync({
             id: selectedClient._id,
@@ -225,7 +221,7 @@ export function ClientsPageClient() {
 
   const handleExport = () => {
     try {
-      exportClients(clients, { includeMoney: canViewProjectValue(currentRole) });
+      exportClients(clients, { includeMoney: canViewValue });
       toast.success("Clients exported successfully");
     } catch (error) {
       toast.error("Failed to export clients");

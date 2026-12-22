@@ -16,9 +16,8 @@ import {
   formatMonthLabel,
   getCurrentMonth,
   getMemberName,
-  isKpiAdmin,
 } from "@/features/kpi/utils/kpi.utils";
-import { isMarketingSalesLead } from "@/features/users/utils/user.utils";
+import { useCan } from "@/hooks/auth/useCan";
 import { useAuthStore } from "@/stores";
 import type { KpiProgressMember } from "@/types/kpi.types";
 import { KpiFormDialog } from "./kpi-form-dialog";
@@ -35,10 +34,10 @@ type FormState =
 
 export default function KpiPageClient() {
   const user = useAuthStore((s) => s.user);
-  const role = user?.role;
-  const isAdmin = isKpiAdmin(role);
-  const isLead = isMarketingSalesLead(role);
-  const hasAccess = isAdmin || isLead;
+  // kpi:team:context = {SUPER_ADMIN, ADMIN, MANAGER} — the old isKpiAdmin set;
+  // kpi-report:view = those plus MARKETING_SALES_LEAD — the old page gate.
+  const isAdmin = useCan("kpi:team:context");
+  const hasAccess = useCan("kpi-report:view");
 
   const [month, setMonth] = useState(getCurrentMonth);
   const [formState, setFormState] = useState<FormState | null>(null);

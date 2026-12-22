@@ -66,6 +66,7 @@ function StatCard({
 }: StatCardProps) {
   return (
     <div
+      data-icon-host
       className={cn(
         "flex flex-col gap-2 rounded-lg p-3 text-white shadow-sm",
         gradientClassName,

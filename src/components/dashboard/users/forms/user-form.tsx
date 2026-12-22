@@ -1039,8 +1039,8 @@ import {
   withCurrentValue,
   USER_GENDER_OPTIONS,
   USER_PAYMENT_METHOD_OPTIONS,
-  USER_ROLES,
 } from "@/features/users/constants/user.constant";
+import { useRoleChoices } from "@/features/roles/hooks";
 import { uploadToCloudinary } from "@/utils/cloudinary";
 
 const MIN_PASSWORD_LENGTH = 8;
@@ -1286,6 +1286,7 @@ export function UserForm({
   canChangePassword = false,
   onChangePassword,
 }: UserFormProps) {
+  const roleChoices = useRoleChoices();
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [showPassword, setShowPassword] = useState(false);
   const [isUploadingAvatar, setIsUploadingAvatar] = useState(false);
@@ -1675,7 +1676,7 @@ export function UserForm({
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
-                    {USER_ROLES.map((role) => (
+                    {roleChoices.map((role) => (
                       <SelectItem key={role.value} value={role.value}>
                         {role.label}
                       </SelectItem>

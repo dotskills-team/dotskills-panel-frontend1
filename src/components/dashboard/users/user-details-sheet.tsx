@@ -28,6 +28,8 @@ import { UserAvatar } from "./user-avatar";
 import { RoleBadge } from "./role-badge";
 import { StatusBadge } from "./status-badge";
 import { getRoleStyle } from "@/features/users/utils/user-badges";
+import { useRoles } from "@/features/roles/hooks";
+import { useCan } from "@/hooks/auth/useCan";
 
 interface UserDetailsSheetProps {
   user?: User;
@@ -112,7 +114,15 @@ export function UserDetailsSheet({
   onDelete,
   onStatusChange,
 }: UserDetailsSheetProps) {
+  // Access comes from the user's ROLE (the per-user permissions field is deprecated).
+  // The role list needs role:view, so without it only the role badge is shown.
+  const canViewRoles = useCan("role:view");
+  const { data: rolesResponse } = useRoles({ enabled: canViewRoles });
+
   if (!user) return null;
+
+  const rolePermissions =
+    rolesResponse?.data?.find((role) => role.name === user.role)?.permissions ?? [];
 
   const style = getRoleStyle(user.role);
   const manager = reportingManagerName(user.reportingManager);
@@ -432,9 +442,9 @@ export function UserDetailsSheet({
               <StatusBadge status={user.status} />
             </div>
 
-            {user.permissions?.length ? (
+            {rolePermissions.length ? (
               <div className="flex flex-wrap gap-1.5">
-                {user.permissions.map((permission) => (
+                {rolePermissions.map((permission) => (
                   <span
                     key={permission}
                     className="inline-flex items-center gap-1 rounded-md border border-[var(--border)] bg-[var(--muted)] px-2 py-1 font-[family-name:var(--font-mono)] text-[11px] text-[var(--muted-fg)]"
@@ -446,7 +456,7 @@ export function UserDetailsSheet({
               </div>
             ) : (
               <p className="text-sm text-[var(--muted-fg)]">
-                Using default permissions for {getRoleStyle(user.role).label}.
+                Permissions are set by the {getRoleStyle(user.role).label} role.
               </p>
             )}
           </section>

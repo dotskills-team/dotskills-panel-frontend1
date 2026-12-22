@@ -68,7 +68,7 @@
 }
 
 :root {
-  --background: oklch(0.975 0.006 272);
+  --background: oklch(0.968 0.008 262);
   --foreground: oklch(0.21 0.03 272);
   --card: oklch(1 0 0);
   --card-foreground: oklch(0.21 0.03 272);
@@ -76,18 +76,18 @@
   --popover-foreground: oklch(0.21 0.03 272);
 
   /* Deep indigo brand */
-  --primary: oklch(0.5 0.22 275);
+  --primary: oklch(0.52 0.23 275);
   --primary-foreground: oklch(0.985 0 0);
   --secondary: oklch(0.955 0.012 272);
   --secondary-foreground: oklch(0.3 0.05 272);
   --muted: oklch(0.96 0.008 272);
   --muted-foreground: oklch(0.5 0.03 272);
-  --accent: oklch(0.95 0.025 275);
+  --accent: oklch(0.94 0.04 275);
   --accent-foreground: oklch(0.35 0.15 275);
   --destructive: oklch(0.58 0.23 25);
-  --destructive-soft: oklch(0.95 0.035 25);
-  --border: oklch(0.91 0.012 272);
-  --input: oklch(0.9 0.012 272);
+  --destructive-soft: oklch(0.94 0.045 25);
+  --border: oklch(0.915 0.01 265);
+  --input: oklch(0.9 0.012 265);
   --ring: oklch(0.55 0.2 275);
 
   /* Gold accent (logo) */
@@ -98,11 +98,11 @@
 
   /* Status */
   --success: oklch(0.5 0.14 155);
-  --success-soft: oklch(0.95 0.045 155);
+  --success-soft: oklch(0.94 0.06 155);
   --warning: oklch(0.55 0.14 70);
-  --warning-soft: oklch(0.96 0.055 85);
+  --warning-soft: oklch(0.955 0.07 85);
   --info: oklch(0.52 0.15 235);
-  --info-soft: oklch(0.95 0.03 235);
+  --info-soft: oklch(0.94 0.045 235);
 
   --chart-1: oklch(0.55 0.22 275);
   --chart-2: oklch(0.78 0.15 85);
@@ -112,17 +112,17 @@
 
   --radius: 0.75rem;
 
-  --sidebar: oklch(1 0 0);
-  --sidebar-foreground: oklch(0.3 0.04 272);
-  --sidebar-primary: oklch(0.5 0.22 275);
+  --sidebar: color-mix(in oklch, var(--primary) 80%, black);
+  --sidebar-foreground: oklch(0.98 0.01 275);
+  --sidebar-primary: var(--gold);
   --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.95 0.025 275);
-  --sidebar-accent-foreground: oklch(0.35 0.15 275);
-  --sidebar-border: oklch(0.91 0.012 272);
+  --sidebar-accent: color-mix(in oklch, white 14%, color-mix(in oklch, var(--primary) 80%, black));
+  --sidebar-accent-foreground: oklch(0.99 0 0);
+  --sidebar-border: color-mix(in oklch, white 14%, color-mix(in oklch, var(--primary) 80%, black));
   --sidebar-ring: oklch(0.55 0.2 275);
 
   /* Elevation */
-  --elev-card: 0 1px 2px oklch(0.25 0.05 272 / 6%), 0 1px 3px oklch(0.25 0.05 272 / 5%);
+  --elev-card: 0 1px 2px oklch(0.25 0.05 272 / 6%), 0 4px 14px -6px oklch(0.3 0.1 272 / 10%);
   --elev-pop: 0 10px 30px -8px oklch(0.25 0.08 272 / 18%), 0 4px 10px -4px oklch(0.25 0.05 272 / 8%);
   --elev-glow: 0 8px 24px -8px oklch(0.5 0.22 275 / 45%);
 
@@ -190,27 +190,21 @@
   --ring: oklch(0.6 0.14 160);
   --accent: oklch(0.95 0.03 160);
   --accent-foreground: oklch(0.35 0.1 160);
-  --sidebar-primary: oklch(0.55 0.15 160);
-  --sidebar-accent: oklch(0.95 0.03 160);
-  --sidebar-accent-foreground: oklch(0.35 0.1 160);
+  --sidebar-accent: color-mix(in oklch, white 14%, color-mix(in oklch, var(--primary) 80%, black));
 }
 [data-accent="rose"] {
   --primary: oklch(0.57 0.22 10);
   --ring: oklch(0.6 0.2 10);
   --accent: oklch(0.95 0.03 10);
   --accent-foreground: oklch(0.4 0.17 10);
-  --sidebar-primary: oklch(0.57 0.22 10);
-  --sidebar-accent: oklch(0.95 0.03 10);
-  --sidebar-accent-foreground: oklch(0.4 0.17 10);
+  --sidebar-accent: color-mix(in oklch, white 14%, color-mix(in oklch, var(--primary) 80%, black));
 }
 [data-accent="sky"] {
   --primary: oklch(0.55 0.15 235);
   --ring: oklch(0.6 0.14 235);
   --accent: oklch(0.95 0.03 235);
   --accent-foreground: oklch(0.38 0.11 235);
-  --sidebar-primary: oklch(0.55 0.15 235);
-  --sidebar-accent: oklch(0.95 0.03 235);
-  --sidebar-accent-foreground: oklch(0.38 0.11 235);
+  --sidebar-accent: color-mix(in oklch, white 14%, color-mix(in oklch, var(--primary) 80%, black));
 }
 .dark[data-accent="emerald"] {
   --primary: oklch(0.72 0.16 160);
@@ -287,6 +281,22 @@
       color-mix(in oklch, var(--primary) 14%, transparent),
       color-mix(in oklch, var(--gold) 12%, transparent)
     );
+  }
+
+  /* Full-colour hero banner: brand gradient with a gold glow in the corner. */
+  .gradient-brand-hero {
+    background-image:
+      radial-gradient(
+        circle at 100% 0%,
+        color-mix(in oklch, var(--gold) 45%, transparent),
+        transparent 50%
+      ),
+      linear-gradient(
+        125deg,
+        var(--primary),
+        color-mix(in oklch, var(--primary) 65%, oklch(0.5 0.22 305))
+      );
+    color: var(--primary-foreground);
   }
 
   .text-gradient-brand {
@@ -387,3 +397,111 @@
   margin-top: 0;
   margin-bottom: 0;
 }
+
+/* ---------- Sidebar icon hover animations (one per icon meaning) ---------- */
+.nav-ico :where(path, circle, rect, polyline, line) {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.group\/nav:hover .nav-ico { animation-duration: 0.8s; animation-timing-function: ease-in-out; animation-fill-mode: both; }
+
+/* Globe, Settings: a single full turn */
+.group\/nav:hover .nav-ico-spin { animation-name: nav-spin; animation-duration: 0.9s; }
+.group\/nav:hover .nav-ico-gear { animation-name: nav-spin; animation-duration: 1s; }
+@keyframes nav-spin { to { transform: rotate(360deg); } }
+
+/* Shield: shield pops, tick draws itself */
+.group\/nav:hover .nav-ico-shield { animation-name: nav-pop; animation-duration: 0.5s; }
+.nav-ico-shield path:nth-child(2) { stroke-dasharray: 8; stroke-dashoffset: 0; }
+.group\/nav:hover .nav-ico-shield path:nth-child(2) { animation: nav-draw 0.7s ease-out 0.15s both; }
+@keyframes nav-draw { from { stroke-dashoffset: 8; } to { stroke-dashoffset: 0; } }
+@keyframes nav-pop { 0%,100% { transform: scale(1); } 45% { transform: scale(1.18); } }
+
+/* Clock: the hands sweep a full circle */
+.nav-ico-clock path { transform-origin: 12px 12px; transform-box: view-box; }
+.group\/nav:hover .nav-ico-clock path { animation: nav-spin 1s ease-in-out both; }
+
+/* Gauge: needle swings */
+.nav-ico-gauge path:nth-child(1) { transform-origin: 12px 14px; transform-box: view-box; }
+.group\/nav:hover .nav-ico-gauge path:nth-child(1) { animation: nav-needle 0.9s ease-in-out both; }
+@keyframes nav-needle { 0% { transform: rotate(0); } 35% { transform: rotate(-80deg); } 70% { transform: rotate(30deg); } 100% { transform: rotate(0); } }
+
+/* Bar chart: bars grow from the baseline */
+.nav-ico-bars path:nth-child(n+2) { transform-origin: bottom; }
+.group\/nav:hover .nav-ico-bars path:nth-child(n+2) { animation: nav-grow 0.6s ease-out both; }
+.group\/nav:hover .nav-ico-bars path:nth-child(3) { animation-delay: 0.1s; }
+.group\/nav:hover .nav-ico-bars path:nth-child(4) { animation-delay: 0.2s; }
+@keyframes nav-grow { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+
+/* Dashboard tiles: pop one by one */
+.group\/nav:hover .nav-ico-tiles rect { animation: nav-pop-in 0.5s ease-out both; }
+.group\/nav:hover .nav-ico-tiles rect:nth-child(2) { animation-delay: 0.08s; }
+.group\/nav:hover .nav-ico-tiles rect:nth-child(3) { animation-delay: 0.16s; }
+.group\/nav:hover .nav-ico-tiles rect:nth-child(4) { animation-delay: 0.24s; }
+@keyframes nav-pop-in { 0% { transform: scale(0.3); opacity: 0.3; } 70% { transform: scale(1.15); } 100% { transform: scale(1); opacity: 1; } }
+
+/* Target: rings ripple inward */
+.group\/nav:hover .nav-ico-target circle { animation: nav-ripple 0.7s ease-out both; }
+.group\/nav:hover .nav-ico-target circle:nth-child(2) { animation-delay: 0.1s; }
+.group\/nav:hover .nav-ico-target circle:nth-child(3) { animation-delay: 0.2s; }
+@keyframes nav-ripple { 0% { transform: scale(0.4); opacity: 0.2; } 100% { transform: scale(1); opacity: 1; } }
+
+/* Whole-icon motions */
+.group\/nav:hover .nav-ico-shake { animation-name: nav-shake; }          /* megaphone, clipboard, package */
+.group\/nav:hover .nav-ico-hop { animation-name: nav-hop; }              /* wallet, briefcase, folder */
+.group\/nav:hover .nav-ico-slide { animation-name: nav-slide; }          /* arrows, card, cart */
+.group\/nav:hover .nav-ico-swing { animation-name: nav-swing; transform-origin: top center; } /* tags, key */
+.group\/nav:hover .nav-ico-flip { animation-name: nav-flip; }            /* banknote, calendar */
+.group\/nav:hover .nav-ico-rise { animation-name: nav-rise; }            /* building, landmark, receipt */
+.group\/nav:hover .nav-ico-write { animation-name: nav-write; }          /* pen */
+.group\/nav:hover .nav-ico-open { animation-name: nav-open; }            /* book */
+.group\/nav:hover .nav-ico-people { animation-name: nav-people; }        /* users */
+@keyframes nav-shake { 0%,100% { transform: rotate(0); } 20% { transform: rotate(-16deg); } 40% { transform: rotate(14deg); } 60% { transform: rotate(-9deg); } 80% { transform: rotate(5deg); } }
+@keyframes nav-hop { 0%,100% { transform: translateY(0); } 30% { transform: translateY(-3px); } 55% { transform: translateY(0); } 75% { transform: translateY(-1.5px); } }
+@keyframes nav-slide { 0% { transform: translateX(0); } 30% { transform: translateX(3px); } 65% { transform: translateX(-3px); } 100% { transform: translateX(0); } }
+@keyframes nav-swing { 0%,100% { transform: rotate(0); } 25% { transform: rotate(18deg); } 55% { transform: rotate(-12deg); } 80% { transform: rotate(6deg); } }
+@keyframes nav-flip { 0% { transform: perspective(60px) rotateY(0); } 100% { transform: perspective(60px) rotateY(360deg); } }
+@keyframes nav-rise { 0% { transform: translateY(3px); opacity: 0.4; } 100% { transform: translateY(0); opacity: 1; } }
+@keyframes nav-write { 0%,100% { transform: translate(0,0) rotate(0); } 25% { transform: translate(-1.5px,1.5px) rotate(-8deg); } 50% { transform: translate(1px,0) rotate(6deg); } 75% { transform: translate(-1px,1px) rotate(-4deg); } }
+@keyframes nav-open { 0%,100% { transform: scaleX(1); } 50% { transform: scaleX(1.2); } }
+@keyframes nav-people { 0% { transform: scale(0.7); } 60% { transform: scale(1.18); } 100% { transform: scale(1); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .group\/nav:hover .nav-ico, .group\/nav:hover .nav-ico * { animation: none !important; }
+}
+
+/* ---------- Global icon animations (cards, buttons, rows): hover + first load ----------
+   Generated from lucide class names. .icon-load is added briefly by IconLoadAnimator. */
+:is(.lucide-shield-check,.lucide-shield,.lucide-shield-user,.lucide-clock,.lucide-timer,.lucide-history,.lucide-hourglass,.lucide-gauge,.lucide-chart-column,.lucide-bar-chart-3,.lucide-chart-no-axes-column,.lucide-bar-chart,.lucide-chart-column-big,.lucide-layout-dashboard,.lucide-layout-grid,.lucide-target,.lucide-crosshair,.lucide-circle-check,.lucide-circle-check-big,.lucide-check-circle,.lucide-check-circle-2,.lucide-badge-check):not(.nav-ico) :where(path,circle,rect,polyline,line){transform-box:fill-box;transform-origin:center;}
+:is([data-slot="card"],[data-icon-host],a,button,label,tr,li):hover :is(.lucide-globe,.lucide-earth,.lucide-refresh-cw,.lucide-rotate-cw):not(.nav-ico), :is(.lucide-globe,.lucide-earth,.lucide-refresh-cw,.lucide-rotate-cw).icon-load:not(.nav-ico){animation:nav-spin .9s ease-in-out both;}
+:is([data-slot="card"],[data-icon-host],a,button,label,tr,li):hover :is(.lucide-settings,.lucide-cog,.lucide-sliders-horizontal):not(.nav-ico), :is(.lucide-settings,.lucide-cog,.lucide-sliders-horizontal).icon-load:not(.nav-ico){animation:nav-spin 1s ease-in-out both;}
+:is([data-slot="card"],[data-icon-host],a,button,label,tr,li):hover :is(.lucide-shield-check,.lucide-shield,.lucide-shield-user):not(.nav-ico), :is(.lucide-shield-check,.lucide-shield,.lucide-shield-user).icon-load:not(.nav-ico){animation:nav-pop .5s ease-in-out both;}
+:is([data-slot="card"],[data-icon-host],a,button,label,tr,li):hover :is(.lucide-circle-check,.lucide-circle-check-big,.lucide-check-circle,.lucide-check-circle-2,.lucide-badge-check):not(.nav-ico), :is(.lucide-circle-check,.lucide-circle-check-big,.lucide-check-circle,.lucide-check-circle-2,.lucide-badge-check).icon-load:not(.nav-ico){animation:nav-pop .5s ease-in-out both;}
+:is([data-slot="card"],[data-icon-host],a,button,label,tr,li):hover :is(.lucide-megaphone,.lucide-clipboard-list,.lucide-clipboard,.lucide-package,.lucide-bell,.lucide-mail,.lucide-phone,.lucide-message-square,.lucide-triangle-alert,.lucide-alert-triangle,.lucide-circle-alert,.lucide-alert-circle):not(.nav-ico), :is(.lucide-megaphone,.lucide-clipboard-list,.lucide-clipboard,.lucide-package,.lucide-bell,.lucide-mail,.lucide-phone,.lucide-message-square,.lucide-triangle-alert,.lucide-alert-triangle,.lucide-circle-alert,.lucide-alert-circle).icon-load:not(.nav-ico){animation:nav-shake .8s ease-in-out both;}
+:is([data-slot="card"],[data-icon-host],a,button,label,tr,li):hover :is(.lucide-wallet,.lucide-briefcase,.lucide-folder,.lucide-folder-kanban,.lucide-trophy,.lucide-lock,.lucide-piggy-bank,.lucide-gift,.lucide-star,.lucide-heart):not(.nav-ico), :is(.lucide-wallet,.lucide-briefcase,.lucide-folder,.lucide-folder-kanban,.lucide-trophy,.lucide-lock,.lucide-piggy-bank,.lucide-gift,.lucide-star,.lucide-heart).icon-load:not(.nav-ico){animation:nav-hop .8s ease-in-out both;}
+:is([data-slot="card"],[data-icon-host],a,button,label,tr,li):hover :is(.lucide-arrow-left-right,.lucide-credit-card,.lucide-shopping-cart,.lucide-truck,.lucide-send,.lucide-arrow-right-left):not(.nav-ico), :is(.lucide-arrow-left-right,.lucide-credit-card,.lucide-shopping-cart,.lucide-truck,.lucide-send,.lucide-arrow-right-left).icon-load:not(.nav-ico){animation:nav-slide .8s ease-in-out both;}
+:is([data-slot="card"],[data-icon-host],a,button,label,tr,li):hover :is(.lucide-tags,.lucide-tag,.lucide-key-round,.lucide-key):not(.nav-ico), :is(.lucide-tags,.lucide-tag,.lucide-key-round,.lucide-key).icon-load:not(.nav-ico){animation:nav-swing .8s ease-in-out both;transform-origin:top center;}
+:is([data-slot="card"],[data-icon-host],a,button,label,tr,li):hover :is(.lucide-banknote,.lucide-calendar-days,.lucide-calendar,.lucide-dollar-sign,.lucide-coins,.lucide-circle-dollar-sign,.lucide-hand-coins,.lucide-badge-dollar-sign):not(.nav-ico), :is(.lucide-banknote,.lucide-calendar-days,.lucide-calendar,.lucide-dollar-sign,.lucide-coins,.lucide-circle-dollar-sign,.lucide-hand-coins,.lucide-badge-dollar-sign).icon-load:not(.nav-ico){animation:nav-flip .8s ease-in-out both;}
+:is([data-slot="card"],[data-icon-host],a,button,label,tr,li):hover :is(.lucide-building-2,.lucide-building,.lucide-landmark,.lucide-receipt,.lucide-file-text,.lucide-trending-up,.lucide-trending-down,.lucide-arrow-up-right,.lucide-arrow-down-right,.lucide-activity,.lucide-percent,.lucide-file,.lucide-files):not(.nav-ico), :is(.lucide-building-2,.lucide-building,.lucide-landmark,.lucide-receipt,.lucide-file-text,.lucide-trending-up,.lucide-trending-down,.lucide-arrow-up-right,.lucide-arrow-down-right,.lucide-activity,.lucide-percent,.lucide-file,.lucide-files).icon-load:not(.nav-ico){animation:nav-rise .6s ease-out both;}
+:is([data-slot="card"],[data-icon-host],a,button,label,tr,li):hover :is(.lucide-square-pen,.lucide-pen-square,.lucide-pencil,.lucide-pen,.lucide-edit,.lucide-file-pen,.lucide-notebook-pen):not(.nav-ico), :is(.lucide-square-pen,.lucide-pen-square,.lucide-pencil,.lucide-pen,.lucide-edit,.lucide-file-pen,.lucide-notebook-pen).icon-load:not(.nav-ico){animation:nav-write .8s ease-in-out both;}
+:is([data-slot="card"],[data-icon-host],a,button,label,tr,li):hover :is(.lucide-book-open,.lucide-book,.lucide-notebook):not(.nav-ico), :is(.lucide-book-open,.lucide-book,.lucide-notebook).icon-load:not(.nav-ico){animation:nav-open .8s ease-in-out both;}
+:is([data-slot="card"],[data-icon-host],a,button,label,tr,li):hover :is(.lucide-users,.lucide-user,.lucide-user-round,.lucide-users-round,.lucide-user-check,.lucide-user-plus,.lucide-contact,.lucide-circle-user,.lucide-circle-user-round):not(.nav-ico), :is(.lucide-users,.lucide-user,.lucide-user-round,.lucide-users-round,.lucide-user-check,.lucide-user-plus,.lucide-contact,.lucide-circle-user,.lucide-circle-user-round).icon-load:not(.nav-ico){animation:nav-people .6s ease-out both;}
+:is([data-slot="card"],[data-icon-host],a,button,label,tr,li):hover :is(.lucide-zap,.lucide-sparkles,.lucide-rocket,.lucide-flame,.lucide-lightbulb):not(.nav-ico), :is(.lucide-zap,.lucide-sparkles,.lucide-rocket,.lucide-flame,.lucide-lightbulb).icon-load:not(.nav-ico){animation:nav-pop .6s ease-in-out both;}
+:is(.lucide-shield-check,.lucide-circle-check,.lucide-circle-check-big,.lucide-check-circle,.lucide-check-circle-2,.lucide-badge-check):not(.nav-ico) path:last-of-type{stroke-dasharray:12;}
+:is([data-slot="card"],[data-icon-host],a,button,label,tr,li):hover :is(.lucide-shield-check,.lucide-circle-check,.lucide-circle-check-big,.lucide-check-circle,.lucide-check-circle-2,.lucide-badge-check):not(.nav-ico) path:last-of-type, :is(.lucide-shield-check,.lucide-circle-check,.lucide-circle-check-big,.lucide-check-circle,.lucide-check-circle-2,.lucide-badge-check).icon-load:not(.nav-ico) path:last-of-type{animation:nav-draw .7s ease-out .15s both;}
+:is(.lucide-clock,.lucide-timer,.lucide-history,.lucide-hourglass):not(.nav-ico) :is(path,polyline){transform-box:view-box;transform-origin:12px 12px;}
+:is([data-slot="card"],[data-icon-host],a,button,label,tr,li):hover :is(.lucide-clock,.lucide-timer,.lucide-history,.lucide-hourglass):not(.nav-ico) :is(path,polyline), :is(.lucide-clock,.lucide-timer,.lucide-history,.lucide-hourglass).icon-load:not(.nav-ico) :is(path,polyline){animation:nav-spin 1s ease-in-out both;}
+:is(.lucide-gauge):not(.nav-ico) path:first-child{transform-box:view-box;transform-origin:12px 14px;}
+:is([data-slot="card"],[data-icon-host],a,button,label,tr,li):hover :is(.lucide-gauge):not(.nav-ico) path:first-child, :is(.lucide-gauge).icon-load:not(.nav-ico) path:first-child{animation:nav-needle .9s ease-in-out both;}
+:is(.lucide-chart-column,.lucide-bar-chart-3,.lucide-chart-no-axes-column,.lucide-bar-chart,.lucide-chart-column-big):not(.nav-ico) path{transform-box:fill-box;transform-origin:bottom;}
+:is([data-slot="card"],[data-icon-host],a,button,label,tr,li):hover :is(.lucide-chart-column,.lucide-bar-chart-3,.lucide-chart-no-axes-column,.lucide-bar-chart,.lucide-chart-column-big):not(.nav-ico) path, :is(.lucide-chart-column,.lucide-bar-chart-3,.lucide-chart-no-axes-column,.lucide-bar-chart,.lucide-chart-column-big).icon-load:not(.nav-ico) path{animation:nav-grow .6s ease-out both;}
+:is([data-slot="card"],[data-icon-host],a,button,label,tr,li):hover :is(.lucide-chart-column,.lucide-bar-chart-3,.lucide-chart-no-axes-column,.lucide-bar-chart,.lucide-chart-column-big):not(.nav-ico) path:nth-child(3), :is(.lucide-chart-column,.lucide-bar-chart-3,.lucide-chart-no-axes-column,.lucide-bar-chart,.lucide-chart-column-big).icon-load:not(.nav-ico) path:nth-child(3){animation-delay:.1s;}
+:is([data-slot="card"],[data-icon-host],a,button,label,tr,li):hover :is(.lucide-chart-column,.lucide-bar-chart-3,.lucide-chart-no-axes-column,.lucide-bar-chart,.lucide-chart-column-big):not(.nav-ico) path:nth-child(4), :is(.lucide-chart-column,.lucide-bar-chart-3,.lucide-chart-no-axes-column,.lucide-bar-chart,.lucide-chart-column-big).icon-load:not(.nav-ico) path:nth-child(4){animation-delay:.2s;}
+:is([data-slot="card"],[data-icon-host],a,button,label,tr,li):hover :is(.lucide-layout-dashboard,.lucide-layout-grid):not(.nav-ico) rect, :is(.lucide-layout-dashboard,.lucide-layout-grid).icon-load:not(.nav-ico) rect{animation:nav-pop-in .5s ease-out both;}
+:is([data-slot="card"],[data-icon-host],a,button,label,tr,li):hover :is(.lucide-layout-dashboard,.lucide-layout-grid):not(.nav-ico) rect:nth-child(2), :is(.lucide-layout-dashboard,.lucide-layout-grid).icon-load:not(.nav-ico) rect:nth-child(2){animation-delay:0.08s;}
+:is([data-slot="card"],[data-icon-host],a,button,label,tr,li):hover :is(.lucide-layout-dashboard,.lucide-layout-grid):not(.nav-ico) rect:nth-child(3), :is(.lucide-layout-dashboard,.lucide-layout-grid).icon-load:not(.nav-ico) rect:nth-child(3){animation-delay:0.16s;}
+:is([data-slot="card"],[data-icon-host],a,button,label,tr,li):hover :is(.lucide-layout-dashboard,.lucide-layout-grid):not(.nav-ico) rect:nth-child(4), :is(.lucide-layout-dashboard,.lucide-layout-grid).icon-load:not(.nav-ico) rect:nth-child(4){animation-delay:0.24s;}
+:is([data-slot="card"],[data-icon-host],a,button,label,tr,li):hover :is(.lucide-target,.lucide-crosshair):not(.nav-ico) circle, :is(.lucide-target,.lucide-crosshair).icon-load:not(.nav-ico) circle{animation:nav-ripple .7s ease-out both;}
+:is([data-slot="card"],[data-icon-host],a,button,label,tr,li):hover :is(.lucide-target,.lucide-crosshair):not(.nav-ico) circle:nth-child(2), :is(.lucide-target,.lucide-crosshair).icon-load:not(.nav-ico) circle:nth-child(2){animation-delay:0.1s;}
+:is([data-slot="card"],[data-icon-host],a,button,label,tr,li):hover :is(.lucide-target,.lucide-crosshair):not(.nav-ico) circle:nth-child(3), :is(.lucide-target,.lucide-crosshair).icon-load:not(.nav-ico) circle:nth-child(3){animation-delay:0.2s;}
+@media (prefers-reduced-motion: reduce){ .lucide:not(.nav-ico), .lucide:not(.nav-ico) *{animation:none !important;} }

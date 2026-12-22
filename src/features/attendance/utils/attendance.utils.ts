@@ -4,8 +4,6 @@ import type { AttendanceUserRef, IAttendance } from "@/types/attendance.types";
 const DHAKA_OFFSET_MS = 6 * 60 * 60 * 1000;
 const TIMEZONE = "Asia/Dhaka";
 
-export const ATTENDANCE_MANAGER_ROLES = ["SUPER_ADMIN", "ADMIN", "MANAGER"];
-
 /** "Xh Ym" */
 export function formatDuration(minutes: number | null | undefined): string {
   const total = Math.max(0, Math.floor(minutes ?? 0));

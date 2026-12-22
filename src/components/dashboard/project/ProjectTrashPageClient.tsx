@@ -15,17 +15,16 @@ import { useDeletedProjects, useProjectFilters, useProjectMutations } from "@/fe
 import { ProjectsTrashBulkActionsBar } from "./ProjectTrashBulkActionbar";
 import { ProjectsTrashTable } from "./ProjectTrashTable";
 import { ProjectsPagination } from "./ProjectPagination";
-import { useUser } from "@/context/UserContext";
+import { useCan } from "@/hooks/auth/useCan";
 import { getErrorMessage } from "@/utils/getErrorMessage";
 
 export function ProjectsTrashPageClient() {
   const { filters, queryFilters, setSearchTerm, setPage, setLimit, activeFilterCount } =
     useProjectFilters();
 
-  const { user } = useUser();
-  // Must match the backend (project.service.ts → permanentlyDeleteProject)
-  const canPermanentDelete =
-    user?.role === "SUPER_ADMIN" || user?.role === "ADMIN";
+  // Must match the backend (project.service.ts → permanentlyDeleteProject):
+  // project:delete:permanent = {SUPER_ADMIN, ADMIN}.
+  const canPermanentDelete = useCan("project:delete:permanent");
 
   const { data, isLoading, isError, error, refetch } = useDeletedProjects(queryFilters);
   const { restoreProject, permanentDeleteProject } = useProjectMutations();

@@ -28,8 +28,7 @@ import type { IClient } from "@/types/clients";
 import type { CreateClientValues } from "@/features/clients/schemas/client.schema";
 import { Loader2 } from "lucide-react";
 import { useCreditCandidates } from "@/features/clients/hooks/useCreditCandidates";
-import { canEditCreditedTo } from "@/features/users/utils/user.utils";
-import { useUser } from "../../../context/UserContext";
+import { useCan } from "@/hooks/auth/useCan";
 
 interface ClientFormDialogProps {
   open: boolean;
@@ -124,10 +123,10 @@ export function ClientFormDialog({
 
   const watchedClientType = watch("clientType");
 
-  // "Credited to" is editable only for admins and the marketing & sales lead,
+  // "Credited to" is editable only with client:credit:update,
   // and only for an existing client (new clients are credited to their creator)
-  const { user } = useUser();
-  const showCreditedTo = !!client && canEditCreditedTo(user?.role);
+  const canEditCredit = useCan("client:credit:update");
+  const showCreditedTo = !!client && canEditCredit;
   const { data: creditCandidates = [] } = useCreditCandidates(showCreditedTo);
   const watchedCreditedTo = watch("creditedTo");
 

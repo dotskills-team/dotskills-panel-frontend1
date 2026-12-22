@@ -114,6 +114,16 @@ const formatValue = (value: number, format: DashboardKpi["format"]) => {
 const compact = (value: number) =>
   new Intl.NumberFormat("en-US", { notation: "compact", maximumFractionDigits: 1 }).format(value);
 
+/** Small brand bar before a card title (same accent as the page headers). */
+function CardAccent() {
+  return (
+    <span
+      aria-hidden="true"
+      className="h-5 w-1 shrink-0 rounded-full bg-linear-to-b from-primary to-gold-deep"
+    />
+  );
+}
+
 /* -------------------------------------------------------------------------- */
 /*                                    KPIs                                    */
 /* -------------------------------------------------------------------------- */
@@ -170,7 +180,10 @@ export function TrendCard({ trend, className }: { trend: DashboardTrend; classNa
   return (
     <Card className={cn("gap-4", className)}>
       <CardHeader>
-        <CardTitle className="text-base">{trend.title}</CardTitle>
+        <CardTitle className="flex items-center gap-2 text-base">
+          <CardAccent />
+          {trend.title}
+        </CardTitle>
       </CardHeader>
       <CardContent>
         {!hasData ? (
@@ -222,7 +235,10 @@ export function BreakdownCard({ breakdown }: { breakdown: DashboardBreakdown }) 
   return (
     <Card className="hover-lift gap-4">
       <CardHeader>
-        <CardTitle className="text-base">{breakdown.title}</CardTitle>
+        <CardTitle className="flex items-center gap-2 text-base">
+          <CardAccent />
+          {breakdown.title}
+        </CardTitle>
       </CardHeader>
       <CardContent>
         {total === 0 ? (
@@ -300,7 +316,10 @@ export function ListCard({ list }: { list: DashboardList }) {
   return (
     <Card className="hover-lift gap-4">
       <CardHeader>
-        <CardTitle className="text-base">{list.title}</CardTitle>
+        <CardTitle className="flex items-center gap-2 text-base">
+          <CardAccent />
+          {list.title}
+        </CardTitle>
       </CardHeader>
       <CardContent>
         {list.rows.length === 0 ? (

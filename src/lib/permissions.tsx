@@ -27,6 +27,7 @@ export type UserRole =
 export type PageAccess =
   | "dashboard"
   | "team-management"
+  | "roles-permissions"
   | "analytics"
   | "settings"
   | "documentation"

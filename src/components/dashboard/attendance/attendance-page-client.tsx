@@ -3,8 +3,7 @@
 import { BarChart3, CalendarDays, Clock, ListChecks, type LucideIcon } from "lucide-react";
 
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { ATTENDANCE_MANAGER_ROLES } from "@/features/attendance/utils/attendance.utils";
-import { useAuthStore } from "@/stores/auth.store";
+import { useCan } from "@/hooks/auth/useCan";
 import { cn } from "@/lib/utils";
 
 import { AttendanceCard } from "./attendance-card";
@@ -29,8 +28,10 @@ function Tab({ value, icon: Icon, label }: { value: string; icon: LucideIcon; la
 }
 
 export function AttendancePageClient() {
-  const role = useAuthStore((s) => s.user?.role) as string | undefined;
-  const isManager = Boolean(role && ATTENDANCE_MANAGER_ROLES.includes(role));
+  // attendance:view = {SUPER_ADMIN, ADMIN, MANAGER} (old ATTENDANCE_MANAGER_ROLES).
+  const isManager = useCan("attendance:view");
+  // attendance:my:manage = own check-in/out and own records (self-service grant).
+  const canMine = useCan("attendance:my:manage");
 
   return (
     <div className="flex w-full flex-col gap-6">
@@ -48,20 +49,22 @@ export function AttendancePageClient() {
         </div>
       </div>
 
-      <AttendanceCard />
+      {canMine && <AttendanceCard />}
 
-      <Tabs defaultValue="mine" className="w-full gap-5">
+      <Tabs defaultValue={canMine ? "mine" : "records"} className="w-full gap-5">
         <div className="w-full overflow-x-auto rounded-xl border bg-card p-1 shadow-sm">
           <TabsList className="flex h-auto w-full min-w-max justify-start gap-1 bg-transparent p-0 group-data-horizontal/tabs:h-auto sm:justify-stretch">
-            <Tab value="mine" icon={CalendarDays} label="My Attendance" />
+            {canMine && <Tab value="mine" icon={CalendarDays} label="My Attendance" />}
             {isManager && <Tab value="records" icon={ListChecks} label="All Records" />}
             {isManager && <Tab value="summary" icon={BarChart3} label="Monthly Summary" />}
           </TabsList>
         </div>
 
-        <TabsContent value="mine">
-          <MyAttendanceTab />
-        </TabsContent>
+        {canMine && (
+          <TabsContent value="mine">
+            <MyAttendanceTab />
+          </TabsContent>
+        )}
         {isManager && (
           <TabsContent value="records">
             <AttendanceRecordsTab />

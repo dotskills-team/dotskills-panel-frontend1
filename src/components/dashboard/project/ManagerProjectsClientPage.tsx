@@ -128,7 +128,6 @@ export function ManagerProjectsPageClient() {
         project={detailsProject}
         open={detailsOpen}
         onOpenChange={setDetailsOpen}
-        role="MANAGER"
         onEdit={handleEdit}
       />
     </div>

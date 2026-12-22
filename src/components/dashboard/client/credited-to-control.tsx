@@ -11,10 +11,9 @@ import {
 } from "@/components/ui/select";
 import { useClientMutations } from "@/features/clients/hooks/useClientMutations";
 import { useCreditCandidates } from "@/features/clients/hooks/useCreditCandidates";
-import { canEditCreditedTo } from "@/features/users/utils/user.utils";
 import type { IClient } from "@/types/clients";
 
-import { useUser } from "../../../context/UserContext";
+import { useCan } from "@/hooks/auth/useCan";
 
 interface CreditedToControlProps {
   client: IClient;
@@ -29,8 +28,7 @@ const nameOf = (user?: { firstName?: string; lastName?: string } | null) =>
  * Admins and the marketing & sales lead get a select to change it.
  */
 export function CreditedToControl({ client }: CreditedToControlProps) {
-  const { user } = useUser();
-  const canEdit = canEditCreditedTo(user?.role);
+  const canEdit = useCan("client:credit:update");
 
   const { data: candidates = [] } = useCreditCandidates(canEdit);
   const { updateCreditedTo } = useClientMutations();

@@ -16,6 +16,7 @@ import {
 } from "@/components/ui/select";
 
 import { useApproveLeaveRequest, useLeaveRequests } from "@/features/leave/hooks/use-leave";
+import { useCan } from "@/hooks/auth/useCan";
 import {
   ADMIN_ROLES,
   LEAVE_STATUS_OPTIONS,
@@ -38,8 +39,11 @@ function canDecide(viewerRole: string, requesterRole?: string) {
 }
 
 export function ApprovalsTab() {
+  // Viewer identity stays role-based for canDecide (mirrors the server's
+  // subject-scoping rule), but the admin-only controls follow the permission.
   const viewerRole = useAuthStore((s) => s.user?.role) as string | undefined;
-  const isAdmin = Boolean(viewerRole && ADMIN_ROLES.includes(viewerRole));
+  // leave:create:staff = {SUPER_ADMIN, ADMIN} (old ADMIN_ROLES).
+  const isAdmin = useCan("leave:create:staff");
 
   const [status, setStatus] = useState("pending");
   const [page, setPage] = useState(1);

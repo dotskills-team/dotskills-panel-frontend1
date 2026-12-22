@@ -490,6 +490,7 @@ import { PaymentStatus } from "@/types/project.types";
 import { PROJECT_STATUS_CONFIG, PROJECT_TYPE_OPTIONS } from "@/features/project/constants/project.constants";
 import { getUserFullName } from "@/features/users/utils/user.utils";
 import { formatCurrency, formatDate } from "@/features/project/utils/project.utils";
+import { useCan } from "@/hooks/auth/useCan";
 import {
   getOutstandingAmount,
   getOverpaidAmount,
@@ -519,20 +520,14 @@ const PAYMENT_STATUS_CLASSNAMES: Record<string, string> = {
   [PaymentStatus.COMPLETE]: "border-success/30 bg-success-soft text-success",
 };
 
-// Roles that can see budget / payment data.
-// Adjust the strings if your frontend Role enum uses different values.
-const FINANCIAL_ROLES = ["SUPER_ADMIN", "ADMIN"];
-
-// Roles that can edit a project
-const EDIT_ROLES = ["SUPER_ADMIN", "ADMIN", "MANAGER"];
+// Money and edit visibility come from permissions (see the component below):
+// project:value:view = {SUPER_ADMIN, ADMIN}; project:update = {SUPER_ADMIN, ADMIN, MANAGER}.
 
 interface ProjectDetailsDialogProps {
   project: IProject | IDeveloperProject | null;
   open: boolean;
   onOpenChange: (open: boolean) => void;
-  /** Role of the logged-in user (e.g. "ADMIN", "MANAGER", "DEVELOPER") */
-  role?: string;
-  /** Edit button is shown only when provided AND the role is allowed to edit */
+  /** Edit button is shown only when provided AND the user may edit projects */
   onEdit?: (project: IProject) => void;
 }
 
@@ -594,13 +589,15 @@ export function ProjectDetailsDialog({
   project,
   open,
   onOpenChange,
-  role,
   onEdit,
 }: ProjectDetailsDialogProps) {
+  // Hooks must run before the early return below.
+  const canViewFinancials = useCan("project:value:view");
+  const canEditPermission = useCan("project:update");
+
   if (!project) return null;
 
-  const canViewFinancials = !!role && FINANCIAL_ROLES.includes(role);
-  const canEdit = !!role && EDIT_ROLES.includes(role) && !!onEdit;
+  const canEdit = canEditPermission && !!onEdit;
 
   // Money-related and extra fields exist only on the full project shape
   const full = project as IProject;
