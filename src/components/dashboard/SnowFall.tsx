@@ -1,7 +1,10 @@
 "use client";
 
 import * as React from "react";
+import { createPortal } from "react-dom";
 import { usePathname } from "next/navigation";
+
+const subscribe = () => () => {};
 
 const SPAWN_MS = 5000; // flakes keep appearing for this long, then the rest finish falling
 const MAX_FLAKES = 140;
@@ -24,6 +27,12 @@ interface Flake {
 export function SnowFall() {
   const pathname = usePathname();
   const canvasRef = React.useRef<HTMLCanvasElement>(null);
+  // false during SSR and hydration: document.body is only available afterwards
+  const isClient = React.useSyncExternalStore(
+    subscribe,
+    () => true,
+    () => false,
+  );
 
   React.useEffect(() => {
     const canvas = canvasRef.current;
@@ -102,13 +111,18 @@ export function SnowFall() {
       window.removeEventListener("resize", resize);
       ctx.clearRect(0, 0, canvas.width, canvas.height);
     };
-  }, [pathname]); // restarts on every page change
+  }, [pathname, isClient]); // restarts on every page change
 
-  return (
+  if (!isClient) return null;
+
+  // Portal to <body>: the page wrapper's animation leaves a transform behind,
+  // which would anchor a fixed canvas to the content area and overflow it.
+  return createPortal(
     <canvas
       ref={canvasRef}
       aria-hidden="true"
-      className="pointer-events-none fixed inset-0 z-[60] h-screen w-screen"
-    />
+      className="pointer-events-none fixed inset-0 z-[60] h-full w-full"
+    />,
+    document.body,
   );
 }
