@@ -10,7 +10,7 @@ const genderSchema = z.enum([
 
 // Roles are dynamic (created on the Roles page); the server checks the role exists.
 const roleSchema = z
-  .string({ required_error: "Role is required" })
+  .string({ error: "Role is required" })
   .trim()
   .min(2, "Role is required")
   .max(50, "Role must be at most 50 characters");
