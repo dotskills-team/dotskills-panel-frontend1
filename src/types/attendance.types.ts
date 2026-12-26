@@ -1,3 +1,5 @@
+import type { JSONContent } from "@tiptap/react";
+
 export type AttendanceState = "not-started" | "working" | "on-break" | "checked-out";
 
 export interface AttendanceUserRef {
@@ -17,6 +19,13 @@ export interface IAttendanceBreak {
   end: string | null;
 }
 
+export interface IWorkReport {
+  content: JSONContent;
+  text: string;
+  submittedAt: string;
+  updatedAt: string;
+}
+
 export interface IAttendance {
   _id: string;
   /** Populated for the admin list; just an id for the staff's own records. */
@@ -34,6 +43,7 @@ export interface IAttendance {
   editedBy: AttendanceUserRef | string | null;
   editReason: string | null;
   editedAt: string | null;
+  workReport: IWorkReport | null;
 }
 
 export interface IAttendanceToday {

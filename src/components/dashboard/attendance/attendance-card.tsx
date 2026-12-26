@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
-import { Clock, Coffee, Loader2, LogIn, LogOut, Play } from "lucide-react";
+import { Clock, Coffee, FileText, Loader2, LogIn, LogOut, Play } from "lucide-react";
 
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -27,6 +27,8 @@ import {
 } from "@/features/attendance/utils/attendance.utils";
 import { cn } from "@/lib/utils";
 import type { AttendanceState } from "@/types/attendance.types";
+
+import { SubmitReportDialog } from "./report-dialogs";
 
 const STATE_BADGE: Record<AttendanceState, { label: string; className: string }> = {
   "not-started": { label: "Not started", className: "border-border bg-muted text-muted-foreground" },
@@ -56,6 +58,7 @@ export function AttendanceCard() {
   const startBreak = useStartBreak();
   const endBreak = useEndBreak();
   const [confirmOut, setConfirmOut] = useState(false);
+  const [reportOpen, setReportOpen] = useState(false);
 
   const today = data?.data;
   const state: AttendanceState = today?.state ?? "not-started";
@@ -112,6 +115,8 @@ export function AttendanceCard() {
         }}
       />
 
+      {record && <SubmitReportDialog open={reportOpen} onOpenChange={setReportOpen} record={record} />}
+
       <CardContent className="flex flex-col gap-5 p-5 sm:p-6">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <p className="flex items-center gap-2 text-sm font-medium">
@@ -149,7 +154,14 @@ export function AttendanceCard() {
           </div>
         </div>
 
-        <div className="flex flex-wrap gap-2">
+        <div className="flex flex-wrap items-center gap-2">
+          {(state === "working" || state === "on-break") && (
+            <Button variant={record?.workReport ? "outline" : "default"} disabled={busy} onClick={() => setReportOpen(true)}>
+              <FileText />
+              {record?.workReport ? "Edit Daily Task" : "Daily Task"}
+            </Button>
+          )}
+
           {state === "not-started" && (
             <Button disabled={busy} onClick={() => run(() => checkIn.mutateAsync(), "Checked in")}>
               {checkIn.isPending ? <Loader2 className="animate-spin" /> : <LogIn />}
@@ -167,10 +179,13 @@ export function AttendanceCard() {
                 {startBreak.isPending ? <Loader2 className="animate-spin" /> : <Coffee />}
                 Start Break
               </Button>
-              <Button variant="destructive" disabled={busy} onClick={() => setConfirmOut(true)}>
+              <Button variant="destructive" disabled={busy || !record?.workReport} onClick={() => setConfirmOut(true)}>
                 <LogOut />
                 Check Out
               </Button>
+              {!record?.workReport && (
+                <p className="text-xs text-muted-foreground">Submit your daily task to check out.</p>
+              )}
             </>
           )}
 

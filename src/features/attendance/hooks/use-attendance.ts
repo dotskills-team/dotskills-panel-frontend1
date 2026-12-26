@@ -1,5 +1,6 @@
 "use client";
 
+import type { JSONContent } from "@tiptap/react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
   attendanceApi,
@@ -70,6 +71,18 @@ export function useCheckIn() {
 export function useCheckOut() {
   const invalidate = useInvalidateAttendance();
   return useMutation({ mutationFn: () => attendanceApi.checkOut(), onSuccess: invalidate });
+}
+
+export function useSubmitReport() {
+  const invalidate = useInvalidateAttendance();
+  return useMutation({
+    mutationFn: (content: JSONContent) => attendanceApi.submitReport(content),
+    onSuccess: invalidate,
+  });
+}
+
+export function useExportReports() {
+  return useMutation({ mutationFn: attendanceApi.exportReports });
 }
 
 export function useStartBreak() {

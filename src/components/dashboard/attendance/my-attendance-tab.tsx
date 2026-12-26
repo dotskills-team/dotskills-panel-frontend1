@@ -16,6 +16,7 @@ import {
 
 import { AttendanceFlags } from "./attendance-badges";
 import { MonthPicker } from "./month-picker";
+import { ViewReportButton } from "./report-dialogs";
 
 /** The signed-in user's own days for a month, with the month's total at the top. */
 export function MyAttendanceTab() {
@@ -63,6 +64,7 @@ export function MyAttendanceTab() {
                     <th className="p-3 font-medium">Out</th>
                     <th className="p-3 font-medium">Break</th>
                     <th className="p-3 font-medium">Total</th>
+                    <th className="p-3 font-medium">Daily task</th>
                     <th className="p-3 font-medium" />
                   </tr>
                 </thead>
@@ -74,6 +76,9 @@ export function MyAttendanceTab() {
                       <td className="p-3 whitespace-nowrap">{formatTime(d.checkOut)}</td>
                       <td className="p-3 whitespace-nowrap">{formatDuration(d.breakMinutes)}</td>
                       <td className="p-3 whitespace-nowrap font-medium">{formatDuration(d.totalWorkMinutes)}</td>
+                      <td className="p-3 whitespace-nowrap">
+                        <ViewReportButton record={d} />
+                      </td>
                       <td className="p-3">
                         <AttendanceFlags record={d} />
                       </td>

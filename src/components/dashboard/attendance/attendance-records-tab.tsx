@@ -27,6 +27,7 @@ import type { IAttendance } from "@/types/attendance.types";
 
 import { AttendanceFlags } from "./attendance-badges";
 import { AttendanceFormDialog } from "./attendance-form-dialog";
+import { ViewReportButton } from "./report-dialogs";
 
 /** Admin / manager view of everyone's records, with date range and staff filters. */
 export function AttendanceRecordsTab() {
@@ -165,6 +166,7 @@ export function AttendanceRecordsTab() {
                     <th className="p-3 font-medium">Check out</th>
                     <th className="p-3 font-medium">Break</th>
                     <th className="p-3 font-medium">Total</th>
+                    <th className="p-3 font-medium">Daily task</th>
                     <th className="p-3 font-medium" />
                     <th className="p-3 font-medium text-right">Edit</th>
                   </tr>
@@ -178,6 +180,9 @@ export function AttendanceRecordsTab() {
                       <td className="p-3 whitespace-nowrap">{formatTime(r.checkOut)}</td>
                       <td className="p-3 whitespace-nowrap">{formatDuration(r.breakMinutes)}</td>
                       <td className="p-3 whitespace-nowrap font-medium">{formatDuration(r.totalWorkMinutes)}</td>
+                      <td className="p-3 whitespace-nowrap">
+                        <ViewReportButton record={r} />
+                      </td>
                       <td className="p-3">
                         <AttendanceFlags record={r} />
                       </td>

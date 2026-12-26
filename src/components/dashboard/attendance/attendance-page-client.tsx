@@ -1,6 +1,6 @@
 "use client";
 
-import { BarChart3, CalendarDays, Clock, ListChecks, type LucideIcon } from "lucide-react";
+import { BarChart3, CalendarDays, Clock, FileText, ListChecks, type LucideIcon } from "lucide-react";
 
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useCan } from "@/hooks/auth/useCan";
@@ -8,6 +8,7 @@ import { cn } from "@/lib/utils";
 
 import { AttendanceCard } from "./attendance-card";
 import { AttendanceRecordsTab } from "./attendance-records-tab";
+import { AttendanceReportsTab } from "./attendance-reports-tab";
 import { AttendanceSummaryTab } from "./attendance-summary-tab";
 import { MyAttendanceTab } from "./my-attendance-tab";
 
@@ -56,6 +57,7 @@ export function AttendancePageClient() {
           <TabsList className="flex h-auto w-full min-w-max justify-start gap-1 bg-transparent p-0 group-data-horizontal/tabs:h-auto sm:justify-stretch">
             {canMine && <Tab value="mine" icon={CalendarDays} label="My Attendance" />}
             {isManager && <Tab value="records" icon={ListChecks} label="All Records" />}
+            {isManager && <Tab value="reports" icon={FileText} label="Daily Tasks" />}
             {isManager && <Tab value="summary" icon={BarChart3} label="Monthly Summary" />}
           </TabsList>
         </div>
@@ -68,6 +70,11 @@ export function AttendancePageClient() {
         {isManager && (
           <TabsContent value="records">
             <AttendanceRecordsTab />
+          </TabsContent>
+        )}
+        {isManager && (
+          <TabsContent value="reports">
+            <AttendanceReportsTab />
           </TabsContent>
         )}
         {isManager && (

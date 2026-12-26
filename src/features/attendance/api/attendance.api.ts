@@ -1,3 +1,4 @@
+import type { JSONContent } from "@tiptap/react";
 import { apiClient } from "@/lib/axios";
 import type { ApiResponse } from "@/types";
 import type {
@@ -41,6 +42,11 @@ export const attendanceApi = {
   today: () => apiClient.get<ApiResponse<IAttendanceToday>>(`${BASE_URL}/me/today`),
   myMonth: (month: string) =>
     apiClient.get<ApiResponse<IAttendanceMonth>>(`${BASE_URL}/me${buildQuery({ month })}`),
+
+  submitReport: (content: JSONContent) =>
+    apiClient.put<ApiResponse<IAttendance>>(`${BASE_URL}/me/today/report`, { content }),
+  exportReports: (q: Pick<AttendanceListQuery, "from" | "to" | "userId">) =>
+    apiClient.get<ApiResponse<{ filename: string; csv: string }>>(`${BASE_URL}/reports/export${buildQuery(q)}`),
 
   list: (q?: AttendanceListQuery) =>
     apiClient.get<ApiResponse<IAttendance[]>>(`${BASE_URL}${buildQuery(q)}`),
