@@ -3,7 +3,7 @@
 import { useEffect } from "react";
 import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { addYears, format } from "date-fns";
+import { addMonths, format } from "date-fns";
 import { toast } from "sonner";
 
 import { Button } from "@/components/ui/button";
@@ -43,13 +43,15 @@ interface RenewDialogProps {
   type: TargetType;
   recordId: string;
   recordName: string;
-  /** Current expiry, used to suggest the next expiry date (+1 year). */
-  currentExpiry: string;
+  /** Current expiry, used to suggest the next expiry date (+ one term, 1 year by default). */
+  currentExpiry?: string | null;
+  /** How long one term is; the next expiry is suggested from it. */
+  termMonths?: number | null;
 }
 
-const suggestedNextExpiry = (currentExpiry: string) => {
-  const base = new Date(currentExpiry);
-  const next = addYears(Number.isNaN(base.getTime()) ? new Date() : base, 1);
+const suggestedNextExpiry = (currentExpiry: string | null | undefined, months: number) => {
+  const base = currentExpiry ? new Date(currentExpiry) : new Date();
+  const next = addMonths(Number.isNaN(base.getTime()) ? new Date() : base, months);
   return format(next, "yyyy-MM-dd");
 };
 
@@ -60,6 +62,7 @@ export function RenewDialog({
   recordId,
   recordName,
   currentExpiry,
+  termMonths,
 }: RenewDialogProps) {
   const form = useForm<RenewFormValues>({
     resolver: zodResolver(renewFormSchema),
@@ -77,14 +80,14 @@ export function RenewDialog({
   useEffect(() => {
     if (open) {
       form.reset({
-        newExpiryDate: suggestedNextExpiry(currentExpiry),
+        newExpiryDate: suggestedNextExpiry(currentExpiry, termMonths || 12),
         status: "renewed",
         amountPaid: "",
         contactMethod: "",
         note: "",
       });
     }
-  }, [open, currentExpiry, form]);
+  }, [open, currentExpiry, termMonths, form]);
 
   const { errors } = form.formState;
 

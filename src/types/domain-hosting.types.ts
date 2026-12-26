@@ -28,16 +28,33 @@ export interface DomainCredentials {
   twoFactorNote?: string;
 }
 
-export interface DomainRecord {
+export type AccountOwner = "company" | "client";
+
+export interface ServiceCustomer {
+  name?: string;
+  phone?: string;
+  email?: string;
+}
+
+/** Fields both kinds of record share. */
+interface ServiceFields {
+  /** Null for a domain / hosting only customer. */
+  project: string | null;
+  customer?: ServiceCustomer | null;
+  accountOwner?: AccountOwner;
+  vat?: number;
+  termMonths?: number | null;
+}
+
+export interface DomainRecord extends ServiceFields {
   _id: string;
-  project: string;
   client?: string | null;
   clientName: string;
   domainName: string;
   registrar?: string;
   registrarUrl?: string;
   purchaseDate?: string | null;
-  expiryDate: string;
+  expiryDate?: string | null;
   purchasePrice?: number;
   renewalPrice?: number;
   currency: string;
@@ -53,7 +70,7 @@ export interface DomainRecord {
   lastRenewedAt?: string | null;
   lastPaidAmount?: number;
   /** Whole calendar days until expiry. Negative = already expired. */
-  daysLeft: number;
+  daysLeft: number | null;
   createdAt?: string;
   updatedAt?: string;
 }
@@ -76,9 +93,8 @@ export interface LinkedDomain {
   expiryDate: string;
 }
 
-export interface HostingRecord {
+export interface HostingRecord extends ServiceFields {
   _id: string;
-  project: string;
   client?: string | null;
   clientName: string;
   linkedDomains: LinkedDomain[];
@@ -90,7 +106,7 @@ export interface HostingRecord {
   controlPanel?: string;
   controlPanelUrl?: string;
   purchaseDate?: string | null;
-  expiryDate: string;
+  expiryDate?: string | null;
   billingCycle: BillingCycle;
   purchasePrice?: number;
   renewalPrice?: number;
@@ -102,12 +118,27 @@ export interface HostingRecord {
   notes?: string;
   lastRenewedAt?: string | null;
   lastPaidAmount?: number;
-  daysLeft: number;
+  daysLeft: number | null;
   createdAt?: string;
   updatedAt?: string;
 }
 
 export type TargetRecord = DomainRecord | HostingRecord;
+
+interface RowExtras {
+  projectName: string;
+  noteCount: number;
+  latestNote: {
+    note: string;
+    createdBy?: { firstName?: string; lastName?: string; fullName?: string; email?: string } | null;
+    createdAt: string;
+  } | null;
+}
+
+/** One line of the combined list. */
+export type ServiceRow =
+  | (DomainRecord & RowExtras & { targetType: "domain" })
+  | (HostingRecord & RowExtras & { targetType: "hosting" });
 
 export interface RenewalLogRecord {
   _id: string;
@@ -119,7 +150,7 @@ export interface RenewalLogRecord {
   newExpiryDate?: string | null;
   amountPaid?: number;
   note?: string;
-  createdBy?: { fullName?: string; email?: string } | null;
+  createdBy?: { firstName?: string; lastName?: string; fullName?: string; email?: string } | null;
   createdAt: string;
 }
 
@@ -164,10 +195,10 @@ export interface DomainHostingFilters {
   limit?: number;
   searchTerm?: string;
   status?: RenewalStatus | "";
-  provider?: string;
+  type?: TargetType | "";
+  accountOwner?: AccountOwner | "";
   expiryFrom?: string;
   expiryTo?: string;
-  sort?: string;
 }
 
 export interface ProjectOption {

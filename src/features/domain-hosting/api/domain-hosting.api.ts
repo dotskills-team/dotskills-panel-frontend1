@@ -10,6 +10,7 @@ import type {
   ProjectOption,
   RenewalLogRecord,
   RenewPayload,
+  ServiceRow,
   TargetRecord,
   TargetType,
 } from "@/types/domain-hosting.types";
@@ -41,15 +42,16 @@ export async function getDashboardSummary(): Promise<DashboardSummary> {
 
 /* ----------------------------- Lists and detail ---------------------------- */
 
-export async function getTargets(
-  type: TargetType,
-  filters: DomainHostingFilters,
-): Promise<{ data: TargetRecord[]; meta: ListMeta }> {
-  const { data } = await api.get<ApiEnvelope<TargetRecord[]>>(
-    `${BASE_URL}/${TARGET_PATH[type]}`,
-    { params: cleanParams(filters as Record<string, unknown>) },
-  );
+/** Domains and hosting together, nearest expiry first. */
+export async function getRecords(filters: DomainHostingFilters): Promise<{ data: ServiceRow[]; meta: ListMeta }> {
+  const { data } = await api.get<ApiEnvelope<ServiceRow[]>>(`${BASE_URL}/records`, {
+    params: cleanParams(filters as Record<string, unknown>),
+  });
   return { data: data.data, meta: data.meta as ListMeta };
+}
+
+export async function createRecords(payload: Record<string, unknown>): Promise<void> {
+  await api.post(`${BASE_URL}/records`, payload);
 }
 
 export async function getTarget(type: TargetType, id: string): Promise<TargetRecord> {
@@ -59,18 +61,8 @@ export async function getTarget(type: TargetType, id: string): Promise<TargetRec
 
 /* ---------------------------- Create / update / delete --------------------- */
 
-export async function createDomain(payload: Record<string, unknown>): Promise<DomainRecord> {
-  const { data } = await api.post<ApiEnvelope<DomainRecord>>(`${BASE_URL}/domains`, payload);
-  return data.data;
-}
-
 export async function updateDomain(id: string, payload: Record<string, unknown>): Promise<DomainRecord> {
   const { data } = await api.patch<ApiEnvelope<DomainRecord>>(`${BASE_URL}/domains/${id}`, payload);
-  return data.data;
-}
-
-export async function createHosting(payload: Record<string, unknown>): Promise<HostingRecord> {
-  const { data } = await api.post<ApiEnvelope<HostingRecord>>(`${BASE_URL}/hosting`, payload);
   return data.data;
 }
 

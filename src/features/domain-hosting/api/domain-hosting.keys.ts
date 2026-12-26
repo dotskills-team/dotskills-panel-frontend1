@@ -10,8 +10,7 @@ export const domainHostingKeys = {
   summary: () => [...domainHostingKeys.all, "summary"] as const,
 
   lists: () => [...domainHostingKeys.all, "list"] as const,
-  list: (type: TargetType, filters: DomainHostingFilters) =>
-    [...domainHostingKeys.lists(), type, filters] as const,
+  list: (filters: DomainHostingFilters) => [...domainHostingKeys.lists(), filters] as const,
 
   details: () => [...domainHostingKeys.all, "detail"] as const,
   detail: (type: TargetType, id: string) => [...domainHostingKeys.details(), type, id] as const,

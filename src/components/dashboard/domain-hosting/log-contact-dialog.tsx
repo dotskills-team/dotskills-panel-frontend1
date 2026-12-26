@@ -41,6 +41,8 @@ interface LogContactDialogProps {
   type: TargetType;
   recordId: string;
   recordName: string;
+  /** "note" opens the dialog for adding a note rather than logging a call. */
+  defaultAction?: LogFormValues["action"];
 }
 
 const EMPTY_VALUES: LogFormValues = {
@@ -55,6 +57,7 @@ export function LogContactDialog({
   type,
   recordId,
   recordName,
+  defaultAction = "client_contacted",
 }: LogContactDialogProps) {
   const form = useForm<LogFormValues>({
     resolver: zodResolver(logFormSchema),
@@ -64,8 +67,8 @@ export function LogContactDialog({
   const addLogMutation = useAddTargetLog();
 
   useEffect(() => {
-    if (open) form.reset(EMPTY_VALUES);
-  }, [open, form]);
+    if (open) form.reset({ ...EMPTY_VALUES, action: defaultAction });
+  }, [open, defaultAction, form]);
 
   const { errors } = form.formState;
 
@@ -91,7 +94,7 @@ export function LogContactDialog({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="sm:max-w-md">
         <DialogHeader>
-          <DialogTitle>Log client contact</DialogTitle>
+          <DialogTitle>{defaultAction === "note" ? "Add note" : "Log client contact"}</DialogTitle>
           <DialogDescription>{recordName}</DialogDescription>
         </DialogHeader>
 
@@ -146,7 +149,7 @@ export function LogContactDialog({
 
           <div className="space-y-1.5">
             <Label htmlFor="log-note">Note</Label>
-            <Textarea id="log-note" rows={4} placeholder="What did the client say?" {...form.register("note")} />
+            <Textarea id="log-note" rows={4} placeholder="Write a note" {...form.register("note")} />
             {errors.note && <p className="text-xs text-destructive">{errors.note.message}</p>}
           </div>
 

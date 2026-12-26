@@ -4,14 +4,13 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 
 import {
   addTargetLog,
-  createDomain,
-  createHosting,
+  createRecords,
   deleteTarget,
   getDashboardSummary,
   getNotifications,
   getProjectOptions,
   getTargetLogs,
-  getTargets,
+  getRecords,
   getTarget,
   markNotificationRead,
   renewTarget,
@@ -37,10 +36,10 @@ export function useDomainHostingSummary() {
   });
 }
 
-export function useDomainHostingList(type: TargetType, filters: DomainHostingFilters) {
+export function useServiceRecords(filters: DomainHostingFilters) {
   return useQuery({
-    queryKey: domainHostingKeys.list(type, filters),
-    queryFn: () => getTargets(type, filters),
+    queryKey: domainHostingKeys.list(filters),
+    queryFn: () => getRecords(filters),
     placeholderData: (previousData) => previousData,
   });
 }
@@ -87,10 +86,10 @@ function useInvalidateDomainHosting() {
   return () => queryClient.invalidateQueries({ queryKey: domainHostingKeys.all });
 }
 
-export function useCreateDomain() {
+export function useCreateRecords() {
   const invalidate = useInvalidateDomainHosting();
   return useMutation({
-    mutationFn: (payload: Record<string, unknown>) => createDomain(payload),
+    mutationFn: (payload: Record<string, unknown>) => createRecords(payload),
     onSuccess: invalidate,
   });
 }
@@ -100,14 +99,6 @@ export function useUpdateDomain() {
   return useMutation({
     mutationFn: ({ id, payload }: { id: string; payload: Record<string, unknown> }) =>
       updateDomain(id, payload),
-    onSuccess: invalidate,
-  });
-}
-
-export function useCreateHosting() {
-  const invalidate = useInvalidateDomainHosting();
-  return useMutation({
-    mutationFn: (payload: Record<string, unknown>) => createHosting(payload),
     onSuccess: invalidate,
   });
 }

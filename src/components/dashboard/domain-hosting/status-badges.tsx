@@ -20,7 +20,9 @@ export function StatusBadge({ status }: { status: RenewalStatus }) {
 }
 
 /** Colour-coded "days left" badge: red expired, orange <= 7 days, yellow <= 30 days, green otherwise. */
-export function ExpiryBadge({ daysLeft }: { daysLeft: number }) {
+export function ExpiryBadge({ daysLeft }: { daysLeft: number | null }) {
+  if (daysLeft === null) return <span className="text-xs text-muted-foreground">No renew date</span>;
+
   const tone = getExpiryTone(daysLeft);
 
   return (

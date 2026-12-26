@@ -25,6 +25,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { formatDate } from "@/lib/format";
 import { CredentialPasswordField } from "./credential-password-field";
 import { ExpiryBadge, StatusBadge } from "./status-badges";
+import { personName } from "@/features/domain-hosting/utils/domain-hosting.payload";
 import {
   BILLING_CYCLE_OPTIONS,
   CONTACT_METHOD_OPTIONS,
@@ -99,10 +100,27 @@ function TimelineItem({ log }: { log: RenewalLogRecord }) {
         {log.note && <p className="whitespace-pre-wrap text-sm text-muted-foreground">{log.note}</p>}
 
         {log.createdBy && (
-          <p className="text-xs text-muted-foreground">by {log.createdBy.fullName || log.createdBy.email || "Unknown user"}</p>
+          <p className="text-xs text-muted-foreground">by {personName(log.createdBy)}</p>
         )}
       </div>
     </li>
+  );
+}
+
+const ownerLabel = (record: TargetRecord) =>
+  record.accountOwner === "client" ? "Client's account" : "Our account";
+
+/** Fields added by the single domain & hosting form. */
+function ServiceRows({ record }: { record: TargetRecord }) {
+  return (
+    <>
+      <InfoRow label="Customer type" value={record.project ? "Our project" : "Domain / hosting only"} />
+      <InfoRow label="Account" value={ownerLabel(record)} />
+      {record.customer?.phone && <InfoRow label="Phone" value={record.customer.phone} />}
+      {record.customer?.email && <InfoRow label="Email" value={record.customer.email} />}
+      <InfoRow label="VAT" value={formatMoney(record.vat, record.currency)} />
+      <InfoRow label="Duration" value={record.termMonths ? `${record.termMonths} month(s)` : ""} />
+    </>
   );
 }
 
@@ -111,20 +129,18 @@ function DomainDetails({ record, canSeeCredentials, recordId }: { record: Domain
     <>
       <dl className="grid grid-cols-2 gap-4">
         <InfoRow label="Client" value={record.clientName} />
-        <InfoRow label="Registrar" value={record.registrar} />
-        <InfoRow label="Purchase date" value={record.purchaseDate ? formatDate(record.purchaseDate) : ""} />
-        <InfoRow label="Paid by" value={record.paidBy === "client" ? "Client" : "Company"} />
-        <InfoRow label="Purchase price" value={formatMoney(record.purchasePrice, record.currency)} />
+        <ServiceRows record={record} />
+        <InfoRow label="Provider" value={record.registrar} />
+        <InfoRow label="Start date" value={record.purchaseDate ? formatDate(record.purchaseDate) : ""} />
+        <InfoRow label="Price" value={formatMoney(record.purchasePrice, record.currency)} />
         <InfoRow label="Renewal price" value={formatMoney(record.renewalPrice, record.currency)} />
-        <InfoRow label="Auto-renew" value={record.autoRenew ? "Yes" : "No"} />
-        <InfoRow label="WHOIS privacy" value={record.whoisPrivacy ? "Yes" : "No"} />
         <InfoRow label="Last renewed" value={record.lastRenewedAt ? formatDate(record.lastRenewedAt) : ""} />
         <InfoRow label="Last payment" value={formatMoney(record.lastPaidAmount, record.currency)} />
       </dl>
 
       {record.registrarUrl && (
         <Link href={record.registrarUrl} target="_blank" rel="noreferrer" className="text-sm text-primary underline">
-          Open registrar
+          Open provider site
         </Link>
       )}
 
@@ -145,8 +161,8 @@ function DomainDetails({ record, canSeeCredentials, recordId }: { record: Domain
         <section className="space-y-3 rounded-lg border p-4">
           <h3 className="text-sm font-semibold">Credentials</h3>
           <dl className="grid grid-cols-2 gap-4">
-            <InfoRow label="Login URL" value={record.credentials.loginUrl} />
-            <InfoRow label="Username" value={record.credentials.username} />
+            <InfoRow label="Panel link" value={record.credentials.loginUrl} />
+            <InfoRow label="Email / username" value={record.credentials.username} />
             <InfoRow label="2FA note" value={record.credentials.twoFactorNote} />
           </dl>
           <div className="space-y-1.5">
@@ -171,6 +187,7 @@ function HostingDetails({ record, canSeeCredentials, recordId }: { record: Hosti
     <>
       <dl className="grid grid-cols-2 gap-4">
         <InfoRow label="Client" value={record.clientName} />
+        <ServiceRows record={record} />
         <InfoRow label="Provider" value={record.provider} />
         <InfoRow label="Hosting type" value={hostingTypeLabel} />
         <InfoRow label="Plan" value={record.planName} />
@@ -178,9 +195,8 @@ function HostingDetails({ record, canSeeCredentials, recordId }: { record: Hosti
         <InfoRow label="Server IP" value={record.serverIp} />
         <InfoRow label="Control panel" value={record.controlPanel} />
         <InfoRow label="Billing cycle" value={billingLabel} />
-        <InfoRow label="Purchase date" value={record.purchaseDate ? formatDate(record.purchaseDate) : ""} />
-        <InfoRow label="Paid by" value={record.paidBy === "client" ? "Client" : "Company"} />
-        <InfoRow label="Purchase price" value={formatMoney(record.purchasePrice, record.currency)} />
+        <InfoRow label="Start date" value={record.purchaseDate ? formatDate(record.purchaseDate) : ""} />
+        <InfoRow label="Price" value={formatMoney(record.purchasePrice, record.currency)} />
         <InfoRow label="Renewal price" value={formatMoney(record.renewalPrice, record.currency)} />
       </dl>
 
@@ -213,8 +229,8 @@ function HostingDetails({ record, canSeeCredentials, recordId }: { record: Hosti
                 {row.port ? <Badge variant="outline">Port {row.port}</Badge> : null}
               </div>
               <dl className="grid grid-cols-2 gap-4">
-                <InfoRow label="Login URL" value={row.loginUrl} />
-                <InfoRow label="Username" value={row.username} />
+                <InfoRow label="Panel link" value={row.loginUrl} />
+                <InfoRow label="Email / username" value={row.username} />
                 <InfoRow label="Note" value={row.note} />
               </dl>
               <CredentialPasswordField
@@ -266,7 +282,7 @@ export function RecordDetailSheet({
                   <div className="flex flex-wrap items-center gap-2">
                     <StatusBadge status={record.status} />
                     <ExpiryBadge daysLeft={record.daysLeft} />
-                    <span className="text-xs text-muted-foreground">Expires {formatDate(record.expiryDate)}</span>
+                    <span className="text-xs text-muted-foreground">{record.expiryDate ? `Expires ${formatDate(record.expiryDate)}` : ""}</span>
                   </div>
                 </SheetDescription>
               </>
