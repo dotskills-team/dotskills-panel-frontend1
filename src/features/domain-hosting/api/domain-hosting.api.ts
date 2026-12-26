@@ -10,7 +10,7 @@ import type {
   ProjectOption,
   RenewalLogRecord,
   RenewPayload,
-  ServiceRow,
+  ServiceGroup,
   TargetRecord,
   TargetType,
 } from "@/types/domain-hosting.types";
@@ -43,8 +43,8 @@ export async function getDashboardSummary(): Promise<DashboardSummary> {
 /* ----------------------------- Lists and detail ---------------------------- */
 
 /** Domains and hosting together, nearest expiry first. */
-export async function getRecords(filters: DomainHostingFilters): Promise<{ data: ServiceRow[]; meta: ListMeta }> {
-  const { data } = await api.get<ApiEnvelope<ServiceRow[]>>(`${BASE_URL}/records`, {
+export async function getRecords(filters: DomainHostingFilters): Promise<{ data: ServiceGroup[]; meta: ListMeta }> {
+  const { data } = await api.get<ApiEnvelope<ServiceGroup[]>>(`${BASE_URL}/records`, {
     params: cleanParams(filters as Record<string, unknown>),
   });
   return { data: data.data, meta: data.meta as ListMeta };

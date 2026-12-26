@@ -135,7 +135,7 @@ interface RowExtras {
   } | null;
 }
 
-/** One line of the combined list. */
+/** One domain or hosting record in the combined list. */
 export type ServiceRow =
   | (DomainRecord & RowExtras & { targetType: "domain" })
   | (HostingRecord & RowExtras & { targetType: "hosting" });
@@ -218,4 +218,10 @@ export interface LogPayload {
   action: "client_contacted" | "reminder_sent" | "note";
   contactMethod?: ContactMethod;
   note?: string;
+}
+
+/** One table row: everything belonging to one project or customer. */
+export interface ServiceGroup {
+  key: string;
+  items: ServiceRow[];
 }

@@ -32,7 +32,7 @@ export function DomainHostingPageClient() {
   // Without project:view (e.g. developers) the dropdown reads /projects/my-projects.
   const canViewAllProjects = useCan("project:view");
 
-  const [form, setForm] = useState<{ record: ServiceRow | null } | null>(null);
+  const [form, setForm] = useState<{ record: ServiceRow | null; addOther?: boolean } | null>(null);
   const [renew, setRenew] = useState<Action | null>(null);
   const [log, setLog] = useState<(Action & { action: "note" | "client_contacted" }) | null>(null);
   const [remove, setRemove] = useState<ServiceRow | null>(null);
@@ -74,6 +74,7 @@ export function DomainHostingPageClient() {
         canWrite={canWrite}
         onView={(row) => setView({ type: row.targetType, id: row._id, row })}
         onEdit={(row) => setForm({ record: row })}
+        onAddOther={(row) => setForm({ record: row, addOther: true })}
         onRenew={(row) => setRenew({ type: row.targetType, record: row })}
         onNote={(row) => setLog({ type: row.targetType, record: row, action: "note" })}
         onDelete={setRemove}
@@ -83,6 +84,7 @@ export function DomainHostingPageClient() {
         <ServiceFormDialog
           onClose={() => setForm(null)}
           record={form.record}
+          addOther={form.addOther}
           projects={projects.data ?? []}
           projectsLoading={projects.isLoading}
           canSeeCredentials={canSeeCredentials}

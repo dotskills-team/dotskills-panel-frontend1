@@ -30,16 +30,19 @@ interface ServiceFormDialogProps {
   onClose: () => void;
   /** Set to edit one domain or hosting record; omit to add new ones. */
   record?: ServiceRow | null;
+  /** Start with the section for the other kind switched on. */
+  addOther?: boolean;
   projects: ProjectOption[];
   projectsLoading: boolean;
   canSeeCredentials: boolean;
 }
 
 /** One form for the customer, the domain and the hosting. Mount it only while open. */
-export function ServiceFormDialog({ onClose, record, projects, projectsLoading, canSeeCredentials }: ServiceFormDialogProps) {
+export function ServiceFormDialog({ onClose, record, addOther = false, projects, projectsLoading, canSeeCredentials }: ServiceFormDialogProps) {
   const isEdit = Boolean(record);
-  // Logins can always be filled in for a new record; editing needs permission to see the old ones.
-  const showAccess = !isEdit || canSeeCredentials;
+  const editing = record?.targetType;
+  // Logins can always be typed for something new; changing saved ones needs permission to see them.
+  const showAccess = (kind: "domain" | "hosting") => editing !== kind || canSeeCredentials;
 
   const [customerType, setCustomerType] = useState<"project" | "external">(
     record && !record.project && record.customer ? "external" : "project",
@@ -51,8 +54,8 @@ export function ServiceFormDialog({ onClose, record, projects, projectsLoading, 
     email: record?.customer?.email ?? "",
   });
 
-  const [withDomain, setWithDomain] = useState(!record || record.targetType === "domain");
-  const [withHosting, setWithHosting] = useState(!record || record.targetType === "hosting");
+  const [withDomain, setWithDomain] = useState(!record || addOther || record.targetType === "domain");
+  const [withHosting, setWithHosting] = useState(!record || addOther || record.targetType === "hosting");
   const [domain, setDomain] = useState(() =>
     record?.targetType === "domain" ? domainValues(record) : emptyService(),
   );
@@ -71,8 +74,8 @@ export function ServiceFormDialog({ onClose, record, projects, projectsLoading, 
     event.preventDefault();
 
     // A new section left untouched is skipped, so it does not create a blank record.
-    const addDomain = withDomain && (isEdit || hasContent(domain));
-    const addHosting = withHosting && (isEdit || hasContent(hosting));
+    const addDomain = withDomain && (editing === "domain" || hasContent(domain));
+    const addHosting = withHosting && (editing === "hosting" || hasContent(hosting));
 
     const problem =
       (!addDomain && !addHosting ? "Fill in the domain or the hosting section" : null) ??
@@ -92,24 +95,26 @@ export function ServiceFormDialog({ onClose, record, projects, projectsLoading, 
           };
     const status = cancelled ? "cancelled" : record?.status === "cancelled" ? "active" : undefined;
 
+    // Sections that are not the record being edited are saved as new records.
+    const added = {
+      ...(addDomain && editing !== "domain" ? { domain: domainPayload(domain, true) } : {}),
+      ...(addHosting && editing !== "hosting" ? { hosting: hostingPayload(hosting, true) } : {}),
+    };
+
     try {
       if (record?.targetType === "domain") {
         await updateDomain.mutateAsync({
           id: record._id,
-          payload: { ...owner, ...domainPayload(domain, showAccess), ...(status ? { status } : {}) },
+          payload: { ...owner, ...domainPayload(domain, showAccess("domain")), ...(status ? { status } : {}) },
         });
       } else if (record?.targetType === "hosting") {
         await updateHosting.mutateAsync({
           id: record._id,
-          payload: { ...owner, ...hostingPayload(hosting, showAccess, record), ...(status ? { status } : {}) },
+          payload: { ...owner, ...hostingPayload(hosting, showAccess("hosting"), record), ...(status ? { status } : {}) },
         });
-      } else {
-        await create.mutateAsync({
-          ...owner,
-          ...(addDomain ? { domain: domainPayload(domain, true) } : {}),
-          ...(addHosting ? { hosting: hostingPayload(hosting, true) } : {}),
-          ...(note.trim() ? { note: note.trim() } : {}),
-        });
+      }
+      if (Object.keys(added).length) {
+        await create.mutateAsync({ ...owner, ...added, ...(note.trim() ? { note: note.trim() } : {}) });
       }
       toast.success("Saved successfully.");
       onClose();
@@ -128,11 +133,11 @@ export function ServiceFormDialog({ onClose, record, projects, projectsLoading, 
     </section>
   );
 
-  const include = (id: string, label: string, checked: boolean, set: (value: boolean) => void) =>
-    !isEdit && (
+  const include = (kind: "domain" | "hosting", label: string, checked: boolean, set: (value: boolean) => void) =>
+    editing !== kind && (
       <div className="flex items-center gap-2">
-        <Checkbox id={id} checked={checked} onCheckedChange={(value) => set(value === true)} />
-        <Label htmlFor={id}>{label}</Label>
+        <Checkbox id={`with-${kind}`} checked={checked} onCheckedChange={(value) => set(value === true)} />
+        <Label htmlFor={`with-${kind}`}>{label}</Label>
       </div>
     );
 
@@ -196,35 +201,33 @@ export function ServiceFormDialog({ onClose, record, projects, projectsLoading, 
             </>,
           )}
 
-          {(!isEdit || withDomain) &&
-            section(
-              "2. Domain",
-              include("with-domain", "Add a domain", withDomain, setWithDomain),
-              withDomain && (
-                <ServiceSection
-                  kind="domain"
-                  values={domain}
-                  onChange={setDomain}
-                  showAccess={showAccess}
-                  hasPassword={record?.targetType === "domain" && record.credentials?.hasPassword}
-                />
-              ),
-            )}
+          {section(
+            "2. Domain",
+            include("domain", "Add a domain", withDomain, setWithDomain),
+            withDomain && (
+              <ServiceSection
+                kind="domain"
+                values={domain}
+                onChange={setDomain}
+                showAccess={showAccess("domain")}
+                hasPassword={record?.targetType === "domain" && record.credentials?.hasPassword}
+              />
+            ),
+          )}
 
-          {(!isEdit || withHosting) &&
-            section(
-              isEdit ? "2. Hosting" : "3. Hosting",
-              include("with-hosting", "Add hosting", withHosting, setWithHosting),
-              withHosting && (
-                <ServiceSection
-                  kind="hosting"
-                  values={hosting}
-                  onChange={setHosting}
-                  showAccess={showAccess}
-                  hasPassword={record?.targetType === "hosting" && record.credentials?.[0]?.hasPassword}
-                />
-              ),
-            )}
+          {section(
+            "3. Hosting",
+            include("hosting", "Add hosting", withHosting, setWithHosting),
+            withHosting && (
+              <ServiceSection
+                kind="hosting"
+                values={hosting}
+                onChange={setHosting}
+                showAccess={showAccess("hosting")}
+                hasPassword={record?.targetType === "hosting" && record.credentials?.[0]?.hasPassword}
+              />
+            ),
+          )}
 
           {isEdit ? (
             <div className="flex items-center gap-2">

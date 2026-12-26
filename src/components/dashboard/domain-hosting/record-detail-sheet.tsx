@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import {
   CalendarClock,
   History,
@@ -27,9 +26,7 @@ import { CredentialPasswordField } from "./credential-password-field";
 import { ExpiryBadge, StatusBadge } from "./status-badges";
 import { personName } from "@/features/domain-hosting/utils/domain-hosting.payload";
 import {
-  BILLING_CYCLE_OPTIONS,
   CONTACT_METHOD_OPTIONS,
-  HOSTING_TYPE_OPTIONS,
   LOG_ACTION_LABEL,
 } from "@/features/domain-hosting/constants/domain-hosting.constant";
 import { useDomainHostingDetail, useRenewalLogs } from "@/features/domain-hosting/hooks/use-domain-hosting";
@@ -107,140 +104,48 @@ function TimelineItem({ log }: { log: RenewalLogRecord }) {
   );
 }
 
-const ownerLabel = (record: TargetRecord) =>
-  record.accountOwner === "client" ? "Client's account" : "Our account";
+/** Shows exactly the fields of the add / edit form. */
+function RecordDetails({ type, record, canSeeCredentials }: { type: TargetType; record: TargetRecord; canSeeCredentials: boolean }) {
+  const domain = type === "domain" ? (record as DomainRecord) : null;
+  const hosting = type === "hosting" ? (record as HostingRecord) : null;
+  // The form holds one login per record.
+  const access = domain ? domain.credentials : hosting?.credentials?.[0];
+  const panelLink = access?.loginUrl || hosting?.controlPanelUrl;
 
-/** Fields added by the single domain & hosting form. */
-function ServiceRows({ record }: { record: TargetRecord }) {
-  return (
-    <>
-      <InfoRow label="Customer type" value={record.project ? "Our project" : "Domain / hosting only"} />
-      <InfoRow label="Account" value={ownerLabel(record)} />
-      {record.customer?.phone && <InfoRow label="Phone" value={record.customer.phone} />}
-      {record.customer?.email && <InfoRow label="Email" value={record.customer.email} />}
-      <InfoRow label="VAT" value={formatMoney(record.vat, record.currency)} />
-      <InfoRow label="Duration" value={record.termMonths ? `${record.termMonths} month(s)` : ""} />
-    </>
-  );
-}
-
-function DomainDetails({ record, canSeeCredentials, recordId }: { record: DomainRecord; canSeeCredentials: boolean; recordId: string }) {
   return (
     <>
       <dl className="grid grid-cols-2 gap-4">
-        <InfoRow label="Client" value={record.clientName} />
-        <ServiceRows record={record} />
-        <InfoRow label="Provider" value={record.registrar} />
-        <InfoRow label="Start date" value={record.purchaseDate ? formatDate(record.purchaseDate) : ""} />
+        <InfoRow label="Customer type" value={record.project ? "Our project" : "Domain / hosting only"} />
+        <InfoRow label="Customer" value={record.clientName} />
+        {record.customer?.phone && <InfoRow label="Phone" value={record.customer.phone} />}
+        {record.customer?.email && <InfoRow label="Email" value={record.customer.email} />}
+        {domain && <InfoRow label="Domain name" value={domain.domainName} />}
+        <InfoRow label={domain ? "Domain provider" : "Hosting provider"} value={domain ? domain.registrar : hosting?.provider} />
+        <InfoRow label="Account" value={record.accountOwner === "client" ? "Client's account" : "Our account"} />
         <InfoRow label="Price" value={formatMoney(record.purchasePrice, record.currency)} />
+        <InfoRow label="VAT amount" value={formatMoney(record.vat, record.currency)} />
         <InfoRow label="Renewal price" value={formatMoney(record.renewalPrice, record.currency)} />
-        <InfoRow label="Last renewed" value={record.lastRenewedAt ? formatDate(record.lastRenewedAt) : ""} />
-        <InfoRow label="Last payment" value={formatMoney(record.lastPaidAmount, record.currency)} />
+        <InfoRow label="Start date" value={record.purchaseDate ? formatDate(record.purchaseDate) : ""} />
+        <InfoRow label="Duration" value={record.termMonths ? `${record.termMonths} month(s)` : ""} />
+        <InfoRow label="Renew date" value={record.expiryDate ? formatDate(record.expiryDate) : ""} />
       </dl>
 
-      {record.registrarUrl && (
-        <Link href={record.registrarUrl} target="_blank" rel="noreferrer" className="text-sm text-primary underline">
-          Open provider site
-        </Link>
-      )}
-
-      {record.nameservers.length > 0 && (
-        <div className="space-y-1">
-          <p className="text-xs text-muted-foreground">Nameservers</p>
-          <ul className="space-y-0.5 font-mono text-sm">
-            {record.nameservers.map((ns) => (
-              <li key={ns}>{ns}</li>
-            ))}
-          </ul>
-        </div>
-      )}
-
-      {record.dnsNotes && <InfoRow label="DNS notes" value={<span className="whitespace-pre-wrap">{record.dnsNotes}</span>} />}
-
-      {canSeeCredentials && record.credentials && (
+      {canSeeCredentials && access && (
         <section className="space-y-3 rounded-lg border p-4">
-          <h3 className="text-sm font-semibold">Credentials</h3>
+          <h3 className="text-sm font-semibold">Account access</h3>
           <dl className="grid grid-cols-2 gap-4">
-            <InfoRow label="Panel link" value={record.credentials.loginUrl} />
-            <InfoRow label="Email / username" value={record.credentials.username} />
-            <InfoRow label="2FA note" value={record.credentials.twoFactorNote} />
+            <InfoRow label="Login email / username" value={access.username} />
+            <InfoRow label="Panel link" value={panelLink} />
           </dl>
           <div className="space-y-1.5">
             <p className="text-xs text-muted-foreground">Password</p>
             <CredentialPasswordField
-              type="domain"
-              recordId={recordId}
-              hasPassword={Boolean(record.credentials.hasPassword)}
+              type={type}
+              recordId={record._id}
+              credentialId={hosting?.credentials?.[0]?._id}
+              hasPassword={Boolean(access.hasPassword)}
             />
           </div>
-        </section>
-      )}
-    </>
-  );
-}
-
-function HostingDetails({ record, canSeeCredentials, recordId }: { record: HostingRecord; canSeeCredentials: boolean; recordId: string }) {
-  const hostingTypeLabel = HOSTING_TYPE_OPTIONS.find((option) => option.value === record.hostingType)?.label;
-  const billingLabel = BILLING_CYCLE_OPTIONS.find((option) => option.value === record.billingCycle)?.label;
-
-  return (
-    <>
-      <dl className="grid grid-cols-2 gap-4">
-        <InfoRow label="Client" value={record.clientName} />
-        <ServiceRows record={record} />
-        <InfoRow label="Provider" value={record.provider} />
-        <InfoRow label="Hosting type" value={hostingTypeLabel} />
-        <InfoRow label="Plan" value={record.planName} />
-        <InfoRow label="Server location" value={record.serverLocation} />
-        <InfoRow label="Server IP" value={record.serverIp} />
-        <InfoRow label="Control panel" value={record.controlPanel} />
-        <InfoRow label="Billing cycle" value={billingLabel} />
-        <InfoRow label="Start date" value={record.purchaseDate ? formatDate(record.purchaseDate) : ""} />
-        <InfoRow label="Price" value={formatMoney(record.purchasePrice, record.currency)} />
-        <InfoRow label="Renewal price" value={formatMoney(record.renewalPrice, record.currency)} />
-      </dl>
-
-      {record.controlPanelUrl && (
-        <Link href={record.controlPanelUrl} target="_blank" rel="noreferrer" className="text-sm text-blue-900 pb-2 inline-block underline">
-          Open control panel
-        </Link>
-      )}
-
-      {record.linkedDomains.length > 0 && (
-        <div className="space-y-1">
-          <p className="text-xs text-muted-foreground">Linked domains</p>
-          <div className="flex flex-wrap gap-2">
-            {record.linkedDomains.map((domain) => (
-              <Badge key={domain._id} variant="secondary">
-                {domain.domainName}
-              </Badge>
-            ))}
-          </div>
-        </div>
-      )}
-
-      {canSeeCredentials && record.credentials && record.credentials.length > 0 && (
-        <section className="space-y-3">
-          <h3 className="text-sm font-semibold">Credentials</h3>
-          {record.credentials.map((row) => (
-            <div key={row._id} className="space-y-2 rounded-lg border p-4">
-              <div className="flex flex-wrap items-center gap-2">
-                <span className="text-sm font-medium">{row.label}</span>
-                {row.port ? <Badge variant="outline">Port {row.port}</Badge> : null}
-              </div>
-              <dl className="grid grid-cols-2 gap-4">
-                <InfoRow label="Panel link" value={row.loginUrl} />
-                <InfoRow label="Email / username" value={row.username} />
-                <InfoRow label="Note" value={row.note} />
-              </dl>
-              <CredentialPasswordField
-                type="hosting"
-                recordId={recordId}
-                credentialId={row._id}
-                hasPassword={Boolean(row.hasPassword)}
-              />
-            </div>
-          ))}
         </section>
       )}
     </>
@@ -312,18 +217,7 @@ export function RecordDetailSheet({
                 </div>
               )}
 
-              {type === "domain" ? (
-                <DomainDetails record={record as DomainRecord} canSeeCredentials={canSeeCredentials} recordId={record._id} />
-              ) : (
-                <HostingDetails record={record as HostingRecord} canSeeCredentials={canSeeCredentials} recordId={record._id} />
-              )}
-
-              {record.notes && (
-                <section className="space-y-1">
-                  <h3 className="text-sm font-semibold">Notes</h3>
-                  <p className="whitespace-pre-wrap text-sm text-muted-foreground">{record.notes}</p>
-                </section>
-              )}
+              <RecordDetails type={type} record={record} canSeeCredentials={canSeeCredentials} />
             </>
           )}
 

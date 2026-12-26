@@ -1,10 +1,9 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Eye, Pencil, RefreshCw, Search, StickyNote, Trash2 } from "lucide-react";
+import { Eye, Pencil, Plus, RefreshCw, Search, StickyNote, Trash2 } from "lucide-react";
 
 import TablePagination from "@/components/shared/TablePagination";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -21,6 +20,8 @@ interface RecordsListProps {
   canWrite: boolean;
   onView: (row: ServiceRow) => void;
   onEdit: (row: ServiceRow) => void;
+  /** Opens `row` with the section for the other kind ready to fill in. */
+  onAddOther: (row: ServiceRow) => void;
   onRenew: (row: ServiceRow) => void;
   onNote: (row: ServiceRow) => void;
   onDelete: (row: ServiceRow) => void;
@@ -69,8 +70,8 @@ const FILTERS = [
 export const rowName = (row: ServiceRow) =>
   row.targetType === "domain" ? row.domainName || "Domain" : row.provider || "Hosting";
 
-/** Every domain and hosting record in one table, nearest expiry first. */
-export function RecordsList({ canWrite, onView, onEdit, onRenew, onNote, onDelete }: RecordsListProps) {
+/** One row per project or customer, with its domain and hosting side by side. */
+export function RecordsList({ canWrite, onView, onEdit, onAddOther, onRenew, onNote, onDelete }: RecordsListProps) {
   const [filters, setFilters] = useState<DomainHostingFilters>(INITIAL);
   const [search, setSearch] = useState("");
 
@@ -95,6 +96,60 @@ export function RecordsList({ canWrite, onView, onEdit, onRenew, onNote, onDelet
       <Icon />
     </Button>
   );
+
+  const record = (row: ServiceRow) => (
+    <div key={row._id} className="space-y-1.5">
+      <div>
+        <p className="break-all font-medium">
+          {rowName(row)}
+          {row.status === "cancelled" && <span className="text-xs text-muted-foreground"> (Cancelled)</span>}
+        </p>
+        <p className="text-xs text-muted-foreground">
+          {row.targetType === "domain" && row.registrar ? `${row.registrar} · ` : ""}
+          {row.accountOwner === "client" ? "Client's account" : "Our account"}
+        </p>
+      </div>
+      <div className="flex flex-wrap items-center gap-2 text-sm">
+        <span>{row.expiryDate ? formatDate(row.expiryDate) : "—"}</span>
+        <ExpiryBadge daysLeft={row.daysLeft} />
+      </div>
+      <p className="text-xs text-muted-foreground">
+        Renewal: {row.currency} {(row.renewalPrice ?? 0).toLocaleString()}
+      </p>
+      {row.latestNote && (
+        <button type="button" className="block max-w-72 text-left" onClick={() => onView(row)}>
+          <span className="block truncate text-sm">{row.latestNote.note}</span>
+          <span className="block truncate text-xs text-muted-foreground">
+            {personName(row.latestNote.createdBy)} · {formatDate(row.latestNote.createdAt, "dd MMM")}
+            {row.noteCount > 1 ? ` · +${row.noteCount - 1} more` : ""}
+          </span>
+        </button>
+      )}
+      <div className="flex flex-wrap items-center gap-1">
+        {canWrite && row.status !== "cancelled" && (
+          <Button size="sm" variant="outline" onClick={() => onRenew(row)}>
+            <RefreshCw /> Renew
+          </Button>
+        )}
+        {canWrite && action("Add note", StickyNote, () => onNote(row))}
+        {action("View", Eye, () => onView(row))}
+        {canWrite && action("Edit", Pencil, () => onEdit(row))}
+        {canWrite && action("Delete", Trash2, () => onDelete(row))}
+      </div>
+    </div>
+  );
+
+  const cell = (items: ServiceRow[], kind: "domain" | "hosting") => {
+    const own = items.filter((item) => item.targetType === kind);
+    if (own.length) return <div className="space-y-3 divide-y [&>*+*]:pt-3">{own.map(record)}</div>;
+    // While one kind is filtered out, an empty cell does not mean there is none.
+    if (!canWrite || filters.type) return <span className="text-xs text-muted-foreground">—</span>;
+    return (
+      <Button size="sm" variant="ghost" onClick={() => onAddOther(items[0])}>
+        <Plus /> Add {kind}
+      </Button>
+    );
+  };
 
   return (
     <div className="space-y-3">
@@ -156,18 +211,15 @@ export function RecordsList({ canWrite, onView, onEdit, onRenew, onNote, onDelet
         <Table>
           <TableHeader>
             <TableRow>
-              <TableHead>Domain / Hosting</TableHead>
               <TableHead>Customer</TableHead>
-              <TableHead>Renew date</TableHead>
-              <TableHead className="text-right">Renewal price</TableHead>
-              <TableHead>Latest note</TableHead>
-              <TableHead className="text-right">Actions</TableHead>
+              <TableHead>Domain</TableHead>
+              <TableHead>Hosting</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody className={isFetching && !isLoading ? "opacity-60" : undefined}>
             {isLoading || isError || rows.length === 0 ? (
               <TableRow>
-                <TableCell colSpan={6} className="py-10 text-center text-sm text-muted-foreground">
+                <TableCell colSpan={3} className="py-10 text-center text-sm text-muted-foreground">
                   {isLoading ? (
                     <Skeleton className="h-5 w-full" />
                   ) : isError ? (
@@ -182,62 +234,16 @@ export function RecordsList({ canWrite, onView, onEdit, onRenew, onNote, onDelet
                 </TableCell>
               </TableRow>
             ) : (
-              rows.map((row) => (
-                <TableRow key={row._id}>
-                  <TableCell className="max-w-60">
-                    <div className="flex items-center gap-2">
-                      <Badge variant="secondary" className="text-[10px] uppercase">
-                        {row.targetType}
-                      </Badge>
-                      <span className="truncate font-medium">{rowName(row)}</span>
-                    </div>
-                    <p className="mt-0.5 text-xs text-muted-foreground">
-                      {row.targetType === "domain" && row.registrar ? `${row.registrar} · ` : ""}
-                      {row.accountOwner === "client" ? "Client's account" : "Our account"}
-                      {row.status === "cancelled" ? " · Cancelled" : ""}
+              rows.map(({ key, items }) => (
+                <TableRow key={key} className="align-top">
+                  <TableCell className="w-1/5 min-w-40 align-top">
+                    <p className="font-medium">{items[0].clientName || "—"}</p>
+                    <p className="text-xs text-muted-foreground">
+                      {items[0].project ? items[0].projectName : items[0].customer?.phone || "Domain / hosting only"}
                     </p>
                   </TableCell>
-                  <TableCell className="max-w-52">
-                    <p className="truncate">{row.clientName || "—"}</p>
-                    <p className="truncate text-xs text-muted-foreground">
-                      {row.project ? row.projectName : row.customer?.phone || "Domain / hosting only"}
-                    </p>
-                  </TableCell>
-                  <TableCell>
-                    <div className="flex flex-col items-start gap-1">
-                      <span className="text-sm">{row.expiryDate ? formatDate(row.expiryDate) : "—"}</span>
-                      <ExpiryBadge daysLeft={row.daysLeft} />
-                    </div>
-                  </TableCell>
-                  <TableCell className="whitespace-nowrap text-right text-sm">
-                    {row.currency} {(row.renewalPrice ?? 0).toLocaleString()}
-                  </TableCell>
-                  <TableCell className="max-w-56">
-                    {row.latestNote ? (
-                      <button type="button" className="block w-full text-left" onClick={() => onView(row)}>
-                        <span className="block truncate text-sm">{row.latestNote.note}</span>
-                        <span className="block truncate text-xs text-muted-foreground">
-                          {personName(row.latestNote.createdBy)} · {formatDate(row.latestNote.createdAt, "dd MMM")}
-                          {row.noteCount > 1 ? ` · +${row.noteCount - 1} more` : ""}
-                        </span>
-                      </button>
-                    ) : (
-                      <span className="text-xs text-muted-foreground">—</span>
-                    )}
-                  </TableCell>
-                  <TableCell>
-                    <div className="flex items-center justify-end gap-1">
-                      {canWrite && row.status !== "cancelled" && (
-                        <Button size="sm" variant="outline" onClick={() => onRenew(row)}>
-                          <RefreshCw /> Renew
-                        </Button>
-                      )}
-                      {canWrite && action("Add note", StickyNote, () => onNote(row))}
-                      {action("View", Eye, () => onView(row))}
-                      {canWrite && action("Edit", Pencil, () => onEdit(row))}
-                      {canWrite && action("Delete", Trash2, () => onDelete(row))}
-                    </div>
-                  </TableCell>
+                  <TableCell className="w-2/5 min-w-64 whitespace-normal align-top">{cell(items, "domain")}</TableCell>
+                  <TableCell className="w-2/5 min-w-64 whitespace-normal align-top">{cell(items, "hosting")}</TableCell>
                 </TableRow>
               ))
             )}
