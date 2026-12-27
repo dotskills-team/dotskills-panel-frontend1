@@ -32,6 +32,7 @@ export type AccountOwner = "company" | "client";
 
 export interface ServiceCustomer {
   name?: string;
+  contactPerson?: string;
   phone?: string;
   email?: string;
 }
@@ -44,6 +45,16 @@ interface ServiceFields {
   accountOwner?: AccountOwner;
   vat?: number;
   termMonths?: number | null;
+  /** Project name, or the domain / hosting only customer. */
+  customerName?: string;
+  /** The person to talk to, from the client record or the typed customer. */
+  contactName?: string;
+  contactPhone?: string;
+  contactEmail?: string;
+  /** Contacted about the current renew date. */
+  contacted?: boolean;
+  contactedAt?: string | null;
+  contactedByName?: string;
 }
 
 export interface DomainRecord extends ServiceFields {
@@ -126,7 +137,6 @@ export interface HostingRecord extends ServiceFields {
 export type TargetRecord = DomainRecord | HostingRecord;
 
 interface RowExtras {
-  projectName: string;
   noteCount: number;
   latestNote: {
     note: string;
@@ -197,6 +207,7 @@ export interface DomainHostingFilters {
   status?: RenewalStatus | "";
   type?: TargetType | "";
   accountOwner?: AccountOwner | "";
+  contacted?: "yes" | "no" | "";
   expiryFrom?: string;
   expiryTo?: string;
 }
@@ -224,4 +235,21 @@ export interface LogPayload {
 export interface ServiceGroup {
   key: string;
   items: ServiceRow[];
+}
+
+/** A record with its kind, as the combined view and form use it. */
+export type ServiceItem =
+  | (DomainRecord & { targetType: "domain" })
+  | (HostingRecord & { targetType: "hosting" });
+
+export interface RecordRef {
+  type: TargetType;
+  id: string;
+}
+
+export interface ContactedPayload {
+  records: RecordRef[];
+  contacted: boolean;
+  contactMethod?: ContactMethod;
+  note?: string;
 }

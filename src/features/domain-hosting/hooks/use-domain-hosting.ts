@@ -1,6 +1,6 @@
 "use client";
 
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useMutation, useQueries, useQuery, useQueryClient } from "@tanstack/react-query";
 
 import {
   addTargetLog,
@@ -15,13 +15,16 @@ import {
   markNotificationRead,
   renewTarget,
   revealCredential,
+  setContacted,
   updateDomain,
   updateHosting,
 } from "../api/domain-hosting.api";
 import { domainHostingKeys } from "../api/domain-hosting.keys";
 import type {
+  ContactedPayload,
   DomainHostingFilters,
   LogPayload,
+  RecordRef,
   RenewPayload,
   TargetType,
 } from "@/types/domain-hosting.types";
@@ -44,19 +47,22 @@ export function useServiceRecords(filters: DomainHostingFilters) {
   });
 }
 
-export function useDomainHostingDetail(type: TargetType, id?: string | null) {
-  return useQuery({
-    queryKey: domainHostingKeys.detail(type, id ?? ""),
-    queryFn: () => getTarget(type, id as string),
-    enabled: Boolean(id),
+/** The details of every record shown together, in the order asked for. */
+export function useRecordDetails(records: RecordRef[]) {
+  return useQueries({
+    queries: records.map(({ type, id }) => ({
+      queryKey: domainHostingKeys.detail(type, id),
+      queryFn: () => getTarget(type, id),
+    })),
   });
 }
 
-export function useRenewalLogs(type: TargetType, id?: string | null) {
-  return useQuery({
-    queryKey: domainHostingKeys.logs(type, id ?? ""),
-    queryFn: () => getTargetLogs(type, id as string),
-    enabled: Boolean(id),
+export function useRecordLogs(records: RecordRef[]) {
+  return useQueries({
+    queries: records.map(({ type, id }) => ({
+      queryKey: domainHostingKeys.logs(type, id),
+      queryFn: () => getTargetLogs(type, id),
+    })),
   });
 }
 
@@ -134,6 +140,14 @@ export function useAddTargetLog() {
   return useMutation({
     mutationFn: ({ type, id, payload }: { type: TargetType; id: string; payload: LogPayload }) =>
       addTargetLog(type, id, payload),
+    onSuccess: invalidate,
+  });
+}
+
+export function useSetContacted() {
+  const invalidate = useInvalidateDomainHosting();
+  return useMutation({
+    mutationFn: (payload: ContactedPayload) => setContacted(payload),
     onSuccess: invalidate,
   });
 }

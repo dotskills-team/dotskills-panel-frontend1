@@ -9,6 +9,8 @@ import {
   Phone,
   RefreshCw,
   MessageSquare,
+  StickyNote,
+  Trash2,
 } from "lucide-react";
 
 import { Badge } from "@/components/ui/badge";
@@ -25,16 +27,20 @@ import { formatDate } from "@/lib/format";
 import { CredentialPasswordField } from "./credential-password-field";
 import { ExpiryBadge, StatusBadge } from "./status-badges";
 import { personName } from "@/features/domain-hosting/utils/domain-hosting.payload";
+import { priceTotals } from "@/features/domain-hosting/utils/service-form";
 import {
   CONTACT_METHOD_OPTIONS,
   LOG_ACTION_LABEL,
+  TARGET_LABEL,
 } from "@/features/domain-hosting/constants/domain-hosting.constant";
-import { useDomainHostingDetail, useRenewalLogs } from "@/features/domain-hosting/hooks/use-domain-hosting";
+import { useRecordDetails, useRecordLogs } from "@/features/domain-hosting/hooks/use-domain-hosting";
 import type {
   ContactMethod,
   DomainRecord,
   HostingRecord,
+  RecordRef,
   RenewalLogRecord,
+  ServiceItem,
   TargetRecord,
   TargetType,
 } from "@/types/domain-hosting.types";
@@ -42,13 +48,14 @@ import type {
 interface RecordDetailSheetProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
-  type: TargetType;
-  recordId: string | null;
+  /** Everything belonging to one customer. */
+  records: RecordRef[];
   canWrite: boolean;
   canSeeCredentials: boolean;
-  onEdit: (record: TargetRecord) => void;
-  onRenew: (record: TargetRecord) => void;
-  onLogContact: (record: TargetRecord) => void;
+  onEdit: (items: ServiceItem[]) => void;
+  onRenew: (type: TargetType, record: TargetRecord) => void;
+  onDelete: (item: ServiceItem) => void;
+  onNote: (name: string) => void;
 }
 
 const formatMoney = (amount: number | undefined, currency: string) =>
@@ -104,7 +111,7 @@ function TimelineItem({ log }: { log: RenewalLogRecord }) {
   );
 }
 
-/** Shows exactly the fields of the add / edit form. */
+/** The fields of one domain or hosting section of the form. */
 function RecordDetails({ type, record, canSeeCredentials }: { type: TargetType; record: TargetRecord; canSeeCredentials: boolean }) {
   const domain = type === "domain" ? (record as DomainRecord) : null;
   const hosting = type === "hosting" ? (record as HostingRecord) : null;
@@ -115,10 +122,6 @@ function RecordDetails({ type, record, canSeeCredentials }: { type: TargetType; 
   return (
     <>
       <dl className="grid grid-cols-2 gap-4">
-        <InfoRow label="Customer type" value={record.project ? "Our project" : "Domain / hosting only"} />
-        <InfoRow label="Customer" value={record.clientName} />
-        {record.customer?.phone && <InfoRow label="Phone" value={record.customer.phone} />}
-        {record.customer?.email && <InfoRow label="Email" value={record.customer.email} />}
         {domain && <InfoRow label="Domain name" value={domain.domainName} />}
         <InfoRow label={domain ? "Domain provider" : "Hosting provider"} value={domain ? domain.registrar : hosting?.provider} />
         <InfoRow label="Account" value={record.accountOwner === "client" ? "Client's account" : "Our account"} />
@@ -155,94 +158,121 @@ function RecordDetails({ type, record, canSeeCredentials }: { type: TargetType; 
 export function RecordDetailSheet({
   open,
   onOpenChange,
-  type,
-  recordId,
+  records,
   canWrite,
   canSeeCredentials,
   onEdit,
   onRenew,
-  onLogContact,
+  onDelete,
+  onNote,
 }: RecordDetailSheetProps) {
-  const detailQuery = useDomainHostingDetail(type, open ? recordId : null);
-  const logsQuery = useRenewalLogs(type, open ? recordId : null);
+  const details = useRecordDetails(records);
+  const histories = useRecordLogs(records);
 
-  const record = detailQuery.data;
+  const items = details.flatMap((query, index) =>
+    query.data ? [{ ...query.data, targetType: records[index].type } as ServiceItem] : [],
+  );
+  const loading = details.some((query) => query.isLoading);
+  const owner = items[0];
+  const name = owner?.customerName || "Domain & hosting";
+  const logs = histories
+    .flatMap((query) => query.data ?? [])
+    .sort((a, b) => b.createdAt.localeCompare(a.createdAt));
+  const title = (item: ServiceItem) =>
+    item.targetType === "domain" ? item.domainName || "Domain" : item.provider || "Hosting";
 
   return (
     <Sheet open={open} onOpenChange={onOpenChange}>
       <SheetContent side="right" className="w-full overflow-y-auto p-0 sm:max-w-xl">
         <div className="space-y-6 p-6">
           <SheetHeader className="p-0">
-            {detailQuery.isLoading || !record ? (
-              <>
-                <Skeleton className="h-6 w-2/3" />
-                <Skeleton className="h-4 w-1/3" />
-              </>
-            ) : (
-              <>
-                <SheetTitle className="break-all text-lg">
-                  {type === "domain" ? (record as DomainRecord).domainName : (record as HostingRecord).provider || "Hosting"}
-                </SheetTitle>
-                <SheetDescription asChild>
-                  <div className="flex flex-wrap items-center gap-2">
-                    <StatusBadge status={record.status} />
-                    <ExpiryBadge daysLeft={record.daysLeft} />
-                    <span className="text-xs text-muted-foreground">{record.expiryDate ? `Expires ${formatDate(record.expiryDate)}` : ""}</span>
-                  </div>
-                </SheetDescription>
-              </>
-            )}
+            <SheetTitle className="break-words text-lg">{loading ? "Loading..." : name}</SheetTitle>
+            <SheetDescription>
+              {[owner?.contactName, owner?.contactPhone, owner?.contactEmail].filter(Boolean).join(" · ") ||
+                "No contact details"}
+            </SheetDescription>
           </SheetHeader>
 
-          {detailQuery.isError && (
+          {details.some((query) => query.isError) && (
             <p className="text-sm text-destructive">Unable to load the record. Close and try again.</p>
           )}
+          {loading && <Skeleton className="h-32 w-full" />}
 
-          {record && (
+          {!loading && items.length > 0 && (
             <>
               {canWrite && (
                 <div className="flex flex-wrap gap-2">
-                  <Button size="sm" variant="outline" onClick={() => onEdit(record)}>
+                  <Button size="sm" onClick={() => onEdit(items)}>
                     <Pencil className="h-4 w-4" />
                     Edit
                   </Button>
-                  <Button size="sm" onClick={() => onRenew(record)}>
-                    <RefreshCw className="h-4 w-4" />
-                    Renew
-                  </Button>
-                  <Button size="sm" variant="outline" onClick={() => onLogContact(record)}>
-                    <Phone className="h-4 w-4" />
-                    Log contact
+                  <Button size="sm" variant="outline" onClick={() => onNote(name)}>
+                    <StickyNote className="h-4 w-4" />
+                    Add note
                   </Button>
                 </div>
               )}
 
-              <RecordDetails type={type} record={record} canSeeCredentials={canSeeCredentials} />
+              {priceTotals(items).map(([currency, sum]) => (
+                <dl key={currency} className="grid grid-cols-2 gap-4 rounded-lg border bg-muted/40 p-4">
+                  <InfoRow label="Total price" value={formatMoney(sum.price, currency)} />
+                  <InfoRow label="Total VAT" value={formatMoney(sum.vat, currency)} />
+                  <InfoRow label="Total with VAT" value={formatMoney(sum.price + sum.vat, currency)} />
+                  <InfoRow label="Total renewal price" value={formatMoney(sum.renewal, currency)} />
+                </dl>
+              ))}
+
+              {items.map((item) => (
+                <section key={item._id} className="space-y-4 rounded-xl border p-4">
+                  <div className="space-y-2">
+                    <p className="text-xs uppercase text-muted-foreground">{TARGET_LABEL[item.targetType]}</p>
+                    <h3 className="break-all font-semibold">{title(item)}</h3>
+                    <div className="flex flex-wrap items-center gap-2">
+                      <StatusBadge status={item.status} />
+                      <ExpiryBadge daysLeft={item.daysLeft} />
+                    </div>
+                  </div>
+
+                  <RecordDetails type={item.targetType} record={item} canSeeCredentials={canSeeCredentials} />
+
+                  {canWrite && (
+                    <div className="flex flex-wrap gap-2">
+                      {item.status !== "cancelled" && (
+                        <Button size="sm" variant="outline" onClick={() => onRenew(item.targetType, item)}>
+                          <RefreshCw className="h-4 w-4" />
+                          Renew
+                        </Button>
+                      )}
+                      <Button size="sm" variant="ghost" className="text-destructive" onClick={() => onDelete(item)}>
+                        <Trash2 className="h-4 w-4" />
+                        Delete
+                      </Button>
+                    </div>
+                  )}
+                </section>
+              ))}
             </>
           )}
 
           <section className="space-y-4">
             <h3 className="flex items-center gap-2 text-sm font-semibold">
               <CalendarClock className="h-4 w-4" />
-              Renewal & contact history
+              Notes, contact & renewal history
             </h3>
 
-            {logsQuery.isLoading && (
-              <div className="space-y-3">
-                <Skeleton className="h-10 w-full" />
-                <Skeleton className="h-10 w-5/6" />
-              </div>
+            {histories.some((query) => query.isLoading) && <Skeleton className="h-10 w-full" />}
+
+            {histories.some((query) => query.isError) && (
+              <p className="text-sm text-destructive">Unable to load the history.</p>
             )}
 
-            {logsQuery.isError && <p className="text-sm text-destructive">Unable to load the history.</p>}
-
-            {logsQuery.data && logsQuery.data.length === 0 && (
-              <p className="text-sm text-muted-foreground">No renewals or contacts recorded yet.</p>
+            {histories.every((query) => query.isSuccess) && logs.length === 0 && (
+              <p className="text-sm text-muted-foreground">Nothing recorded yet.</p>
             )}
 
-            {logsQuery.data && logsQuery.data.length > 0 && (
+            {logs.length > 0 && (
               <ol className="relative space-y-0 border-l pl-0">
-                {logsQuery.data.map((log) => (
+                {logs.map((log) => (
                   <TimelineItem key={log._id} log={log} />
                 ))}
               </ol>

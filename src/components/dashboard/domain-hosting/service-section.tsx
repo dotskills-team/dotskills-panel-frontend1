@@ -47,6 +47,8 @@ export function Choice<T extends string>({
 
 interface ServiceSectionProps {
   kind: "domain" | "hosting";
+  /** Keeps input ids apart when a form has two sections of one kind. */
+  idPrefix: string;
   values: ServiceValues;
   onChange: (values: ServiceValues) => void;
   /** Login fields are hidden from users who may not see stored logins. */
@@ -54,7 +56,7 @@ interface ServiceSectionProps {
   hasPassword?: boolean;
 }
 
-export function ServiceSection({ kind, values, onChange, showAccess, hasPassword }: ServiceSectionProps) {
+export function ServiceSection({ kind, idPrefix, values, onChange, showAccess, hasPassword }: ServiceSectionProps) {
   const set = (patch: Partial<ServiceValues>) => {
     const next = { ...values, ...patch };
     // Changing the start date or duration moves the renew date with it.
@@ -65,8 +67,8 @@ export function ServiceSection({ kind, values, onChange, showAccess, hasPassword
   };
 
   const input = (key: keyof ServiceValues, label: string, props: React.ComponentProps<"input"> = {}) => (
-    <Field label={label} htmlFor={`${kind}-${key}`}>
-      <Input id={`${kind}-${key}`} {...props} value={values[key]} onChange={(e) => set({ [key]: e.target.value })} />
+    <Field label={label} htmlFor={`${idPrefix}-${key}`}>
+      <Input id={`${idPrefix}-${key}`} {...props} value={values[key]} onChange={(e) => set({ [key]: e.target.value })} />
     </Field>
   );
   const amount = (key: "price" | "vat" | "renewalPrice", label: string) =>
@@ -111,9 +113,9 @@ export function ServiceSection({ kind, values, onChange, showAccess, hasPassword
       )}
 
       <div className="grid gap-4 sm:grid-cols-4">
-        <Field label="Currency" htmlFor={`${kind}-currency`}>
+        <Field label="Currency" htmlFor={`${idPrefix}-currency`}>
           <Select value={values.currency} onValueChange={(currency) => set({ currency })}>
-            <SelectTrigger id={`${kind}-currency`} className="w-full">
+            <SelectTrigger id={`${idPrefix}-currency`} className="w-full">
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
@@ -132,9 +134,9 @@ export function ServiceSection({ kind, values, onChange, showAccess, hasPassword
 
       <div className="grid gap-4 sm:grid-cols-3">
         {input("startDate", "Start date", { type: "date" })}
-        <Field label="Duration" htmlFor={`${kind}-term`}>
+        <Field label="Duration" htmlFor={`${idPrefix}-term`}>
           <Select value={values.termMonths} onValueChange={(termMonths) => set({ termMonths })}>
-            <SelectTrigger id={`${kind}-term`} className="w-full">
+            <SelectTrigger id={`${idPrefix}-term`} className="w-full">
               <SelectValue placeholder="Not set" />
             </SelectTrigger>
             <SelectContent>

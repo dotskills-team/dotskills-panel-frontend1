@@ -27,19 +27,19 @@ import {
   CONTACT_METHOD_OPTIONS,
   LOG_ACTION_OPTIONS,
 } from "@/features/domain-hosting/constants/domain-hosting.constant";
-import { useAddTargetLog } from "@/features/domain-hosting/hooks/use-domain-hosting";
+import { useAddTargetLog, useSetContacted } from "@/features/domain-hosting/hooks/use-domain-hosting";
 import {
   logFormSchema,
   type LogFormValues,
 } from "@/features/domain-hosting/schemas/domain-hosting.schema";
 import { getErrorMessage } from "@/utils/getErrorMessage";
-import type { ContactMethod, TargetType } from "@/types/domain-hosting.types";
+import type { ContactMethod, RecordRef } from "@/types/domain-hosting.types";
 
 interface LogContactDialogProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
-  type: TargetType;
-  recordId: string;
+  /** The entry goes on the first one; "contacted" marks them all. */
+  records: RecordRef[];
   recordName: string;
   /** "note" opens the dialog for adding a note rather than logging a call. */
   defaultAction?: LogFormValues["action"];
@@ -54,8 +54,7 @@ const EMPTY_VALUES: LogFormValues = {
 export function LogContactDialog({
   open,
   onOpenChange,
-  type,
-  recordId,
+  records,
   recordName,
   defaultAction = "client_contacted",
 }: LogContactDialogProps) {
@@ -65,6 +64,8 @@ export function LogContactDialog({
   });
 
   const addLogMutation = useAddTargetLog();
+  const contactedMutation = useSetContacted();
+  const saving = addLogMutation.isPending || contactedMutation.isPending;
 
   useEffect(() => {
     if (open) form.reset({ ...EMPTY_VALUES, action: defaultAction });
@@ -74,15 +75,16 @@ export function LogContactDialog({
 
   const onSubmit = async (values: LogFormValues) => {
     try {
-      await addLogMutation.mutateAsync({
-        type,
-        id: recordId,
-        payload: {
-          action: values.action,
-          contactMethod: values.contactMethod ? (values.contactMethod as ContactMethod) : undefined,
-          note: values.note.trim() || undefined,
-        },
-      });
+      const entry = {
+        contactMethod: values.contactMethod ? (values.contactMethod as ContactMethod) : undefined,
+        note: values.note.trim() || undefined,
+      };
+      if (values.action === "client_contacted") {
+        await contactedMutation.mutateAsync({ records, contacted: true, ...entry });
+      } else {
+        const [{ type, id }] = records;
+        await addLogMutation.mutateAsync({ type, id, payload: { action: values.action, ...entry } });
+      }
       toast.success("Entry added to the history.");
       onOpenChange(false);
     } catch (error) {
@@ -154,11 +156,11 @@ export function LogContactDialog({
           </div>
 
           <DialogFooter>
-            <Button type="button" variant="outline" onClick={() => onOpenChange(false)} disabled={addLogMutation.isPending}>
+            <Button type="button" variant="outline" onClick={() => onOpenChange(false)} disabled={saving}>
               Cancel
             </Button>
-            <Button type="submit" disabled={addLogMutation.isPending}>
-              {addLogMutation.isPending ? "Saving..." : "Save entry"}
+            <Button type="submit" disabled={saving}>
+              {saving ? "Saving..." : "Save entry"}
             </Button>
           </DialogFooter>
         </form>

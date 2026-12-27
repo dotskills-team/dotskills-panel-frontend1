@@ -151,3 +151,16 @@ export const hostingPayload = (v: ServiceValues, withAccess: boolean, record?: H
       : {}),
   };
 };
+
+/** Price, VAT and renewal price added up per currency. Cancelled services are left out. */
+export const priceTotals = (records: (DomainRecord | HostingRecord)[]) => {
+  const totals: Record<string, { price: number; vat: number; renewal: number }> = {};
+  for (const record of records) {
+    if (record.status === "cancelled") continue;
+    const sum = (totals[record.currency] ??= { price: 0, vat: 0, renewal: 0 });
+    sum.price += record.purchasePrice ?? 0;
+    sum.vat += record.vat ?? 0;
+    sum.renewal += record.renewalPrice ?? 0;
+  }
+  return Object.entries(totals);
+};

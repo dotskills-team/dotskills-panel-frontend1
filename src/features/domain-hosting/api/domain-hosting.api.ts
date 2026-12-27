@@ -1,5 +1,6 @@
 import api from "@/lib/axios";
 import type {
+  ContactedPayload,
   DashboardSummary,
   DomainRecord,
   DomainHostingFilters,
@@ -52,6 +53,10 @@ export async function getRecords(filters: DomainHostingFilters): Promise<{ data:
 
 export async function createRecords(payload: Record<string, unknown>): Promise<void> {
   await api.post(`${BASE_URL}/records`, payload);
+}
+
+export async function setContacted(payload: ContactedPayload): Promise<void> {
+  await api.patch(`${BASE_URL}/records/contacted`, payload);
 }
 
 export async function getTarget(type: TargetType, id: string): Promise<TargetRecord> {

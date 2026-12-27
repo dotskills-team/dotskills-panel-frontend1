@@ -8,12 +8,12 @@ import { ConfirmDialog } from "@/components/shared/confirm-dialog";
 import { Button } from "@/components/ui/button";
 import { useDeleteTarget, useProjectOptions } from "@/features/domain-hosting/hooks/use-domain-hosting";
 import { useCan } from "@/hooks/auth/useCan";
-import type { ServiceRow, TargetRecord, TargetType } from "@/types/domain-hosting.types";
+import type { RecordRef, ServiceGroup, ServiceItem, TargetRecord, TargetType } from "@/types/domain-hosting.types";
 import { getErrorMessage } from "@/utils/getErrorMessage";
 
 import { LogContactDialog } from "./log-contact-dialog";
 import { RecordDetailSheet } from "./record-detail-sheet";
-import { RecordsList, rowName } from "./records-list";
+import { RecordsList } from "./records-list";
 import { RemindersCard } from "./reminders-card";
 import { RenewDialog } from "./renew-dialog";
 import { ServiceFormDialog } from "./service-form-dialog";
@@ -21,10 +21,7 @@ import { SummaryCards } from "./summary-cards";
 
 const nameOf = (record: TargetRecord) => ("domainName" in record ? record.domainName || "Domain" : record.provider || "Hosting");
 
-interface Action {
-  type: TargetType;
-  record: TargetRecord;
-}
+const refsOf = (group: ServiceGroup): RecordRef[] => group.items.map((item) => ({ type: item.targetType, id: item._id }));
 
 export function DomainHostingPageClient() {
   const canWrite = useCan("domain-hosting:create");
@@ -32,12 +29,11 @@ export function DomainHostingPageClient() {
   // Without project:view (e.g. developers) the dropdown reads /projects/my-projects.
   const canViewAllProjects = useCan("project:view");
 
-  const [form, setForm] = useState<{ record: ServiceRow | null; addOther?: boolean } | null>(null);
-  const [renew, setRenew] = useState<Action | null>(null);
-  const [log, setLog] = useState<(Action & { action: "note" | "client_contacted" }) | null>(null);
-  const [remove, setRemove] = useState<ServiceRow | null>(null);
-  // `row` is missing when the sheet is opened from a reminder.
-  const [view, setView] = useState<{ type: TargetType; id: string; row?: ServiceRow } | null>(null);
+  const [form, setForm] = useState<{ items?: ServiceItem[]; add?: TargetType } | null>(null);
+  const [renew, setRenew] = useState<{ type: TargetType; record: TargetRecord } | null>(null);
+  const [log, setLog] = useState<{ records: RecordRef[]; name: string } | null>(null);
+  const [remove, setRemove] = useState<ServiceItem | null>(null);
+  const [view, setView] = useState<RecordRef[] | null>(null);
 
   const projects = useProjectOptions(canWrite, canViewAllProjects);
   const deleteMutation = useDeleteTarget();
@@ -46,7 +42,7 @@ export function DomainHostingPageClient() {
     if (!remove) return;
     try {
       await deleteMutation.mutateAsync({ type: remove.targetType, id: remove._id });
-      toast.success(`${rowName(remove)} deleted.`);
+      toast.success(`${nameOf(remove)} deleted.`);
       setRemove(null);
     } catch (error) {
       toast.error(getErrorMessage(error, "Unable to delete the record."));
@@ -61,30 +57,27 @@ export function DomainHostingPageClient() {
           <p className="text-sm text-muted-foreground">Everything that needs renewing, nearest first.</p>
         </div>
         {canWrite && (
-          <Button onClick={() => setForm({ record: null })}>
+          <Button onClick={() => setForm({})}>
             <Plus /> Add domain & hosting
           </Button>
         )}
       </div>
 
       <SummaryCards />
-      {canWrite && <RemindersCard onOpen={(type, id) => setView({ type, id })} />}
+      {canWrite && <RemindersCard onOpen={(type, id) => setView([{ type, id }])} />}
 
       <RecordsList
         canWrite={canWrite}
-        onView={(row) => setView({ type: row.targetType, id: row._id, row })}
-        onEdit={(row) => setForm({ record: row })}
-        onAddOther={(row) => setForm({ record: row, addOther: true })}
-        onRenew={(row) => setRenew({ type: row.targetType, record: row })}
-        onNote={(row) => setLog({ type: row.targetType, record: row, action: "note" })}
-        onDelete={setRemove}
+        onView={(group) => setView(refsOf(group))}
+        onEdit={(group, add) => setForm({ items: group.items, add })}
+        onNote={(group) => setLog({ records: refsOf(group), name: group.items[0].customerName || "Domain & hosting" })}
       />
 
       {canWrite && form && (
         <ServiceFormDialog
           onClose={() => setForm(null)}
-          record={form.record}
-          addOther={form.addOther}
+          items={form.items}
+          add={form.add}
           projects={projects.data ?? []}
           projectsLoading={projects.isLoading}
           canSeeCredentials={canSeeCredentials}
@@ -107,10 +100,9 @@ export function DomainHostingPageClient() {
         <LogContactDialog
           open
           onOpenChange={(open) => !open && setLog(null)}
-          type={log.type}
-          recordId={log.record._id}
-          recordName={nameOf(log.record)}
-          defaultAction={log.action}
+          records={log.records}
+          recordName={log.name}
+          defaultAction="note"
         />
       )}
 
@@ -118,23 +110,24 @@ export function DomainHostingPageClient() {
         <RecordDetailSheet
           open
           onOpenChange={(open) => !open && setView(null)}
-          type={view.type}
-          recordId={view.id}
+          records={view}
           canWrite={canWrite}
           canSeeCredentials={canSeeCredentials}
-          onEdit={(record) => {
-            // The detail record is the freshest; the list row only adds its extras.
-            const row = { ...view.row, ...record, targetType: view.type } as ServiceRow;
+          onEdit={(items) => {
             setView(null);
-            setForm({ record: row });
+            setForm({ items });
           }}
-          onRenew={(record) => {
+          onRenew={(type, record) => {
             setView(null);
-            setRenew({ type: view.type, record });
+            setRenew({ type, record });
           }}
-          onLogContact={(record) => {
+          onDelete={(item) => {
             setView(null);
-            setLog({ type: view.type, record, action: "client_contacted" });
+            setRemove(item);
+          }}
+          onNote={(name) => {
+            setLog({ records: view, name });
+            setView(null);
           }}
         />
       )}
@@ -143,7 +136,7 @@ export function DomainHostingPageClient() {
         open={Boolean(remove)}
         onOpenChange={(open) => !open && setRemove(null)}
         title="Delete this record?"
-        description={remove ? `${rowName(remove)} will be removed from the list. Its history is kept.` : ""}
+        description={remove ? `${nameOf(remove)} will be removed from the list. Its history is kept.` : ""}
         confirmText="Delete"
         variant="destructive"
         isLoading={deleteMutation.isPending}
