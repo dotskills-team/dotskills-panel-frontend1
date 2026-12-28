@@ -83,6 +83,8 @@ const KPI_ICONS: Record<string, LucideIcon> = {
   collected: HandCoins,
   expenses: Receipt,
   totalSalary: Banknote,
+  commissionPaid: Percent,
+  projectValue: FolderKanban,
   net: TrendingUp,
   outstanding: AlertCircle,
   dues: AlertCircle,
