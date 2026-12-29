@@ -21,6 +21,9 @@ export const useLogout = () => {
   return useMutation({
     mutationFn: () => authService.logout(),
 
+    // The session is gone; refetching would only produce 401s.
+    meta: { skipInvalidate: true },
+
     onSettled: () => {
       reset();
 

@@ -1,5 +1,6 @@
 import {
   DefaultOptions,
+  MutationCache,
   QueryClient,
   QueryKey,
 } from "@tanstack/react-query";
@@ -40,7 +41,9 @@ const defaultOptions: DefaultOptions = {
 
     refetchOnReconnect: true,
 
-    refetchOnMount: false,
+    // Show the cached data at once, then refetch it in the background, so a
+    // page never stays behind a change made elsewhere (or by someone else).
+    refetchOnMount: "always",
 
     networkMode: "online",
 
@@ -56,6 +59,16 @@ const defaultOptions: DefaultOptions = {
   },
 };
 
-export const queryClient = new QueryClient({
+export const queryClient: QueryClient = new QueryClient({
   defaultOptions,
+
+  // One change often touches many screens (a project payment moves account
+  // balances, transactions, the dashboard...), so every successful mutation
+  // marks all cached data stale. Only what is on screen refetches right away.
+  mutationCache: new MutationCache({
+    onSuccess: (_data, _variables, _context, mutation) => {
+      if (mutation.meta?.skipInvalidate) return;
+      void queryClient.invalidateQueries();
+    },
+  }),
 });

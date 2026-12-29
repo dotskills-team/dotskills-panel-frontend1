@@ -438,7 +438,8 @@ export function FinancialAccountPageClient() {
         onConfirm={confirmDelete}
       />
       <FinancialAccountDetailsSheet
-        account={viewing}
+        // Prefer the latest fetched row, so the balance stays current.
+        account={rows.find((row) => row._id === viewing?._id) ?? viewing}
         open={Boolean(viewing)}
         onOpenChange={(open) => !open && setViewing(null)}
         onEdit={openEdit}
