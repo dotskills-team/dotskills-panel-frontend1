@@ -2,13 +2,22 @@
 import { FinanceStatCard } from "@/components/dashboard/my-finance/FinanceStatCard";
 
 import { useState } from "react";
-import { ArrowLeft, ArrowRight, Banknote, Receipt, Wallet } from "lucide-react";
+import { ArrowLeft, ArrowRight, Banknote, Eye, Receipt, Trash2, Wallet } from "lucide-react";
+import { toast } from "sonner";
 
 import {
     useFinancialAccounts,
     useFinancialPayments,
 } from "@/features/financial-account/hooks/use-financial-account";
-import type { FinancialPaymentStatus } from "@/features/financial-account/api/financial-account.api";
+import type {
+    FinancialPaymentStatus,
+    IFinancialPayment,
+} from "@/features/financial-account/api/financial-account.api";
+import { useDeletePayment } from "@/features/project/hooks/useDeletePayment";
+import { useCan } from "@/hooks/auth/useCan";
+import { ConfirmDialog } from "@/components/shared/confirm-dialog";
+import { getErrorMessage } from "@/utils/getErrorMessage";
+import { PaymentDetailsDialog } from "./PaymentDetailsDialog";
 
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -43,6 +52,25 @@ const statusClass: Record<string, string> = {
     DUE: "bg-destructive-soft text-destructive",
 };
 
+/** YYYY-MM-DD in Bangladesh time, the business timezone. */
+const dhakaDay = () => new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Dhaka" });
+
+/** First and last day of the current month, or of one `offset` months away. */
+const monthRange = (offset = 0): [string, string] => {
+    const [year, month] = dhakaDay().split("-").map(Number);
+    const day = (d: Date) => d.toISOString().slice(0, 10);
+    return [
+        day(new Date(Date.UTC(year, month - 1 + offset, 1))),
+        day(new Date(Date.UTC(year, month + offset, 0))),
+    ];
+};
+
+const DATE_PRESETS: { label: string; range: () => [string, string] }[] = [
+    { label: "Today", range: () => [dhakaDay(), dhakaDay()] },
+    { label: "This month", range: () => monthRange() },
+    { label: "Last month", range: () => monthRange(-1) },
+];
+
 export function PaymentsPageClient() {
     const [page, setPage] = useState(1);
     const [limit, setLimit] = useState(10);
@@ -51,7 +79,16 @@ export function PaymentsPageClient() {
     const [startDate, setStartDate] = useState("");
     const [endDate, setEndDate] = useState("");
 
-    const accountsQuery = useFinancialAccounts({ limit: 100 } as never);
+    const [viewing, setViewing] = useState<IFinancialPayment | null>(null);
+    const [deleting, setDeleting] = useState<IFinancialPayment | null>(null);
+
+    // The API requires both, same as editing payments in the project form
+    const canUpdateProject = useCan("project:update");
+    const canViewValue = useCan("project:value:view");
+    const canDelete = canUpdateProject && canViewValue;
+    const deletePayment = useDeletePayment();
+
+    const accountsQuery = useFinancialAccounts({ limit: 100, scope: "all" });
     const accounts = accountsQuery.data?.data ?? [];
 
     const { data, isLoading, isError, error } = useFinancialPayments({
@@ -59,7 +96,8 @@ export function PaymentsPageClient() {
         status,
         startDate: startDate || undefined,
         endDate: endDate || undefined,
-        excludeDeletedProjects: true || undefined,
+        excludeDeletedProjects: true,
+        includeWithoutAccount: true,
         page,
         limit,
     });
@@ -81,8 +119,50 @@ export function PaymentsPageClient() {
         setPage(1);
     };
 
+    const applyPreset = (range: [string, string]) => {
+        setStartDate(range[0]);
+        setEndDate(range[1]);
+        setPage(1);
+    };
+
+    const confirmDelete = async () => {
+        if (!deleting) return;
+        try {
+            await deletePayment.mutateAsync({
+                projectId: deleting.project._id,
+                paymentId: deleting.paymentId,
+            });
+            toast.success("Payment deleted successfully.");
+            setDeleting(null);
+            // The last row of a page is gone, so that page no longer exists
+            if (rows.length === 1 && page > 1) setPage(page - 1);
+        } catch (err) {
+            toast.error(getErrorMessage(err, "Failed to delete payment."));
+        }
+    };
+
+    // Only COMPLETE payments were added to an account balance
+    const deleteDescription = deleting
+        ? `${money(deleting.amount)} from "${deleting.project.name}" will be deleted permanently.${
+              deleting.status === "COMPLETE" && deleting.account?._id
+                  ? ` The amount will be deducted from "${deleting.account.accountName}".`
+                  : ""
+          }`
+        : "";
+
     return (
         <div className="flex flex-col gap-6">
+            <PaymentDetailsDialog payment={viewing} onClose={() => setViewing(null)} />
+            <ConfirmDialog
+                open={Boolean(deleting)}
+                onOpenChange={(open) => !open && setDeleting(null)}
+                title="Delete this payment?"
+                description={deleteDescription}
+                confirmText="Delete"
+                variant="destructive"
+                isLoading={deletePayment.isPending}
+                onConfirm={confirmDelete}
+            />
             <div>
                 <h1 className="text-2xl font-bold tracking-tight">Payments</h1>
                 <p className="text-sm text-muted-foreground">
@@ -162,6 +242,23 @@ export function PaymentsPageClient() {
                         />
                     </div>
 
+                    <div className="flex flex-wrap gap-2">
+                        {DATE_PRESETS.map((preset) => {
+                            const [from, to] = preset.range();
+                            const active = startDate === from && endDate === to;
+                            return (
+                                <Button
+                                    key={preset.label}
+                                    variant={active ? "default" : "outline"}
+                                    onClick={() => applyPreset([from, to])}
+                                    className="cursor-pointer"
+                                >
+                                    {preset.label}
+                                </Button>
+                            );
+                        })}
+                    </div>
+
                     {hasFilter && (
                         <Button variant="outline" onClick={clearFilters} className="cursor-pointer">
                             Clear
@@ -172,7 +269,7 @@ export function PaymentsPageClient() {
 
             {/* Summary */}
             <div className="grid grid-cols-3 gap-2 sm:grid-cols-2 sm:gap-3 lg:grid-cols-4">
-                <FinanceStatCard title="Total Amount" value={money(summary?.totalAmount)} caption="All received payments" icon={Banknote} tone="text-blue-100" gradient="from-primary via-primary/90 to-primary/70" />
+                <FinanceStatCard title="Total Amount" value={money(summary?.totalAmount)} caption="Matching the filters" icon={Banknote} tone="text-blue-100" gradient="from-primary via-primary/90 to-primary/70" />
                 <FinanceStatCard title="Total Payments" value={String(summary?.totalPayments ?? 0)} caption="Payment records" icon={Receipt} tone="text-emerald-100" gradient="from-emerald-500 via-teal-600 to-cyan-700" />
 
                 {byAccount.map((acc, i) => {
@@ -182,27 +279,41 @@ export function PaymentsPageClient() {
                         ["text-violet-100", "from-primary via-primary/85 to-fuchsia-700"],
                         ["text-blue-100", "from-primary via-primary/90 to-primary/70"],
                     ][i % 4];
+                    const accId = acc._id;
+                    if (!accId) {
+                        return (
+                            <FinanceStatCard
+                                key="no-account"
+                                title="No account"
+                                value={money(acc.totalReceived)}
+                                caption={`${acc.paymentCount} payments without an account`}
+                                icon={Wallet}
+                                tone={palette[0]}
+                                gradient={palette[1]}
+                            />
+                        );
+                    }
                     return (
                         <div
-                            key={acc._id}
+                            key={accId}
                             role="button"
                             tabIndex={0}
                             onClick={() => {
-                                setAccountId(acc._id);
+                                setAccountId(accId);
                                 resetPage();
                             }}
                             onKeyDown={(e) => {
                                 if (e.key === "Enter") {
-                                    setAccountId(acc._id);
+                                    setAccountId(accId);
                                     resetPage();
                                 }
                             }}
                             className="min-w-0 cursor-pointer"
                         >
                             <FinanceStatCard
-                                title={acc.accountName}
+                                title={acc.accountName ?? "Unknown account"}
                                 value={money(acc.totalReceived)}
-                                caption={`${acc.paymentCount} payments · Balance: ${money(acc.currentBalance)}`}
+                                caption={`${acc.paymentCount} payments · Balance: ${money(acc.currentBalance ?? 0)}`}
                                 icon={Wallet}
                                 tone={palette[0]}
                                 gradient={palette[1]}
@@ -242,6 +353,7 @@ export function PaymentsPageClient() {
                                         <th className="p-3 font-medium">Amount</th>
                                         <th className="p-3 font-medium">Status</th>
                                         <th className="p-3 font-medium">Note</th>
+                                        <th className="p-3 text-right font-medium">Actions</th>
                                     </tr>
                                 </thead>
                                 <tbody>
@@ -275,6 +387,32 @@ export function PaymentsPageClient() {
                                                 </span>
                                             </td>
                                             <td className="p-3 text-muted-foreground">{p.note || "—"}</td>
+                                            <td className="p-3">
+                                                <div className="flex justify-end gap-1">
+                                                    <Button
+                                                        variant="ghost"
+                                                        size="icon-sm"
+                                                        aria-label="View payment"
+                                                        title="View"
+                                                        onClick={() => setViewing(p)}
+                                                        className="cursor-pointer"
+                                                    >
+                                                        <Eye />
+                                                    </Button>
+                                                    {canDelete && (
+                                                        <Button
+                                                            variant="ghost"
+                                                            size="icon-sm"
+                                                            aria-label="Delete payment"
+                                                            title="Delete"
+                                                            onClick={() => setDeleting(p)}
+                                                            className="cursor-pointer text-destructive hover:text-destructive"
+                                                        >
+                                                            <Trash2 />
+                                                        </Button>
+                                                    )}
+                                                </div>
+                                            </td>
                                         </tr>
                                     ))}
                                 </tbody>

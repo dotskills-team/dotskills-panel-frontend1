@@ -234,6 +234,14 @@ export const projectApi = {
         ),
 
     /**
+     * Delete one payment; the amount is taken back out of its account
+     */
+    deletePayment: (projectId: string, paymentId: string) =>
+        apiClient.delete<ApiResponse<null>>(
+            `${BASE_URL}/${projectId}/payments/${paymentId}`,
+        ),
+
+    /**
      * Permanently delete a project
      */
     permanentDeleteProject: (id: string) =>

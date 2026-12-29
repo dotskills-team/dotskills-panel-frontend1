@@ -157,6 +157,8 @@ export interface FinancialPaymentQuery {
   startDate?: string; // YYYY-MM-DD
   endDate?: string; // YYYY-MM-DD
   excludeDeletedProjects?: boolean;
+  /** Also list payments that were saved without a financial account */
+  includeWithoutAccount?: boolean;
   page?: number;
   limit?: number;
 }
@@ -167,6 +169,8 @@ export interface IFinancialPayment {
   date: string;
   status: Exclude<FinancialPaymentStatus, "ALL">;
   note?: string;
+  category?: "PROJECT" | "MAINTENANCE";
+  isAdvance?: boolean;
   project: {
     _id: string;
     name: string;
@@ -176,19 +180,21 @@ export interface IFinancialPayment {
     _id?: string;
     name?: string;
   };
+  /** Empty when the payment has no financial account */
   account: {
-    _id: string;
-    accountName: string;
-    accountType: string;
-    currentBalance: number;
+    _id?: string;
+    accountName?: string;
+    accountType?: string;
+    currentBalance?: number;
   };
 }
 
 export interface IPaymentByAccount {
-  _id: string;
-  accountName: string;
-  accountType: string;
-  currentBalance: number;
+  /** null groups the payments without a financial account */
+  _id: string | null;
+  accountName?: string | null;
+  accountType?: string | null;
+  currentBalance?: number | null;
   totalReceived: number;
   paymentCount: number;
 }
