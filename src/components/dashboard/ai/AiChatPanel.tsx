@@ -34,10 +34,10 @@ const readSpeechLang = (): AiSpeechLang => {
 };
 
 /**
- * Chatbot-style popup that opens right above the floating button (bottom-right),
- * with no backdrop, so the page behind stays usable.
+ * Chatbot-style popup that opens next to the floating button, with no backdrop, so the
+ * page behind stays usable. `style` overrides the default spot once the button is moved.
  */
-export function AiChatPanel() {
+export function AiChatPanel({ style }: { style?: React.CSSProperties }) {
   const user = useCurrentUser();
   const isOpen = useAiStore((s) => s.isOpen);
   const setOpen = useAiStore((s) => s.setOpen);
@@ -119,6 +119,7 @@ export function AiChatPanel() {
     <div
       role="dialog"
       aria-label="Dotskills Assistant"
+      style={style}
       className="bg-popover text-popover-foreground animate-in fade-in-0 slide-in-from-bottom-4 zoom-in-95 fixed right-4 bottom-23 z-40 flex h-[min(620px,calc(100vh-7.75rem))] w-[calc(100vw-2rem)] origin-bottom-right flex-col overflow-hidden rounded-2xl border shadow-2xl duration-200 sm:w-[400px]"
     >
       {/* Header */}
